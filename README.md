@@ -26,9 +26,10 @@ The full conjecture Q1 remains **open**. This repository collects the verified p
 | Exact $A_{90} \ge n^2/4$ conjecture | **FALSE** (exact $n=5$ witness with $A_{90}=0$; infinite families) |
 | Exact $\min D(P)=\lfloor n/2\rfloor$ for $n\le 15$ | Known literature |
 | $n=16,17$: $\min D(P)=\lfloor n/2\rfloor$ | Closed modulo Amit–Claude `2610.00534v3` + exact checks |
-| First open case $n=18$, target $d=8$ | **OPEN**; hypothetical counterexample has $h\le15$; if $h=15$ then $D(H)=8$ and $H$ non-cyclic; if $h=14$ then $D(H)=8$ |
+| First open case $n=18$, target $d=8$ | **OPEN**; hypothetical counterexample has no rotational symmetry and $h\le15$; if $h=15$ then $D(H)=8$ and $H$ non-cyclic; if $h=14$ then $D(H)=8$ |
 | Q1 for sets with rotational symmetry of order $k\ge17\sqrt n$ | **PROVEN** modulo Beukers–Smyth ([`SYMMETRY_THEOREM_1082.md`](SYMMETRY_THEOREM_1082.md)) |
 | Q1 for at most 3 rotation orbits, $n\ge18$; hence an 18-point counterexample has rotational symmetry of order $\le3$ | **PROVEN** (hand proof for large $k$, exhaustive floating-point computation for small $k$) |
+| $n=18,19$: a counterexample has **no rotational symmetry** (orders 2 and 3 excluded) | **PROVEN**, computer-assisted with exact integer arithmetic ([`N18_SYMMETRY_1082.md`](N18_SYMMETRY_1082.md)) |
 | Full conjecture Q1 ($\lfloor n/2\rfloor$ distances) | **OPEN** |
 
 **Caveats.** Two external results are used and audited here, both non-peer-reviewed at the time of writing:
@@ -49,6 +50,7 @@ The constants $\eta>0$ and $N$ from the pinned-distance theorem are non-explicit
 - [`PRIORITY2_LDC_1082.md`](PRIORITY2_LDC_1082.md) — **Priority 2:** unconditional LDC and linear improvement via the pinned-distance theorem; local Lean 4.35.0 rebuild and axiom audit.
 - [`A90_ANALYSIS_1082.md`](A90_ANALYSIS_1082.md) — Analysis of $A_{90}(P)=\sum_\theta |n_\theta-n_{\theta+\pi/2}|$: exact $n=5$ witness in $\mathbb{Z}[\sqrt5]^2$, $n=8$ numerical/105-digit witness, infinite families with $A_{90}\approx(7/32)n^2$, and why small $A_{90}$ does not threaten the defect bound.
 - [`SYMMETRY_THEOREM_1082.md`](SYMMETRY_THEOREM_1082.md) — Rotationally symmetric sets: overlap lemma, the $k\ge17\sqrt n$ theorem, exhaustive two- and three-orbit cases, consequence for $n=18$, and a cyclotomic counterexample search (`rust/src/bin/{two_orbits,three_orbits,orbit_search}.rs`, `scripts/verify_orbits.py`).
+- [`N18_SYMMETRY_1082.md`](N18_SYMMETRY_1082.md) — The 18-point sets with at most 8 distances and a rotation of order 2 or 3: exactly two, both in the triangular lattice and with collinear triples (`rust/src/bin/{central_symmetry,threefold_symmetry}.rs`, `scripts/verify_{central,threefold}.py`).
 - [`QWEN_NOTES_1082.md`](QWEN_NOTES_1082.md) — Research log (search campaigns, exact constructions, records, failed attempts).
 - [`verify_1082.py`](verify_1082.py) — Standalone exact integer verification of the $n=16,17$ classification closure (Amit–Claude sets $E_1,E_2$, palettes, collinear triples, maximum no-3-collinear subset, regular polygons).
 - [`scripts/`](scripts/) — All Python verification and exploration scripts (standard library only), including:
