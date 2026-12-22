@@ -31,6 +31,8 @@ if __name__ == "__main__":
     run("verify_lattice.py")
     run("lower_bound_audit.py")
     run("verify_orbits.py")
+    run("verify_central.py")
+    run("verify_threefold.py")
     # Independent Python optimality cross-check on standard/selected palettes
     run("verify_lattice_opt.py", ("tri",))
     run("verify_lattice_opt.py", ("square",))

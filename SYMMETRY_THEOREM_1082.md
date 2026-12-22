@@ -5,6 +5,7 @@ Fecha: 2026-12-21.
 **Estado.** #1082 (Q1) sigue **abierto**. Aquí se prueba Q1 para una clase de conjuntos: los
 invariantes bajo una rotación de orden grande respecto de su tamaño. Consecuencia para la frontera
 $n=18$: un contraejemplo de 18 puntos solo puede tener simetría rotacional de orden 1, 2 o 3.
+**Actualización:** los órdenes 2 y 3 también quedan excluidos; véase `N18_SYMMETRY_1082.md`.
 
 | Resultado | Rigor |
 |---|---|
@@ -191,11 +192,8 @@ $n\ge9$ todos los empates eran subconjuntos de una sola circunferencia.
 
 ## 7. Qué falta
 
-1. **$n=18$ con $k=3$** (6 triángulos equiláteros concéntricos) y **$k=2$** (9 pares antipodales): demasiados
-   parámetros para la enumeración de §4. Para $k=3$ ayuda una relación lineal exacta: si $a,b,c$ son los
-   cuadrados de las distancias de un punto del triángulo $j$ a los vértices del triángulo $i$ y $s_i,s_j$ los
-   cuadrados de los lados, entonces $a+b+c=s_i+s_j$ y $3(a^2+b^2+c^2+s_i^2)=(a+b+c+s_i)^2$, con todos los
-   valores en una paleta de 8.
+1. ~~$n=18$ con $k=3$ y $k=2$~~: **resuelto** en `N18_SYMMETRY_1082.md`. Un contraejemplo de 18 puntos no tiene
+   ninguna simetría rotacional.
 2. **Conjuntos sin simetría**: nada de lo anterior aplica. La mejor cota general sigue siendo
    $(\frac13+\eta)n$, y pasar de ahí a $n/2$ requiere una idea nueva.
 3. El exponente $\sqrt n$ del Teorema 1 es el límite de este método: con solapamientos por pares acotados por una

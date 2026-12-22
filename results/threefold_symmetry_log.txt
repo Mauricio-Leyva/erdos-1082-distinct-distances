@@ -1,0 +1,315 @@
+D=3 M=2 block 0/1: 4 of 4 multiplicity vectors, flats by dimension [0, 4, 0]
+dimension 1: 4 flats, 238 cells, 4 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+  FOUND irrational root of [1, -2, -2] on the line [[0, 1, 2], [1, 1, 2]] multiplicities {[1, 0, 1]}
+  FOUND irrational root of [1, 0, -3] on the line [[0, 0, 1], [1, 2, 2]] multiplicities {[0, 1, 1]}
+  FOUND palette [1, 3, 4] multiplicities {[0, 2, 0], [1, 0, 1]}
+undecided flats: 0
+D=4 M=3 block 0/1: 11 of 11 multiplicity vectors, flats by dimension [0, 5, 1, 0]
+  UNDECIDED [0, 0, 3, 0]: [[0, 0, 1, 2], [0, 1, 1, 1], [1, 1, 2, 2]]
+dimension 2: 1 flats, 43 cells, 1 flats left, 121 generic cells, 1 undecided
+dimension 1: 5 flats, 121 cells, 2 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+  FOUND irrational root of [1, -2, -2] on the line [[0, 1, 2, 4], [1, 1, 2, 3]] multiplicities {[1, 0, 1, 1]}
+  FOUND palette [1, 3, 4, 7] multiplicities {[1, 0, 1, 1]}
+undecided flats: 1
+D=5 M=4 block 0/1: 34 of 34 multiplicity vectors, flats by dimension [0, 22, 6, 0, 0]
+dimension 2: 6 flats, 46 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 1: 22 flats, 112 cells, 1 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+  FOUND palette [1, 3, 4, 7, 9] multiplicities {[1, 0, 1, 2, 0]}
+undecided flats: 0
+D=6 M=5 block 0/1: 114 of 114 multiplicity vectors, flats by dimension [0, 204, 76, 0, 0, 0]
+dimension 2: 76 flats, 306 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 1: 204 flats, 330 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=6 M=4 block 0/1: 77 of 77 multiplicity vectors, flats by dimension [1, 956, 1109, 51, 0, 0]
+  UNDECIDED [0, 0, 0, 4, 0, 0]: [[0, 0, 0, 1, 2, 2], [0, 0, 1, 1, 1, 2], [0, 1, 2, 2, 2, 2], [1, 1, 1, 2, 2, 2]]
+dimension 3: 51 flats, 2887 cells, 2 flats left, 35712 generic cells, 1 undecided
+  UNDECIDED [0, 1, 0, 1, 1, 1]: [[0, 0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [1, 1, 1, 2, 3, 3]]
+  UNDECIDED [0, 2, 0, 0, 2, 0]: [[0, 0, 0, 1, 1, 2], [0, 1, 2, 2, 3, 4], [1, 2, 2, 3, 4, 4], [1, 3, 4, 4, 6, 6]]
+  UNDECIDED [1, 0, 0, 1, 2, 0]: [[0, 1, 1, 1, 2, 3], [1, 1, 1, 2, 3, 3], [1, 1, 2, 2, 3, 3]]
+  UNDECIDED [1, 0, 1, 2, 0, 0]: [[0, 1, 1, 2, 2, 3], [0, 1, 1, 2, 3, 3], [1, 1, 2, 3, 3, 3]]
+  UNDECIDED [1, 0, 1, 2, 0, 0]: [[0, 0, 0, 0, 0, 1], [0, 1, 1, 2, 3, 3], [1, 1, 2, 3, 3, 3]]
+  UNDECIDED [1, 0, 0, 1, 2, 0]: [[0, 0, 1, 1, 2, 3], [0, 1, 1, 1, 2, 3], [1, 1, 1, 2, 3, 3]]
+  UNDECIDED [0, 1, 0, 1, 2, 0]: [[0, 0, 1, 1, 2, 3], [0, 1, 1, 2, 3, 3], [1, 1, 1, 2, 3, 3]]
+  UNDECIDED [1, 0, 1, 0, 2, 0]: [[0, 1, 1, 1, 2, 3], [0, 1, 1, 2, 2, 3], [1, 1, 2, 2, 3, 3], [1, 1, 2, 3, 3, 3]]
+dimension 2: 1111 flats, 145028 cells, 12 flats left, 1424968 generic cells, 8 undecided
+dimension 1: 957 flats, 2751 cells, 11 flats left, 0 generic cells, 0 undecided
+dimension 0: 1 palettes
+  FOUND palette [1, 2, 3, 4, 7, 9] multiplicities {[1, 0, 0, 1, 2, 0]}
+  FOUND palette [1, 2, 6, 8, 14, 18] multiplicities {[0, 1, 0, 1, 2, 0]}
+  FOUND palette [1, 3, 4, 6, 7, 9] multiplicities {[1, 0, 1, 0, 2, 0]}
+  FOUND palette [1, 3, 4, 7, 8, 9] multiplicities {[1, 0, 1, 2, 0, 0]}
+  FOUND palette [1, 3, 4, 7, 9, 10] multiplicities {[1, 0, 1, 2, 0, 0]}
+  FOUND palette [1, 3, 4, 7, 9, 12] multiplicities {[1, 0, 1, 2, 0, 0]}
+  FOUND palette [1, 3, 4, 7, 9, 13] multiplicities {[1, 0, 1, 1, 0, 1]}
+  FOUND palette [2, 5, 6, 8, 14, 18] multiplicities {[1, 0, 0, 1, 2, 0]}
+  FOUND palette [2, 6, 7, 8, 14, 18] multiplicities {[1, 0, 0, 1, 2, 0]}
+undecided flats: 9
+D=8 M=6 block 0/40: 23 of 910 multiplicity vectors, flats by dimension [0, 3294, 4277, 347, 4, 0, 0, 0]
+dimension 4: 4 flats, 2462 cells, 4 flats left, 283 generic cells, 0 undecided
+dimension 3: 538 flats, 27484 cells, 28 flats left, 562 generic cells, 0 undecided
+dimension 2: 4602 flats, 33914 cells, 8 flats left, 227 generic cells, 0 undecided
+dimension 1: 3378 flats, 8092 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 1/40: 23 of 910 multiplicity vectors, flats by dimension [0, 2746, 3534, 387, 0, 0, 0, 0]
+dimension 3: 387 flats, 17319 cells, 14 flats left, 500 generic cells, 0 undecided
+dimension 2: 3634 flats, 30646 cells, 7 flats left, 216 generic cells, 0 undecided
+dimension 1: 2822 flats, 6132 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 2/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4583, 7742, 2688, 105, 0, 0, 0]
+dimension 4: 105 flats, 27374 cells, 60 flats left, 1920 generic cells, 0 undecided
+dimension 3: 2836 flats, 79626 cells, 90 flats left, 2117 generic cells, 0 undecided
+dimension 2: 8205 flats, 65790 cells, 36 flats left, 1451 generic cells, 0 undecided
+dimension 1: 5000 flats, 9542 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 3/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4103, 5584, 480, 0, 0, 0, 0]
+dimension 3: 480 flats, 19545 cells, 13 flats left, 98 generic cells, 0 undecided
+dimension 2: 5709 flats, 47795 cells, 8 flats left, 494 generic cells, 0 undecided
+dimension 1: 4207 flats, 9097 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 4/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4335, 5728, 631, 0, 0, 0, 0]
+dimension 3: 631 flats, 21833 cells, 20 flats left, 657 generic cells, 0 undecided
+dimension 2: 5917 flats, 47389 cells, 17 flats left, 737 generic cells, 0 undecided
+dimension 1: 4505 flats, 8679 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 5/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4076, 5819, 477, 1, 0, 0, 0]
+dimension 4: 1 flats, 1025 cells, 1 flats left, 288 generic cells, 0 undecided
+dimension 3: 548 flats, 41014 cells, 70 flats left, 2247 generic cells, 0 undecided
+dimension 2: 6586 flats, 62073 cells, 24 flats left, 1430 generic cells, 0 undecided
+dimension 1: 4278 flats, 7600 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 6/40: 23 of 910 multiplicity vectors, flats by dimension [0, 7380, 9597, 562, 1, 0, 0, 0]
+dimension 4: 1 flats, 825 cells, 1 flats left, 160 generic cells, 0 undecided
+dimension 3: 593 flats, 64091 cells, 125 flats left, 5672 generic cells, 0 undecided
+dimension 2: 10521 flats, 141104 cells, 108 flats left, 5402 generic cells, 0 undecided
+dimension 1: 8338 flats, 13920 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 7/40: 23 of 910 multiplicity vectors, flats by dimension [0, 3944, 4880, 164, 1, 0, 0, 0]
+dimension 4: 1 flats, 1203 cells, 1 flats left, 283 generic cells, 0 undecided
+dimension 3: 246 flats, 28100 cells, 46 flats left, 1911 generic cells, 0 undecided
+dimension 2: 5504 flats, 75229 cells, 60 flats left, 2084 generic cells, 0 undecided
+dimension 1: 4523 flats, 9447 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 8/40: 23 of 910 multiplicity vectors, flats by dimension [0, 5883, 6207, 170, 1, 0, 0, 0]
+dimension 4: 1 flats, 1241 cells, 1 flats left, 322 generic cells, 0 undecided
+dimension 3: 229 flats, 24073 cells, 34 flats left, 810 generic cells, 0 undecided
+dimension 2: 6480 flats, 110020 cells, 88 flats left, 5936 generic cells, 0 undecided
+dimension 1: 6744 flats, 11996 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 9/40: 23 of 910 multiplicity vectors, flats by dimension [0, 8484, 10601, 654, 6, 0, 0, 0]
+dimension 4: 6 flats, 3476 cells, 6 flats left, 520 generic cells, 0 undecided
+dimension 3: 848 flats, 76635 cells, 108 flats left, 3081 generic cells, 0 undecided
+dimension 2: 11631 flats, 155812 cells, 95 flats left, 4334 generic cells, 0 undecided
+dimension 1: 9183 flats, 19577 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 10/40: 23 of 910 multiplicity vectors, flats by dimension [1, 5894, 6437, 553, 0, 0, 0, 0]
+dimension 3: 553 flats, 28306 cells, 38 flats left, 1005 generic cells, 0 undecided
+dimension 2: 6796 flats, 54021 cells, 13 flats left, 605 generic cells, 0 undecided
+dimension 1: 6009 flats, 12229 cells, 3 flats left, 0 generic cells, 0 undecided
+dimension 0: 1 palettes
+  FOUND palette [1, 3, 4, 7, 9, 12, 13, 16] multiplicities {[0, 2, 0, 0, 2, 2, 0, 0]}
+undecided flats: 0
+D=8 M=6 block 11/40: 23 of 910 multiplicity vectors, flats by dimension [0, 5171, 5378, 422, 0, 0, 0, 0]
+dimension 3: 422 flats, 19259 cells, 23 flats left, 452 generic cells, 0 undecided
+dimension 2: 5498 flats, 45429 cells, 13 flats left, 404 generic cells, 0 undecided
+dimension 1: 5282 flats, 12354 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 12/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4503, 4649, 385, 0, 0, 0, 0]
+dimension 3: 385 flats, 13879 cells, 12 flats left, 379 generic cells, 0 undecided
+dimension 2: 4731 flats, 45189 cells, 27 flats left, 1227 generic cells, 0 undecided
+dimension 1: 4811 flats, 9183 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 13/40: 23 of 910 multiplicity vectors, flats by dimension [0, 3167, 4088, 433, 9, 0, 0, 0]
+dimension 4: 9 flats, 3232 cells, 9 flats left, 330 generic cells, 0 undecided
+dimension 3: 483 flats, 19689 cells, 20 flats left, 848 generic cells, 0 undecided
+dimension 2: 4140 flats, 27850 cells, 8 flats left, 231 generic cells, 0 undecided
+dimension 1: 3224 flats, 5752 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 14/40: 23 of 910 multiplicity vectors, flats by dimension [0, 2732, 3753, 386, 0, 0, 0, 0]
+dimension 3: 386 flats, 14407 cells, 14 flats left, 284 generic cells, 0 undecided
+dimension 2: 3853 flats, 22844 cells, 1 flats left, 35 generic cells, 0 undecided
+dimension 1: 2744 flats, 5092 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 15/40: 23 of 910 multiplicity vectors, flats by dimension [0, 9692, 20025, 5239, 132, 0, 0, 0]
+dimension 4: 132 flats, 43780 cells, 75 flats left, 4456 generic cells, 0 undecided
+dimension 3: 5528 flats, 169334 cells, 292 flats left, 6487 generic cells, 0 undecided
+dimension 2: 21172 flats, 103991 cells, 30 flats left, 1276 generic cells, 0 undecided
+dimension 1: 10003 flats, 15501 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 16/40: 23 of 910 multiplicity vectors, flats by dimension [0, 7124, 8551, 568, 0, 0, 0, 0]
+dimension 3: 568 flats, 26599 cells, 32 flats left, 1265 generic cells, 0 undecided
+dimension 2: 8708 flats, 72331 cells, 32 flats left, 1554 generic cells, 0 undecided
+dimension 1: 7424 flats, 11910 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 17/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4832, 4822, 282, 0, 0, 0, 0]
+dimension 3: 282 flats, 14603 cells, 22 flats left, 420 generic cells, 0 undecided
+dimension 2: 4985 flats, 47039 cells, 14 flats left, 690 generic cells, 0 undecided
+dimension 1: 4971 flats, 10241 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 18/40: 23 of 910 multiplicity vectors, flats by dimension [0, 10983, 11150, 877, 4, 0, 0, 0]
+dimension 4: 4 flats, 3230 cells, 4 flats left, 755 generic cells, 0 undecided
+dimension 3: 1098 flats, 83946 cells, 155 flats left, 3831 generic cells, 0 undecided
+dimension 2: 12930 flats, 131306 cells, 72 flats left, 2512 generic cells, 0 undecided
+dimension 1: 11660 flats, 24384 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 19/40: 23 of 910 multiplicity vectors, flats by dimension [0, 15142, 19707, 2693, 47, 0, 0, 0]
+dimension 4: 47 flats, 16699 cells, 27 flats left, 1863 generic cells, 0 undecided
+dimension 3: 2895 flats, 185867 cells, 317 flats left, 9465 generic cells, 0 undecided
+dimension 2: 22098 flats, 249112 cells, 145 flats left, 5673 generic cells, 0 undecided
+dimension 1: 16591 flats, 34097 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 20/40: 23 of 910 multiplicity vectors, flats by dimension [1, 12044, 16662, 3396, 102, 0, 0, 0]
+dimension 4: 102 flats, 36114 cells, 73 flats left, 4744 generic cells, 0 undecided
+dimension 3: 3733 flats, 174258 cells, 338 flats left, 8297 generic cells, 0 undecided
+dimension 2: 17846 flats, 150113 cells, 70 flats left, 3724 generic cells, 0 undecided
+dimension 1: 12608 flats, 23258 cells, 1 flats left, 0 generic cells, 0 undecided
+dimension 0: 1 palettes
+  FOUND palette [1, 3, 4, 7, 9, 12, 13, 16] multiplicities {[1, 0, 1, 2, 0, 0, 2, 0]}
+undecided flats: 0
+D=8 M=6 block 21/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4324, 4286, 238, 0, 0, 0, 0]
+dimension 3: 238 flats, 22707 cells, 39 flats left, 1042 generic cells, 0 undecided
+dimension 2: 4429 flats, 39492 cells, 15 flats left, 558 generic cells, 0 undecided
+dimension 1: 4493 flats, 8799 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 22/40: 23 of 910 multiplicity vectors, flats by dimension [1, 5368, 7211, 713, 12, 0, 0, 0]
+dimension 4: 12 flats, 6056 cells, 9 flats left, 592 generic cells, 0 undecided
+dimension 3: 785 flats, 43163 cells, 55 flats left, 1484 generic cells, 0 undecided
+dimension 2: 7358 flats, 50212 cells, 16 flats left, 594 generic cells, 0 undecided
+dimension 1: 5554 flats, 9078 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 1 palettes
+undecided flats: 0
+D=8 M=6 block 23/40: 23 of 910 multiplicity vectors, flats by dimension [0, 5290, 6286, 294, 0, 0, 0, 0]
+dimension 3: 294 flats, 22579 cells, 38 flats left, 831 generic cells, 0 undecided
+dimension 2: 6505 flats, 64081 cells, 38 flats left, 1442 generic cells, 0 undecided
+dimension 1: 5581 flats, 9811 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 24/40: 23 of 910 multiplicity vectors, flats by dimension [0, 7655, 18002, 6608, 205, 0, 0, 0]
+dimension 4: 205 flats, 57942 cells, 105 flats left, 6067 generic cells, 0 undecided
+dimension 3: 6888 flats, 222517 cells, 394 flats left, 9328 generic cells, 0 undecided
+dimension 2: 19317 flats, 87973 cells, 31 flats left, 1097 generic cells, 0 undecided
+dimension 1: 7954 flats, 11680 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 25/40: 23 of 910 multiplicity vectors, flats by dimension [0, 5828, 6182, 535, 0, 0, 0, 0]
+dimension 3: 535 flats, 26319 cells, 28 flats left, 464 generic cells, 0 undecided
+dimension 2: 6281 flats, 41303 cells, 6 flats left, 265 generic cells, 0 undecided
+dimension 1: 5863 flats, 10587 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 26/40: 23 of 910 multiplicity vectors, flats by dimension [0, 4884, 5699, 517, 0, 0, 0, 0]
+dimension 3: 517 flats, 29406 cells, 23 flats left, 471 generic cells, 0 undecided
+dimension 2: 5824 flats, 39769 cells, 5 flats left, 143 generic cells, 0 undecided
+dimension 1: 4918 flats, 9098 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 27/40: 23 of 910 multiplicity vectors, flats by dimension [0, 5777, 6523, 478, 0, 0, 0, 0]
+dimension 3: 478 flats, 33209 cells, 54 flats left, 1364 generic cells, 0 undecided
+dimension 2: 7065 flats, 65266 cells, 24 flats left, 1044 generic cells, 0 undecided
+dimension 1: 5991 flats, 12321 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 28/40: 23 of 910 multiplicity vectors, flats by dimension [0, 6273, 6725, 435, 1, 0, 0, 0]
+dimension 4: 1 flats, 707 cells, 1 flats left, 115 generic cells, 0 undecided
+dimension 3: 487 flats, 45388 cells, 57 flats left, 1789 generic cells, 0 undecided
+dimension 2: 7376 flats, 85988 cells, 57 flats left, 2480 generic cells, 0 undecided
+dimension 1: 6817 flats, 12857 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 29/40: 23 of 910 multiplicity vectors, flats by dimension [0, 7909, 17165, 6000, 175, 0, 0, 0]
+dimension 4: 175 flats, 74001 cells, 141 flats left, 9175 generic cells, 0 undecided
+dimension 3: 6811 flats, 264645 cells, 309 flats left, 4984 generic cells, 0 undecided
+dimension 2: 17999 flats, 75657 cells, 8 flats left, 217 generic cells, 0 undecided
+dimension 1: 7946 flats, 11326 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 30/40: 22 of 910 multiplicity vectors, flats by dimension [0, 2449, 3495, 357, 1, 0, 0, 0]
+dimension 4: 1 flats, 543 cells, 1 flats left, 60 generic cells, 0 undecided
+dimension 3: 391 flats, 17719 cells, 15 flats left, 230 generic cells, 0 undecided
+dimension 2: 3577 flats, 19447 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 1: 2449 flats, 4335 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 31/40: 22 of 910 multiplicity vectors, flats by dimension [0, 5346, 9194, 1397, 0, 0, 0, 0]
+dimension 3: 1397 flats, 40832 cells, 41 flats left, 922 generic cells, 0 undecided
+dimension 2: 9311 flats, 47753 cells, 8 flats left, 385 generic cells, 0 undecided
+dimension 1: 5418 flats, 8514 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 32/40: 22 of 910 multiplicity vectors, flats by dimension [0, 4491, 5821, 404, 0, 0, 0, 0]
+dimension 3: 404 flats, 24788 cells, 24 flats left, 680 generic cells, 0 undecided
+dimension 2: 5987 flats, 60709 cells, 33 flats left, 2249 generic cells, 0 undecided
+dimension 1: 4900 flats, 8384 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 33/40: 22 of 910 multiplicity vectors, flats by dimension [0, 3444, 4539, 505, 19, 0, 0, 0]
+dimension 4: 19 flats, 6172 cells, 13 flats left, 940 generic cells, 0 undecided
+dimension 3: 623 flats, 36004 cells, 50 flats left, 1387 generic cells, 0 undecided
+dimension 2: 4869 flats, 39861 cells, 14 flats left, 652 generic cells, 0 undecided
+dimension 1: 3591 flats, 7595 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 34/40: 22 of 910 multiplicity vectors, flats by dimension [0, 8732, 11798, 1218, 17, 0, 0, 0]
+dimension 4: 17 flats, 8092 cells, 14 flats left, 786 generic cells, 0 undecided
+dimension 3: 1384 flats, 88955 cells, 109 flats left, 2941 generic cells, 0 undecided
+dimension 2: 12411 flats, 106331 cells, 49 flats left, 2003 generic cells, 0 undecided
+dimension 1: 9107 flats, 14563 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 35/40: 22 of 910 multiplicity vectors, flats by dimension [1, 6391, 7681, 592, 1, 0, 0, 0]
+dimension 4: 1 flats, 879 cells, 1 flats left, 176 generic cells, 0 undecided
+dimension 3: 638 flats, 29342 cells, 27 flats left, 601 generic cells, 0 undecided
+dimension 2: 7827 flats, 56929 cells, 15 flats left, 821 generic cells, 0 undecided
+dimension 1: 6552 flats, 10894 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 1 palettes
+undecided flats: 0
+D=8 M=6 block 36/40: 22 of 910 multiplicity vectors, flats by dimension [0, 3131, 4579, 324, 0, 0, 0, 0]
+dimension 3: 324 flats, 12361 cells, 4 flats left, 104 generic cells, 0 undecided
+dimension 2: 4586 flats, 27410 cells, 4 flats left, 175 generic cells, 0 undecided
+dimension 1: 3175 flats, 5377 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 37/40: 22 of 910 multiplicity vectors, flats by dimension [0, 2447, 4339, 486, 3, 0, 0, 0]
+dimension 4: 3 flats, 1878 cells, 3 flats left, 170 generic cells, 0 undecided
+dimension 3: 523 flats, 21997 cells, 14 flats left, 278 generic cells, 0 undecided
+dimension 2: 4376 flats, 22858 cells, 2 flats left, 47 generic cells, 0 undecided
+dimension 1: 2474 flats, 4332 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 38/40: 22 of 910 multiplicity vectors, flats by dimension [0, 2696, 3447, 403, 9, 0, 0, 0]
+dimension 4: 9 flats, 1464 cells, 6 flats left, 83 generic cells, 0 undecided
+dimension 3: 447 flats, 18792 cells, 21 flats left, 615 generic cells, 0 undecided
+dimension 2: 3592 flats, 28653 cells, 15 flats left, 570 generic cells, 0 undecided
+dimension 1: 2878 flats, 5052 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
+D=8 M=6 block 39/40: 22 of 910 multiplicity vectors, flats by dimension [0, 3230, 4560, 392, 3, 0, 0, 0]
+dimension 4: 3 flats, 2195 cells, 3 flats left, 396 generic cells, 0 undecided
+dimension 3: 579 flats, 35144 cells, 38 flats left, 685 generic cells, 0 undecided
+dimension 2: 5129 flats, 37730 cells, 10 flats left, 368 generic cells, 0 undecided
+dimension 1: 3333 flats, 6719 cells, 0 flats left, 0 generic cells, 0 undecided
+dimension 0: 0 palettes
+undecided flats: 0
