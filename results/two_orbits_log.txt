@@ -1,0 +1,23 @@
+k=  3 n=  6 min d=  3  d-k=  0  R=0.366025403784 phase=0 candidates=6
+k=  4 n=  8 min d=  4  d-k=  0  R=0.517638090205 phase=pi/k candidates=16
+k=  5 n= 10 min d=  5  d-k=  0  R=0.381966011250 phase=pi/k candidates=22
+k=  6 n= 12 min d=  6  d-k=  0  R=0.577350269190 phase=pi/k candidates=32
+k=  7 n= 14 min d=  9  d-k=  2  R=0.132232521765 phase=0 candidates=50
+k=  8 n= 16 min d=  9  d-k=  1  R=0.414213562373 phase=0 candidates=68
+k=  9 n= 18 min d= 10  d-k=  1  R=0.532088886238 phase=0 candidates=70
+k= 10 n= 20 min d= 11  d-k=  1  R=0.618033988750 phase=0 candidates=110
+k= 11 n= 22 min d= 15  d-k=  4  R=0.084440329050 phase=0 candidates=138
+k= 12 n= 24 min d= 12  d-k=  0  R=0.517638090205 phase=pi/k candidates=122
+k= 13 n= 26 min d= 18  d-k=  5  R=0.070553655912 phase=0 candidates=192
+k= 14 n= 28 min d= 19  d-k=  5  R=0.246979603717 phase=0 candidates=228
+k= 15 n= 30 min d= 19  d-k=  4  R=0.209056926535 phase=0 candidates=236
+k= 16 n= 32 min d= 21  d-k=  5  R=0.414213562373 phase=0 candidates=294
+k= 17 n= 34 min d= 24  d-k=  7  R=0.053732935385 phase=0 candidates=344
+k= 18 n= 36 min d= 22  d-k=  4  R=0.347296355334 phase=0 candidates=312
+k= 19 n= 38 min d= 27  d-k=  8  R=0.048105213926 phase=0 candidates=430
+k= 20 n= 40 min d= 25  d-k=  5  R=0.618033988750 phase=0 candidates=446
+k= 21 n= 42 min d= 28  d-k=  7  R=0.445041867913 phase=0 candidates=484
+k= 22 n= 44 min d= 31  d-k=  9  R=0.169169973996 phase=0 candidates=586
+k= 23 n= 46 min d= 33  d-k= 10  R=0.039522075778 phase=0 candidates=642
+k= 24 n= 48 min d= 30  d-k=  6  R=0.541196100146 phase=pi/k candidates=568
+k=3..120: candidates=727837 min(d-k)=0 violations=0

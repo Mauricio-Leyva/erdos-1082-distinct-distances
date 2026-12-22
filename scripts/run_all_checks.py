@@ -30,6 +30,7 @@ if __name__ == "__main__":
     run("priority2_audit.py")
     run("verify_lattice.py")
     run("lower_bound_audit.py")
+    run("verify_orbits.py")
     # Independent Python optimality cross-check on standard/selected palettes
     run("verify_lattice_opt.py", ("tri",))
     run("verify_lattice_opt.py", ("square",))
