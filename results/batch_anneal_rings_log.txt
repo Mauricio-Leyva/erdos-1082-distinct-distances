@@ -1,0 +1,72 @@
+anneal batch n=18 k=8 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2 restarts=5791
+BEST_LOWD  n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_OK    n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_NC    n=18 k=8 F=1.661299e-4 Fcl=1.661299e-4 Fcol=0.000000e0 D3=118 maxrel=5.59e-4 minh=3.14e-2
+rings batch n=18 k=8 tasks=34 seconds=8 threads=12
+BEST_TOTAL n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_LOWD  n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_OK    n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+anneal batch n=20 k=9 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=20 k=9 F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.31e-15 minh=7.92e-2 restarts=4094
+BEST_LOWD  n=20 k=9 F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.31e-15 minh=7.92e-2
+BEST_OK    n=20 k=9 F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.31e-15 minh=7.92e-2
+BEST_NC    n=20 k=9 F=5.785318e-5 Fcl=5.785318e-5 Fcol=0.000000e0 D3=10 maxrel=4.07e-4 minh=4.14e-2
+rings batch n=20 k=9 tasks=46 seconds=8 threads=12
+BEST_TOTAL n=20 k=9 parts=[20] center=false F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.66e-15 minh=7.92e-2
+BEST_LOWD  n=20 k=9 parts=[20] center=false F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.66e-15 minh=7.92e-2
+BEST_OK    n=20 k=9 parts=[20] center=false F=1.010513e-5 Fcl=1.010513e-5 Fcol=0.000000e0 D3=10 maxrel=2.66e-15 minh=7.92e-2
+anneal batch n=22 k=10 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=22 k=10 F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2 restarts=3275
+BEST_LOWD  n=22 k=10 F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2
+BEST_OK    n=22 k=10 F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2
+BEST_NC    n=22 k=10 F=2.360704e-4 Fcl=2.360704e-4 Fcol=0.000000e0 D3=179 maxrel=4.96e-4 minh=5.66e-3
+rings batch n=22 k=10 tasks=62 seconds=8 threads=12
+BEST_TOTAL n=22 k=10 parts=[22] center=false F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2
+BEST_LOWD  n=22 k=10 parts=[22] center=false F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2
+BEST_OK    n=22 k=10 parts=[22] center=false F=6.278972e-6 Fcl=6.278972e-6 Fcol=0.000000e0 D3=11 maxrel=5.07e-15 minh=7.19e-2
+anneal batch n=24 k=11 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=24 k=11 F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2 restarts=2605
+BEST_LOWD  n=24 k=11 F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2
+BEST_OK    n=24 k=11 F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2
+BEST_NC    n=24 k=11 F=8.672920e-5 Fcl=8.672920e-5 Fcol=0.000000e0 D3=212 maxrel=8.18e-4 minh=2.76e-2
+rings batch n=24 k=11 tasks=81 seconds=8 threads=12
+BEST_TOTAL n=24 k=11 parts=[24] center=false F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2
+BEST_LOWD  n=24 k=11 parts=[24] center=false F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2
+BEST_OK    n=24 k=11 parts=[24] center=false F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 maxrel=4.47e-15 minh=6.58e-2
+anneal batch n=26 k=12 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=26 k=12 F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2 restarts=2033
+BEST_LOWD  n=26 k=12 F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2
+BEST_OK    n=26 k=12 F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2
+BEST_NC    n=26 k=12 F=2.049113e-4 Fcl=2.025867e-4 Fcol=2.324554e-6 D3=61 maxrel=1.34e-14 minh=3.99e-3
+rings batch n=26 k=12 tasks=103 seconds=8 threads=12
+BEST_TOTAL n=26 k=12 parts=[26] center=false F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2
+BEST_LOWD  n=26 k=12 parts=[26] center=false F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2
+BEST_OK    n=26 k=12 parts=[26] center=false F=2.726180e-6 Fcl=2.726180e-6 Fcol=0.000000e0 D3=13 maxrel=7.25e-15 minh=6.07e-2
+anneal batch n=28 k=13 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=28 k=13 F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=8.06e-15 minh=5.63e-2 restarts=1604
+BEST_LOWD  n=28 k=13 F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=8.06e-15 minh=5.63e-2
+BEST_OK    n=28 k=13 F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=8.06e-15 minh=5.63e-2
+BEST_NC    n=28 k=13 F=1.631751e-4 Fcl=1.631751e-4 Fcol=0.000000e0 D3=53 maxrel=1.48e-4 minh=4.35e-3
+rings batch n=28 k=13 tasks=130 seconds=8 threads=12
+BEST_TOTAL n=28 k=13 parts=[28] center=false F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=7.93e-15 minh=5.63e-2
+BEST_LOWD  n=28 k=13 parts=[28] center=false F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=7.93e-15 minh=5.63e-2
+BEST_OK    n=28 k=13 parts=[28] center=false F=1.882681e-6 Fcl=1.882681e-6 Fcol=0.000000e0 D3=14 maxrel=7.93e-15 minh=5.63e-2
+anneal batch n=30 k=14 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=30 k=14 F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2 restarts=1339
+BEST_LOWD  n=30 k=14 F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2
+BEST_OK    n=30 k=14 F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2
+BEST_NC    n=30 k=14 F=3.593935e-5 Fcl=3.593935e-5 Fcol=0.000000e0 D3=213 maxrel=9.41e-4 minh=1.40e-2
+rings batch n=30 k=14 tasks=161 seconds=8 threads=12
+BEST_TOTAL n=30 k=14 parts=[30] center=false F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2
+BEST_LOWD  n=30 k=14 parts=[30] center=false F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2
+BEST_OK    n=30 k=14 parts=[30] center=false F=1.333761e-6 Fcl=1.333761e-6 Fcol=0.000000e0 D3=15 maxrel=4.91e-15 minh=5.26e-2
+anneal batch n=32 k=15 threads=12 time=20s h0=0.004 wcol=1
+BEST_TOTAL n=32 k=15 F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.80e-15 minh=4.92e-2 restarts=1040
+BEST_LOWD  n=32 k=15 F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.80e-15 minh=4.92e-2
+BEST_OK    n=32 k=15 F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.80e-15 minh=4.92e-2
+BEST_NC    n=32 k=15 F=1.231360e-4 Fcl=1.231360e-4 Fcol=0.000000e0 D3=203 maxrel=1.73e-3 minh=6.76e-3
+rings batch n=32 k=15 tasks=196 seconds=8 threads=12
+BEST_TOTAL n=32 k=15 parts=[32] center=false F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.95e-15 minh=4.92e-2
+BEST_LOWD  n=32 k=15 parts=[32] center=false F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.95e-15 minh=4.92e-2
+BEST_OK    n=32 k=15 parts=[32] center=false F=9.661191e-7 Fcl=9.661191e-7 Fcol=0.000000e0 D3=16 maxrel=5.95e-15 minh=4.92e-2

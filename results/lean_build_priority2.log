@@ -1,0 +1,47 @@
+ÔÜá [3596/3617] Built Conjectures.ErdosPinnedDistanceWeakEmpirical (13s)
+warning: Conjectures\ErdosPinnedDistanceWeakEmpirical.lean: imports `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceWeakEmpirical.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceWeakEmpirical.lean: imports `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ÔÜá [3597/3617] Built Conjectures.ErdosPinnedDistanceCritical (15s)
+warning: Conjectures\ErdosPinnedDistanceCritical.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceCritical.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ÔÜá [3598/3617] Built Conjectures.ErdosPinnedDistances (18s)
+warning: Conjectures\ErdosPinnedDistances.lean: imports `Mathlib.Geometry.Euclidean.PerpBisector` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistances.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistances.lean: imports `Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistances.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3599/3617] Built Conjectures.ErdosPinnedDistanceQuadruples (21s)
+ÔÜá [3600/3617] Built Conjectures.ErdosPinnedDistanceDisks (21s)
+warning: Conjectures\ErdosPinnedDistanceDisks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceDisks.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3601/3617] Built Conjectures.ErdosPinnedDistanceParaboloid (21s)
+ÔÜá [3602/3617] Built Conjectures.ErdosPinnedDistanceGeometry (25s)
+warning: Conjectures\ErdosPinnedDistanceGeometry.lean: imports `Mathlib.Geometry.Euclidean.Circumcenter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3603/3617] Built Conjectures.ErdosPinnedDistanceDiameter (25s)
+Ô£ö [3604/3617] Built Conjectures.ErdosPinnedDistanceConcentration (15s)
+ÔÜá [3605/3617] Built Conjectures.ErdosPinnedDistanceLimit (16s)
+warning: Conjectures\ErdosPinnedDistanceLimit.lean: imports `Mathlib.MeasureTheory.Measure.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceLimit.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceLimit.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceLimit.lean: imports `Mathlib.Dynamics.Ergodic.MeasurePreserving` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ÔÜá [3606/3617] Built Conjectures.ErdosPinnedDistanceSequence (18s)
+warning: Conjectures\ErdosPinnedDistanceSequence.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3607/3617] Built Conjectures.ErdosPinnedDistanceWeakCounts (18s)
+Ô£ö [3608/3617] Built Conjectures.ErdosPinnedDistanceSupport (16s)
+ÔÜá [3609/3617] Built Conjectures.ErdosPinnedDistanceWeakCompact (18s)
+warning: Conjectures\ErdosPinnedDistanceWeakCompact.lean: imports `Mathlib.MeasureTheory.Measure.Prokhorov` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceWeakCompact.lean: imports `Mathlib.MeasureTheory.Measure.FiniteMeasureProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceWeakCompact.lean: imports `Mathlib.MeasureTheory.Measure.Portmanteau` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ÔÜá [3610/3617] Built Conjectures.ErdosPinnedDistanceMoments (20s)
+warning: Conjectures\ErdosPinnedDistanceMoments.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures\ErdosPinnedDistanceMoments.lean: imports `Mathlib.Topology.ContinuousMap.Algebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3611/3617] Built Conjectures.ErdosPinnedDistanceLiftSpan (15s)
+Ô£ö [3612/3617] Built Conjectures.ErdosPinnedDistanceWeakNormalize (18s)
+ÔÜá [3613/3617] Built Conjectures.ErdosPinnedDistanceCovariance (16s)
+warning: Conjectures\ErdosPinnedDistanceCovariance.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ÔÜá [3614/3617] Built Conjectures.ErdosPinnedDistanceWeakLaws (16s)
+warning: Conjectures\ErdosPinnedDistanceWeakLaws.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Ô£ö [3615/3617] Built Conjectures.ErdosPinnedDistanceRigidity (16s)
+Ô£ö [3616/3617] Built Conjectures.ErdosPinnedDistanceWeakConclusion (15s)
+Ô£ö [3617/3617] Built Conjectures.ErdosPinnedDistance (15s)
+Build completed successfully (3617 jobs).

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.exe
+.DS_Store
+rust/target/
+lean/.lake/
+results/elan_home/
+results/solved_conjectures/
+results/_repo_templates/

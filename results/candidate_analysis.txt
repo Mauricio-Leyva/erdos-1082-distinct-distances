@@ -1,0 +1,134 @@
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_batch_n18_k8_best_lowd.txt
+       # anneal batch n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_batch_n18_k8_best_ok.txt
+       # anneal batch n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_batch_n18_k8_best_total.txt
+       # anneal batch n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_deep_n18_k8_best_lowd.txt
+       # anneal deep n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_deep_n18_k8_best_ok.txt
+       # anneal deep n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_deep_n18_k8_best_total.txt
+       # anneal deep n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_soft_n18_k8_best_lowd.txt
+       # anneal soft n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_soft_n18_k8_best_ok.txt
+       # anneal soft n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 anneal_soft_n18_k8_best_total.txt
+       # anneal soft n=18 k=8 F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 maxrel=2.717e-15 minh=8.816e-2
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_batch_n18_k8_best_lowd.txt
+       # rings batch n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_batch_n18_k8_best_ok.txt
+       # rings batch n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_batch_n18_k8_best_total.txt
+       # rings batch n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_deep_n18_k8_best_lowd.txt
+       # rings deep n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_deep_n18_k8_best_ok.txt
+       # rings deep n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=  9 D4=  9 D6=  9 minh=8.82e-02 hull=18/18 col= 0 rings_deep_n18_k8_best_total.txt
+       # rings deep n=18 k=8 parts=[18] center=false F=1.709661989171e-5 Fcl=1.709661989171e-5 Fcol=0.000000000000e0 D(3e-4)=9 minh=8.816e-2 maxrel=2.717e-15
+n=18 D3=113 D4=139 D6=153 minh=3.17e-02 hull=17/18 col= 0 anneal_deep_n18_k8_best_nc.txt
+       # anneal deep n=18 k=8 F=1.591456877254e-4 Fcl=1.591456877254e-4 Fcol=0.000000000000e0 D(3e-4)=113 maxrel=5.966e-4 minh=3.169e-2
+n=18 D3=116 D4=141 D6=153 minh=3.20e-02 hull=17/18 col= 0 anneal_soft_n18_k8_best_nc.txt
+       # anneal soft n=18 k=8 F=1.696402310195e-4 Fcl=1.696402310195e-4 Fcol=0.000000000000e0 D(3e-4)=116 maxrel=7.919e-4 minh=3.196e-2
+n=18 D3=118 D4=137 D6=153 minh=3.14e-02 hull=17/18 col= 0 anneal_batch_n18_k8_best_nc.txt
+       # anneal batch n=18 k=8 F=1.661298914761e-4 Fcl=1.661298914761e-4 Fcol=0.000000000000e0 D(3e-4)=118 maxrel=5.591e-4 minh=3.140e-2
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 anneal_batch_n20_k9_best_lowd.txt
+       # anneal batch n=20 k=9 F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 maxrel=2.307e-15 minh=7.919e-2
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 anneal_batch_n20_k9_best_ok.txt
+       # anneal batch n=20 k=9 F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 maxrel=2.307e-15 minh=7.919e-2
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 anneal_batch_n20_k9_best_total.txt
+       # anneal batch n=20 k=9 F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 maxrel=2.307e-15 minh=7.919e-2
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 rings_batch_n20_k9_best_lowd.txt
+       # rings batch n=20 k=9 parts=[20] center=false F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 minh=7.919e-2 maxrel=2.661e-15
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 rings_batch_n20_k9_best_ok.txt
+       # rings batch n=20 k=9 parts=[20] center=false F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 minh=7.919e-2 maxrel=2.661e-15
+n=20 D3= 10 D4= 10 D6= 10 minh=7.92e-02 hull=20/20 col= 0 rings_batch_n20_k9_best_total.txt
+       # rings batch n=20 k=9 parts=[20] center=false F=1.010513048676e-5 Fcl=1.010513048676e-5 Fcol=0.000000000000e0 D(3e-4)=10 minh=7.919e-2 maxrel=2.661e-15
+n=20 D3= 10 D4= 11 D6=148 minh=4.14e-02 hull=19/20 col= 0 anneal_batch_n20_k9_best_nc.txt
+       # anneal batch n=20 k=9 F=5.785318357130e-5 Fcl=5.785318357130e-5 Fcol=0.000000000000e0 D(3e-4)=10 maxrel=4.074e-4 minh=4.142e-2
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 anneal_batch_n22_k10_best_lowd.txt
+       # anneal batch n=22 k=10 F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 maxrel=5.071e-15 minh=7.189e-2
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 anneal_batch_n22_k10_best_ok.txt
+       # anneal batch n=22 k=10 F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 maxrel=5.071e-15 minh=7.189e-2
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 anneal_batch_n22_k10_best_total.txt
+       # anneal batch n=22 k=10 F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 maxrel=5.071e-15 minh=7.189e-2
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 rings_batch_n22_k10_best_lowd.txt
+       # rings batch n=22 k=10 parts=[22] center=false F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 minh=7.189e-2 maxrel=5.071e-15
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 rings_batch_n22_k10_best_ok.txt
+       # rings batch n=22 k=10 parts=[22] center=false F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 minh=7.189e-2 maxrel=5.071e-15
+n=22 D3= 11 D4= 11 D6= 11 minh=7.19e-02 hull=22/22 col= 0 rings_batch_n22_k10_best_total.txt
+       # rings batch n=22 k=10 parts=[22] center=false F=6.278972447468e-6 Fcl=6.278972447468e-6 Fcol=0.000000000000e0 D(3e-4)=11 minh=7.189e-2 maxrel=5.071e-15
+n=22 D3=179 D4=202 D6=231 minh=5.66e-03 hull=20/22 col= 0 anneal_batch_n22_k10_best_nc.txt
+       # anneal batch n=22 k=10 F=2.360704162244e-4 Fcl=2.360704162244e-4 Fcol=0.000000000000e0 D(3e-4)=179 maxrel=4.958e-4 minh=5.659e-3
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 anneal_batch_n24_k11_best_lowd.txt
+       # anneal batch n=24 k=11 F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 maxrel=4.466e-15 minh=6.583e-2
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 anneal_batch_n24_k11_best_ok.txt
+       # anneal batch n=24 k=11 F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 maxrel=4.466e-15 minh=6.583e-2
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 anneal_batch_n24_k11_best_total.txt
+       # anneal batch n=24 k=11 F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 maxrel=4.466e-15 minh=6.583e-2
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 rings_batch_n24_k11_best_lowd.txt
+       # rings batch n=24 k=11 parts=[24] center=false F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 minh=6.583e-2 maxrel=4.466e-15
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 rings_batch_n24_k11_best_ok.txt
+       # rings batch n=24 k=11 parts=[24] center=false F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 minh=6.583e-2 maxrel=4.466e-15
+n=24 D3= 12 D4= 12 D6= 12 minh=6.58e-02 hull=24/24 col= 0 rings_batch_n24_k11_best_total.txt
+       # rings batch n=24 k=11 parts=[24] center=false F=4.066133161851e-6 Fcl=4.066133161851e-6 Fcol=0.000000000000e0 D(3e-4)=12 minh=6.583e-2 maxrel=4.466e-15
+n=24 D3=212 D4=256 D6=276 minh=2.76e-02 hull=23/24 col= 0 anneal_batch_n24_k11_best_nc.txt
+       # anneal batch n=24 k=11 F=8.672920303256e-5 Fcl=8.672920303256e-5 Fcol=0.000000000000e0 D(3e-4)=212 maxrel=8.177e-4 minh=2.757e-2
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 anneal_batch_n26_k12_best_lowd.txt
+       # anneal batch n=26 k=12 F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 maxrel=7.253e-15 minh=6.071e-2
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 anneal_batch_n26_k12_best_ok.txt
+       # anneal batch n=26 k=12 F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 maxrel=7.253e-15 minh=6.071e-2
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 anneal_batch_n26_k12_best_total.txt
+       # anneal batch n=26 k=12 F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 maxrel=7.253e-15 minh=6.071e-2
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 rings_batch_n26_k12_best_lowd.txt
+       # rings batch n=26 k=12 parts=[26] center=false F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 minh=6.071e-2 maxrel=7.253e-15
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 rings_batch_n26_k12_best_ok.txt
+       # rings batch n=26 k=12 parts=[26] center=false F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 minh=6.071e-2 maxrel=7.253e-15
+n=26 D3= 13 D4= 13 D6= 13 minh=6.07e-02 hull=26/26 col= 0 rings_batch_n26_k12_best_total.txt
+       # rings batch n=26 k=12 parts=[26] center=false F=2.726180354771e-6 Fcl=2.726180354771e-6 Fcol=0.000000000000e0 D(3e-4)=13 minh=6.071e-2 maxrel=7.253e-15
+n=26 D3= 61 D4= 61 D6= 61 minh=3.99e-03 hull=24/26 col= 0 anneal_batch_n26_k12_best_nc.txt
+       # anneal batch n=26 k=12 F=2.049112761306e-4 Fcl=2.025867222061e-4 Fcol=2.324553924468e-6 D(3e-4)=61 maxrel=1.341e-14 minh=3.994e-3
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 anneal_batch_n28_k13_best_lowd.txt
+       # anneal batch n=28 k=13 F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 maxrel=8.057e-15 minh=5.634e-2
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 anneal_batch_n28_k13_best_ok.txt
+       # anneal batch n=28 k=13 F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 maxrel=8.057e-15 minh=5.634e-2
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 anneal_batch_n28_k13_best_total.txt
+       # anneal batch n=28 k=13 F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 maxrel=8.057e-15 minh=5.634e-2
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 rings_batch_n28_k13_best_lowd.txt
+       # rings batch n=28 k=13 parts=[28] center=false F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 minh=5.634e-2 maxrel=7.933e-15
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 rings_batch_n28_k13_best_ok.txt
+       # rings batch n=28 k=13 parts=[28] center=false F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 minh=5.634e-2 maxrel=7.933e-15
+n=28 D3= 14 D4= 14 D6= 14 minh=5.63e-02 hull=28/28 col= 0 rings_batch_n28_k13_best_total.txt
+       # rings batch n=28 k=13 parts=[28] center=false F=1.882681163173e-6 Fcl=1.882681163173e-6 Fcol=0.000000000000e0 D(3e-4)=14 minh=5.634e-2 maxrel=7.933e-15
+n=28 D3= 53 D4= 55 D6= 66 minh=4.35e-03 hull=26/28 col= 0 anneal_batch_n28_k13_best_nc.txt
+       # anneal batch n=28 k=13 F=1.631750726341e-4 Fcl=1.631750726341e-4 Fcol=0.000000000000e0 D(3e-4)=53 maxrel=1.475e-4 minh=4.346e-3
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 anneal_batch_n30_k14_best_lowd.txt
+       # anneal batch n=30 k=14 F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 maxrel=4.912e-15 minh=5.255e-2
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 anneal_batch_n30_k14_best_ok.txt
+       # anneal batch n=30 k=14 F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 maxrel=4.912e-15 minh=5.255e-2
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 anneal_batch_n30_k14_best_total.txt
+       # anneal batch n=30 k=14 F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 maxrel=4.912e-15 minh=5.255e-2
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 rings_batch_n30_k14_best_lowd.txt
+       # rings batch n=30 k=14 parts=[30] center=false F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 minh=5.255e-2 maxrel=4.912e-15
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 rings_batch_n30_k14_best_ok.txt
+       # rings batch n=30 k=14 parts=[30] center=false F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 minh=5.255e-2 maxrel=4.912e-15
+n=30 D3= 15 D4= 15 D6= 15 minh=5.26e-02 hull=30/30 col= 0 rings_batch_n30_k14_best_total.txt
+       # rings batch n=30 k=14 parts=[30] center=false F=1.333761349162e-6 Fcl=1.333761349162e-6 Fcol=0.000000000000e0 D(3e-4)=15 minh=5.255e-2 maxrel=4.912e-15
+n=30 D3=213 D4=291 D6=429 minh=1.40e-02 hull=28/30 col= 0 anneal_batch_n30_k14_best_nc.txt
+       # anneal batch n=30 k=14 F=3.593934700366e-5 Fcl=3.593934700366e-5 Fcol=0.000000000000e0 D(3e-4)=213 maxrel=9.406e-4 minh=1.402e-2
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 anneal_batch_n32_k15_best_lowd.txt
+       # anneal batch n=32 k=15 F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 maxrel=5.805e-15 minh=4.925e-2
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 anneal_batch_n32_k15_best_ok.txt
+       # anneal batch n=32 k=15 F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 maxrel=5.805e-15 minh=4.925e-2
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 anneal_batch_n32_k15_best_total.txt
+       # anneal batch n=32 k=15 F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 maxrel=5.805e-15 minh=4.925e-2
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 rings_batch_n32_k15_best_lowd.txt
+       # rings batch n=32 k=15 parts=[32] center=false F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 minh=4.925e-2 maxrel=5.947e-15
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 rings_batch_n32_k15_best_ok.txt
+       # rings batch n=32 k=15 parts=[32] center=false F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 minh=4.925e-2 maxrel=5.947e-15
+n=32 D3= 16 D4= 16 D6= 16 minh=4.92e-02 hull=32/32 col= 0 rings_batch_n32_k15_best_total.txt
+       # rings batch n=32 k=15 parts=[32] center=false F=9.661190508938e-7 Fcl=9.661190508938e-7 Fcol=0.000000000000e0 D(3e-4)=16 minh=4.925e-2 maxrel=5.947e-15
+n=32 D3=203 D4=352 D6=495 minh=6.76e-03 hull=28/32 col= 0 anneal_batch_n32_k15_best_nc.txt
+       # anneal batch n=32 k=15 F=1.231359728434e-4 Fcl=1.231359728434e-4 Fcol=0.000000000000e0 D(3e-4)=203 maxrel=1.731e-3 minh=6.756e-3

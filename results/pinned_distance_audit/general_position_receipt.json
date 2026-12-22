@@ -1,0 +1,461 @@
+{
+  "schema": "target-complete-closure-verification-v1",
+  "started_at": "2026-12-02T18:02:18.736025+00:00",
+  "finished_at": "2026-12-02T18:04:45.546696+00:00",
+  "root": "Conjectures.ErdosPinnedDistance",
+  "project_modules": [
+    "Conjectures.ErdosPinnedDistance",
+    "Conjectures.ErdosPinnedDistanceConcentration",
+    "Conjectures.ErdosPinnedDistanceCovariance",
+    "Conjectures.ErdosPinnedDistanceCritical",
+    "Conjectures.ErdosPinnedDistanceDiameter",
+    "Conjectures.ErdosPinnedDistanceDisks",
+    "Conjectures.ErdosPinnedDistanceGeometry",
+    "Conjectures.ErdosPinnedDistanceLiftSpan",
+    "Conjectures.ErdosPinnedDistanceLimit",
+    "Conjectures.ErdosPinnedDistanceMoments",
+    "Conjectures.ErdosPinnedDistanceParaboloid",
+    "Conjectures.ErdosPinnedDistanceQuadruples",
+    "Conjectures.ErdosPinnedDistanceRigidity",
+    "Conjectures.ErdosPinnedDistanceSequence",
+    "Conjectures.ErdosPinnedDistanceSupport",
+    "Conjectures.ErdosPinnedDistanceWeakCompact",
+    "Conjectures.ErdosPinnedDistanceWeakConclusion",
+    "Conjectures.ErdosPinnedDistanceWeakCounts",
+    "Conjectures.ErdosPinnedDistanceWeakEmpirical",
+    "Conjectures.ErdosPinnedDistanceWeakLaws",
+    "Conjectures.ErdosPinnedDistanceWeakNormalize",
+    "Conjectures.ErdosPinnedDistances"
+  ],
+  "required_endpoints": [
+    "ErdosPinnedDistances.meanGap_iff_exceptionalDensityGap",
+    "ErdosPinnedDistances.counterexample_sequence",
+    "ErdosPinnedDistances.finite_one_third",
+    "ErdosPinnedDistances.squared_defect_le",
+    "ErdosPinnedDistances.noFour_slack_identity",
+    "ErdosPinnedDistances.quadrupleCount_eq",
+    "ErdosPinnedDistances.pinBase_discrepancy",
+    "ErdosPinnedDistances.baseBase_discrepancy",
+    "ErdosPinnedDistances.smallest_covering_disk",
+    "ErdosPinnedDistances.threefold_disk_tail",
+    "ErdosPinnedDistances.reflected_pairs_collinear",
+    "ErdosPinnedDistances.finite_diameter_obstruction",
+    "ErdosPinnedDistances.LimitLaw.distinct_bases",
+    "ErdosPinnedDistances.LimitLaw.diagonal_of_closed",
+    "ErdosPinnedDistances.normalSet_finite_or_circle",
+    "ErdosPinnedDistances.LimitLaw.normality_impossible",
+    "ErdosPinnedDistances.LimitLaw.whitened_support_parallel",
+    "ErdosPinnedDistances.LimitLaw.covariance_posDef",
+    "ErdosPinnedDistances.LimitLaw.impossible_of_compact_support",
+    "ErdosPinnedDistances.noThree_compact_limit",
+    "ErdosPinnedDistances.noThree_meanGap",
+    "ErdosPinnedDistances.erdos_1987_general_position",
+    "ErdosPinnedDistances.meanGap_iff_noFour"
+  ],
+  "source_sha256": {
+    "lean/Conjectures/ErdosPinnedDistance.lean": "d292cb8daa46cc7dc37e1a8f19eae700df4ecc8ed5003bbbb431e69d0b52517a",
+    "lean/Conjectures/ErdosPinnedDistanceConcentration.lean": "d5058e1d21f988e7428af6cdc37c4f93701bac82aa7411fb8b55698f379a13b7",
+    "lean/Conjectures/ErdosPinnedDistanceCovariance.lean": "5ac1b7c08aab771e151462948cf3c1054a8d56b2badc94353bccb0b711416749",
+    "lean/Conjectures/ErdosPinnedDistanceCritical.lean": "ff96b77ff8a40d65b568e48649b123560ff7f0bbc87a8eba7ad03410d0aa68c0",
+    "lean/Conjectures/ErdosPinnedDistanceDiameter.lean": "a35745707fae89162c483270e3bede71cdaffaae8e89c134e3ab3f8f01d75746",
+    "lean/Conjectures/ErdosPinnedDistanceDisks.lean": "91ed2875f2174c9e7060d35c4ab605d33574d5213d5490f743a917059f84e996",
+    "lean/Conjectures/ErdosPinnedDistanceGeometry.lean": "5161ae57b056a25e8170f372ee5477b1116b1fde59035ef319a3611525c320db",
+    "lean/Conjectures/ErdosPinnedDistanceLiftSpan.lean": "b99b62ccec3270b815e8f10c2804cedb7b39264803392d273f299c66ab1b8779",
+    "lean/Conjectures/ErdosPinnedDistanceLimit.lean": "429dadb24732407b67947122c7388f34b98434fbad331c44ba59adf24042afaf",
+    "lean/Conjectures/ErdosPinnedDistanceMoments.lean": "3bcf025e1af058baf765dd6ec783b4f1d173d5676ca8d5dbd712edf8eb50ef66",
+    "lean/Conjectures/ErdosPinnedDistanceParaboloid.lean": "cb16a428d6c728aff9cb9c74ed22bd2978c6a3fb30b53247c1504fa732327f08",
+    "lean/Conjectures/ErdosPinnedDistanceQuadruples.lean": "cb312a6ada076a90269241ff6b2bcf8cd1a0cf78cd12b09a401cf5dee9854458",
+    "lean/Conjectures/ErdosPinnedDistanceRigidity.lean": "33a562293f711f0676e170f62539048df68c9d60f133f67b3022ae979869bb90",
+    "lean/Conjectures/ErdosPinnedDistanceSequence.lean": "dfbf087bde121dfebb7b7646aa5389433756885e2b50e27c218b84b7abf89052",
+    "lean/Conjectures/ErdosPinnedDistanceSupport.lean": "1c00a66d389c39b6861a62cd8d3198bf08fd894352fcc2304c68e6ca4e9c40d9",
+    "lean/Conjectures/ErdosPinnedDistanceWeakCompact.lean": "88813778038d47566207bf3e485169582872d0bfa047207179c1c203aef2fa63",
+    "lean/Conjectures/ErdosPinnedDistanceWeakConclusion.lean": "852e2a2fa87a61c7df070887aa90359cfd47b50fb17e7316e3e3deed0ee56f17",
+    "lean/Conjectures/ErdosPinnedDistanceWeakCounts.lean": "c71b378ae936bc1dfcb0eb5b76abfad14993151bdd74397273651961fb3432ff",
+    "lean/Conjectures/ErdosPinnedDistanceWeakEmpirical.lean": "93473cc6731878ced4b3903e9b19331a3eecf68338c4728d2f71c3fa03286e9c",
+    "lean/Conjectures/ErdosPinnedDistanceWeakLaws.lean": "38a30c5ae17041029cae13b6e83fdb9d26e830ceb9cb133f7c8ccbb47b3e087e",
+    "lean/Conjectures/ErdosPinnedDistanceWeakNormalize.lean": "1ab3e69601350e6a542953de8c38362defb50831c15d585c30055a3574b99408",
+    "lean/Conjectures/ErdosPinnedDistances.lean": "95258e393f5c0f8507c5ce3e8ed90b67a77c120c85859376ff82133e7c701cdb"
+  },
+  "input_sha256": {
+    "lean/Conjectures/ErdosPinnedDistance.lean": "d292cb8daa46cc7dc37e1a8f19eae700df4ecc8ed5003bbbb431e69d0b52517a",
+    "lean/Conjectures/ErdosPinnedDistanceConcentration.lean": "d5058e1d21f988e7428af6cdc37c4f93701bac82aa7411fb8b55698f379a13b7",
+    "lean/Conjectures/ErdosPinnedDistanceCovariance.lean": "5ac1b7c08aab771e151462948cf3c1054a8d56b2badc94353bccb0b711416749",
+    "lean/Conjectures/ErdosPinnedDistanceCritical.lean": "ff96b77ff8a40d65b568e48649b123560ff7f0bbc87a8eba7ad03410d0aa68c0",
+    "lean/Conjectures/ErdosPinnedDistanceDiameter.lean": "a35745707fae89162c483270e3bede71cdaffaae8e89c134e3ab3f8f01d75746",
+    "lean/Conjectures/ErdosPinnedDistanceDisks.lean": "91ed2875f2174c9e7060d35c4ab605d33574d5213d5490f743a917059f84e996",
+    "lean/Conjectures/ErdosPinnedDistanceGeometry.lean": "5161ae57b056a25e8170f372ee5477b1116b1fde59035ef319a3611525c320db",
+    "lean/Conjectures/ErdosPinnedDistanceLiftSpan.lean": "b99b62ccec3270b815e8f10c2804cedb7b39264803392d273f299c66ab1b8779",
+    "lean/Conjectures/ErdosPinnedDistanceLimit.lean": "429dadb24732407b67947122c7388f34b98434fbad331c44ba59adf24042afaf",
+    "lean/Conjectures/ErdosPinnedDistanceMoments.lean": "3bcf025e1af058baf765dd6ec783b4f1d173d5676ca8d5dbd712edf8eb50ef66",
+    "lean/Conjectures/ErdosPinnedDistanceParaboloid.lean": "cb16a428d6c728aff9cb9c74ed22bd2978c6a3fb30b53247c1504fa732327f08",
+    "lean/Conjectures/ErdosPinnedDistanceQuadruples.lean": "cb312a6ada076a90269241ff6b2bcf8cd1a0cf78cd12b09a401cf5dee9854458",
+    "lean/Conjectures/ErdosPinnedDistanceRigidity.lean": "33a562293f711f0676e170f62539048df68c9d60f133f67b3022ae979869bb90",
+    "lean/Conjectures/ErdosPinnedDistanceSequence.lean": "dfbf087bde121dfebb7b7646aa5389433756885e2b50e27c218b84b7abf89052",
+    "lean/Conjectures/ErdosPinnedDistanceSupport.lean": "1c00a66d389c39b6861a62cd8d3198bf08fd894352fcc2304c68e6ca4e9c40d9",
+    "lean/Conjectures/ErdosPinnedDistanceWeakCompact.lean": "88813778038d47566207bf3e485169582872d0bfa047207179c1c203aef2fa63",
+    "lean/Conjectures/ErdosPinnedDistanceWeakConclusion.lean": "852e2a2fa87a61c7df070887aa90359cfd47b50fb17e7316e3e3deed0ee56f17",
+    "lean/Conjectures/ErdosPinnedDistanceWeakCounts.lean": "c71b378ae936bc1dfcb0eb5b76abfad14993151bdd74397273651961fb3432ff",
+    "lean/Conjectures/ErdosPinnedDistanceWeakEmpirical.lean": "93473cc6731878ced4b3903e9b19331a3eecf68338c4728d2f71c3fa03286e9c",
+    "lean/Conjectures/ErdosPinnedDistanceWeakLaws.lean": "38a30c5ae17041029cae13b6e83fdb9d26e830ceb9cb133f7c8ccbb47b3e087e",
+    "lean/Conjectures/ErdosPinnedDistanceWeakNormalize.lean": "1ab3e69601350e6a542953de8c38362defb50831c15d585c30055a3574b99408",
+    "lean/Conjectures/ErdosPinnedDistances.lean": "95258e393f5c0f8507c5ce3e8ed90b67a77c120c85859376ff82133e7c701cdb",
+    "lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lean/lake-manifest.json": "02e7d705d4ea86c9cfdc22f5eceb2b5bbe5a2c14806c1f3b0f6f1c251c6f2953",
+    "lean/lakefile.toml": "609df590851cb55d2d2c52fd2037e463273a1a69d3c766a00d486cf81163a089",
+    "scripts/audit_lean_all_owned.py": "53c289baad523164bbef5561910fcdc44bc40efba2b8efe8e7212c30db3a663f",
+    "scripts/replay_lean.py": "ca27aa5f65ad92200842b797e39abf218b19403ae1f83996f7dc4b4d96970e85",
+    "scripts/verify_lean_target.py": "78f83c010458a176183863d3273b0ce7bd547f8000c13cf220e5c02cb96ae065"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "manifest_sha256": "02e7d705d4ea86c9cfdc22f5eceb2b5bbe5a2c14806c1f3b0f6f1c251c6f2953",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistances.olean",
+        "Conjectures/ErdosPinnedDistances.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistances.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceQuadruples.olean",
+        "Conjectures/ErdosPinnedDistanceQuadruples.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceQuadruples.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceConcentration.olean",
+        "Conjectures/ErdosPinnedDistanceConcentration.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceConcentration.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakCounts.olean",
+        "Conjectures/ErdosPinnedDistanceWeakCounts.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakCounts.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceDisks.olean",
+        "Conjectures/ErdosPinnedDistanceDisks.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceDisks.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakNormalize.olean",
+        "Conjectures/ErdosPinnedDistanceWeakNormalize.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakNormalize.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakEmpirical.olean",
+        "Conjectures/ErdosPinnedDistanceWeakEmpirical.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakEmpirical.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakLaws.olean",
+        "Conjectures/ErdosPinnedDistanceWeakLaws.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakLaws.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceDiameter.olean",
+        "Conjectures/ErdosPinnedDistanceDiameter.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceDiameter.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceGeometry.olean",
+        "Conjectures/ErdosPinnedDistanceGeometry.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceGeometry.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceLimit.olean",
+        "Conjectures/ErdosPinnedDistanceLimit.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceLimit.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakCompact.olean",
+        "Conjectures/ErdosPinnedDistanceWeakCompact.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakCompact.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceCritical.olean",
+        "Conjectures/ErdosPinnedDistanceCritical.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceCritical.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceParaboloid.olean",
+        "Conjectures/ErdosPinnedDistanceParaboloid.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceParaboloid.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceSupport.olean",
+        "Conjectures/ErdosPinnedDistanceSupport.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceSupport.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceLiftSpan.olean",
+        "Conjectures/ErdosPinnedDistanceLiftSpan.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceLiftSpan.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceMoments.olean",
+        "Conjectures/ErdosPinnedDistanceMoments.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceMoments.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceCovariance.olean",
+        "Conjectures/ErdosPinnedDistanceCovariance.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceCovariance.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceRigidity.olean",
+        "Conjectures/ErdosPinnedDistanceRigidity.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceRigidity.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceWeakConclusion.olean",
+        "Conjectures/ErdosPinnedDistanceWeakConclusion.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceWeakConclusion.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistanceSequence.olean",
+        "Conjectures/ErdosPinnedDistanceSequence.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistanceSequence.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/lean/.lake/build/lib/lean/Conjectures/ErdosPinnedDistance.olean",
+        "Conjectures/ErdosPinnedDistance.lean"
+      ],
+      "exit_code": 0,
+      "log": "Conjectures.ErdosPinnedDistance.compile.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/home/cinna/.local/state/pinned-distance-lean/general-position-audit/TargetAudit.lean"
+      ],
+      "exit_code": 0,
+      "log": "audit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "/home/cinna/.local/state/pinned-distance-lean/tree/scripts/replay_lean.py",
+        "--root",
+        "Conjectures.ErdosPinnedDistance"
+      ],
+      "exit_code": 0,
+      "log": "replay.log"
+    }
+  ],
+  "all_owned_audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declarations": 270,
+    "modules": 22,
+    "private_declarations": 66,
+    "raw_declarations": 270,
+    "required": 23,
+    "tag": "passed",
+    "theorems": 216
+  },
+  "full_repository_gate": "not run by this target-scoped helper",
+  "status": "PASS"
+}

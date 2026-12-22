@@ -1,0 +1,4 @@
+lattice=tri k=8 M=30 max_total_points=12 time=54.996s nodes=43056966
+PALETTE [1, 3, 12, 13, 19, 21, 27, 28]
+POINTS [(0, 0), (1, 0), (4, -6), (3, -6), (6, -4), (6, -3), (5, -2), (5, -3), (3, -5), (2, -5), (1, -1), (0, -1)]
+SELF_CHECK distances={1, 3, 12, 13, 19, 21, 27, 28} no3col=true ok=true

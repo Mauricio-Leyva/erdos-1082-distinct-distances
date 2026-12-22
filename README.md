@@ -1,0 +1,106 @@
+# Distinct Distances with No Three Collinear — Defect Identity, Hull Reduction, and Linear-Improvement Bounds for Erdos Problem #1082
+
+A verified partial result on [Erdos Problem #1082](https://www.erdosproblems.com/1082).
+
+> **Problem #1082.** Let $P \subset \mathbb{R}^2$ be a set of $n$ points with **no three collinear**.
+> - **Q1 (open):** Does $P$ determine at least $\lfloor n/2\rfloor$ distinct distances?
+> - **Q2 (disproved):** Must there be a single point determining at least $\lfloor n/2\rfloor$ distinct distances? (No: Harborth's 8-point set, Xichuan's 42-point set.)
+
+The full conjecture Q1 remains **open**. This repository collects the verified partial results obtained up to 2026-12-21: an exact defect identity and its stability consequences, a reduction of the first open case $n=18$ via the convex hull, exact finite verifications up to $n=17$ (modulo the Amit–Claude classification at $n=16,17$), the refutation of the $A_{90}$ route, and — most importantly — the resolution of both Priority 1 and Priority 2 of the linear-improvement program:
+
+1. **Conditional linear improvement / LDC under no four concyclic** (explicit constants, via McKenna's exact certificate).
+2. **Unconditional LDC and linear improvement** $d(P) > (1/3+\eta)n$ for all large sets with no three collinear, with **no restriction on concyclic points** (via a Lean-4-verified pinned-distance theorem).
+
+---
+
+## Main Results at a Glance
+
+| Item | Status |
+| --- | --- |
+| Exact defect identity $F = 4n(3d-n)-8n+4m_\Delta+6h$ | **PROVEN** (unconditional, no three collinear) |
+| Equivalence: LDC $F \ge \alpha n^2-O(n)$ $\iff$ linear improvement $d \ge (1/3+\alpha/12)n-O(1)$ | **PROVEN** |
+| Conditional LDC under no four concyclic | **PROVEN**: $F \ge \frac{3}{10}n^2-3000n$ (Priority 1) |
+| Unconditional LDC (no four-concyclic hypothesis removed) | **PROVEN**: $F \ge 12\eta n^2-Cn$, $\eta>0$ non-explicit (Priority 2) |
+| Global lower bound $d(P) > (1/3+\eta)n$ for $n\ge N$, no three collinear | **PROVEN** (external Lean 4 theorem, independently rebuilt locally) |
+| Pinned-distance bound $\sum_x d_P(x) > (1/3+\eta)n^2$ | **PROVEN** (same theorem) |
+| Exact $A_{90} \ge n^2/4$ conjecture | **FALSE** (exact $n=5$ witness with $A_{90}=0$; infinite families) |
+| Exact $\min D(P)=\lfloor n/2\rfloor$ for $n\le 15$ | Known literature |
+| $n=16,17$: $\min D(P)=\lfloor n/2\rfloor$ | Closed modulo Amit–Claude `2610.00534v3` + exact checks |
+| First open case $n=18$, target $d=8$ | **OPEN**; hypothetical counterexample has $h\le15$; if $h=15$ then $D(H)=8$ and $H$ non-cyclic; if $h=14$ then $D(H)=8$ |
+| Full conjecture Q1 ($\lfloor n/2\rfloor$ distances) | **OPEN** |
+
+**Caveats.** Two external results are used and audited here, both non-peer-reviewed at the time of writing:
+- A. McKenna, *Distinct distances in general position: an explicit improvement of the bound $n/3$* (2026, DOI `10.5281/zenodo.23680960`), whose 60-case exact Farkas certificate is re-verified locally;
+- the Solved Conjectures / Cinna Davis proof of the pinned-distance theorem `ErdosPinnedDistances.erdos_1987_general_position`, whose 22-module Lean 4.35.0 closure is copied under `lean/` and was rebuilt and axiom-audited locally.
+
+The constants $\eta>0$ and $N$ from the pinned-distance theorem are non-explicit. The full #1082 conjecture asks for $n/2$, far beyond $(1/3+\eta)n$, and remains open.
+
+---
+
+## Repository Layout
+
+- [`PROOF.md`](PROOF.md) — Unified proof document: exact defect identity, LDC equivalence, Priority 1 and Priority 2 deductions, convex-hull reduction for $n=18$, and finite verification status.
+- [`LOWER_BOUND_1082.md`](LOWER_BOUND_1082.md) — Detailed lower-bound analysis: defect identity, quantitative stability, why naive routes fail, structural lemmas (circle defect, empty slab, axis identities), and hull analysis for $n=18$.
+- [`H_BOUND_1082.md`](H_BOUND_1082.md) — Convex-hull bounds modulo Altman/Fishburn: $h\ne 2d+1$, $h\le 2d-1$, exclusions of $(2d-1,d-1)$ and $(2d-2,d-1)$, and the $n=18$ corollary.
+- [`LDC_ATTACK_1082.md`](LDC_ATTACK_1082.md) — Attack on the Quadratic Defect Lemma: conditional theorems with explicit constants, no-four-concyclic reductions, failed routes, axis/reflection identities, and final status updates (§11–§12).
+- [`PRIORITY1_LDC_1082.md`](PRIORITY1_LDC_1082.md) — **Priority 1:** conditional LDC under no four concyclic, explicit constants ($\alpha=3/10$, $C=3000$), and verification of McKenna's certificate.
+- [`PRIORITY2_LDC_1082.md`](PRIORITY2_LDC_1082.md) — **Priority 2:** unconditional LDC and linear improvement via the pinned-distance theorem; local Lean 4.35.0 rebuild and axiom audit.
+- [`A90_ANALYSIS_1082.md`](A90_ANALYSIS_1082.md) — Analysis of $A_{90}(P)=\sum_\theta |n_\theta-n_{\theta+\pi/2}|$: exact $n=5$ witness in $\mathbb{Z}[\sqrt5]^2$, $n=8$ numerical/105-digit witness, infinite families with $A_{90}\approx(7/32)n^2$, and why small $A_{90}$ does not threaten the defect bound.
+- [`QWEN_NOTES_1082.md`](QWEN_NOTES_1082.md) — Research log (search campaigns, exact constructions, records, failed attempts).
+- [`verify_1082.py`](verify_1082.py) — Standalone exact integer verification of the $n=16,17$ classification closure (Amit–Claude sets $E_1,E_2$, palettes, collinear triples, maximum no-3-collinear subset, regular polygons).
+- [`scripts/`](scripts/) — All Python verification and exploration scripts (standard library only), including:
+  - `run_all_checks.py` — runs the full verification suite;
+  - `stability_audit.py`, `lower_bound_audit.py`, `ldc_attack_checks.py` — defect identity, stability, structural lemmas;
+  - `priority1_ldc_check.py` — re-runs the exact McKenna verifier and the constant conversion;
+  - `priority2_audit.py` — audits the 22 Lean source hashes, counting/quartic algebra, and the LDC implication;
+  - `verify_h_bound.py`, `verify_hull_n18.py` — convex-hull bounds;
+  - `verify_a90.py`, `dir_asym_test.py` — $A_{90}$ candidates and exact constructions;
+  - `verify_constructions_exact.py`, `verify_lattice.py`, `verify_lattice_opt.py`, `subset_search.py`, `extendability_test.py`, `stability_audit.py`, etc. — exact witnesses and lattice searches.
+- [`rust/`](rust/) — Rust search/optimization sources (`anneal`, `rings`, `lattice`, `sym_hunt`, `min_f`, `min_a90`) with `Cargo.toml` / `Cargo.lock`.
+- [`lean/`](lean/) — Minimal audit copy of the 22-module Lean 4.35.0 closure of `ErdosPinnedDistances.erdos_1987_general_position` (MIT, attribution to `1337isnot1337/solved-conjectures` commit `7ab4f7d87840`), with `CheckErdosPinned.lean` and reproduction instructions.
+- [`results/`](results/) — Saved exact-search data, candidate files, audit materials:
+  - `results/mckenna_verify/` — McKenna's independent exact verifier, certificate (1.3 MB JSON.gz), and preprint source;
+  - `results/pinned_distance_audit/` — solved-conjectures proof, review, receipt, finite checker, and Lean audit files;
+  - `results/lean_build_priority2.log`, `results/lean_check_priority2.log` — local Lean build and axiom-check logs;
+  - flat `*.txt` / `*.json` search logs and candidate data used by the scripts.
+
+---
+
+## Reproduction
+
+Requires Python 3.10+ and standard library only for the Python checks.
+
+```bash
+# 1. All Python verification scripts (exact witnesses, algebra, priority 1 & 2 audits)
+python scripts/run_all_checks.py
+
+# 2. Standalone exact finite check (n = 16, 17 closure)
+python verify_1082.py
+
+# 3. Priority 1 audit: exact 60-case Farkas certificate + constant conversion
+python -I scripts/priority1_ldc_check.py
+
+# 4. Priority 2 audit: 22 source hashes + algebra + implication
+python -I scripts/priority2_audit.py
+python -I results/pinned_distance_audit/verify_finite.py
+
+# 5. Lean 4 rebuild of the 22-module pinned-distance theorem (optional; needs Lean 4.35.0 + Mathlib cache)
+cd lean
+lake update
+lake exe cache get
+lake build Conjectures.ErdosPinnedDistance
+lake env lean -DwarningAsError=true CheckErdosPinned.lean
+```
+
+The key local checks reported:
+
+- `PRIORITY 1 CHECKS PASSED: conditional LDC with alpha=3/10, C=3000` (60-case verifier: smallest exact gap $3.2604\cdot10^{-6}$);
+- `PRIORITY 2 AUDIT PASSED (source, algebra, implication)` (22/22 SHA-256 match the archived receipt; no `sorry`/`admit`/`native_decide`/custom axioms);
+- Lean build: `Build completed successfully (3617 jobs)`, exit 0;
+- axioms of `ErdosPinnedDistances.erdos_1987_general_position`: `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). The files under `lean/Conjectures/` are copied from `1337isnot1337/solved-conjectures` under its MIT license; see `lean/LICENSE-solved-conjectures`. McKenna's verifier and certificate under `results/mckenna_verify/` retain their original license/attribution in `results/mckenna_verify/README.md`.

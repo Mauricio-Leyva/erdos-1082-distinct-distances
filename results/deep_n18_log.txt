@@ -1,0 +1,14 @@
+anneal deep n=18 k=8 threads=12 time=90s h0=0.004 wcol=1
+BEST_TOTAL n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2 restarts=24168
+BEST_LOWD  n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_OK    n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_NC    n=18 k=8 F=1.591457e-4 Fcl=1.591457e-4 Fcol=0.000000e0 D3=113 maxrel=5.97e-4 minh=3.17e-2
+anneal soft n=18 k=8 threads=12 time=45s h0=0.01 wcol=0.03
+BEST_TOTAL n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2 restarts=12005
+BEST_LOWD  n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_OK    n=18 k=8 F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_NC    n=18 k=8 F=1.696402e-4 Fcl=1.696402e-4 Fcol=0.000000e0 D3=116 maxrel=7.92e-4 minh=3.20e-2
+rings deep n=18 k=8 tasks=34 seconds=25 threads=12
+BEST_TOTAL n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_LOWD  n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2
+BEST_OK    n=18 k=8 parts=[18] center=false F=1.709662e-5 Fcl=1.709662e-5 Fcol=0.000000e0 D3=9 maxrel=2.72e-15 minh=8.82e-2

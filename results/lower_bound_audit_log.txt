@@ -1,0 +1,26 @@
+Szemeredi / report rounding finite implications verified for n<=300.
+Agoston-Bhowmick: integer-feasible (n,d,h_low,h_high) with d<=n/3 and h plausible:
+  [(6, 2, 5, 5)]
+Agoston-Bhowmick algebra + finite n-d feasibility verified.
+n=18,d=6: T_lb(point profiles)=288, T_lb(global mults)=281, upper n(n-1)=306 -> no contradiction
+n=18,d=7: T_lb(point profiles)=234, T_lb(global mults)=219, upper n(n-1)=306 -> no contradiction
+n=18,d=8: T_lb(point profiles)=180, T_lb(global mults)=173, upper n(n-1)=306 -> no contradiction
+
+n : elementary-best proven lower bound (not using unproven g(8))
+  n=16: LB= 8  (floor(n/3)+1=6, h7=>=8, linear>5)  floor(n/2)=8  gap=0
+  n=17: LB= 8  (floor(n/3)+1=6, h7=>=8, linear>5)  floor(n/2)=8  gap=0
+  n=18: LB= 8  (floor(n/3)+1=7, h7=>=8, linear>6)  floor(n/2)=9  gap=1
+  n=19: LB= 8  (floor(n/3)+1=7, h7=>=8, linear>6)  floor(n/2)=9  gap=1
+  n=20: LB= 8  (floor(n/3)+1=7, h7=>=8, linear>6)  floor(n/2)=10  gap=2
+  n=21: LB= 8  (floor(n/3)+1=8, h7=>=8, linear>7)  floor(n/2)=10  gap=2
+  n=22: LB= 8  (floor(n/3)+1=8, h7=>=8, linear>7)  floor(n/2)=11  gap=3
+  n=23: LB= 8  (floor(n/3)+1=8, h7=>=8, linear>7)  floor(n/2)=11  gap=3
+  n=24: LB= 9  (floor(n/3)+1=9, h7=>=8, linear>8)  floor(n/2)=12  gap=3
+  n=25: LB= 9  (floor(n/3)+1=9, h7=>=8, linear>8)  floor(n/2)=12  gap=3
+  n=26: LB= 9  (floor(n/3)+1=9, h7=>=8, linear>8)  floor(n/2)=13  gap=4
+  n=27: LB=10  (floor(n/3)+1=10, h7=>=8, linear>9)  floor(n/2)=13  gap=3
+  n=28: LB=10  (floor(n/3)+1=10, h7=>=8, linear>9)  floor(n/2)=14  gap=4
+  n=29: LB=10  (floor(n/3)+1=10, h7=>=8, linear>9)  floor(n/2)=14  gap=4
+  n=30: LB=11  (floor(n/3)+1=11, h7=>=8, linear>10)  floor(n/2)=15  gap=4
+  n=31: LB=11  (floor(n/3)+1=11, h7=>=8, linear>10)  floor(n/2)=15  gap=4
+  n=32: LB=11  (floor(n/3)+1=11, h7=>=8, linear>10)  floor(n/2)=16  gap=5

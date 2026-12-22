@@ -1,0 +1,30 @@
+parts=[24] center=false F=4.066133e-6 Fcl=4.066133e-6 Fcol=0.000000e0 D3=12 minh=6.58e-2 maxrel=4.47e-15
+parts=[8, 8, 8] center=false F=7.727612e-5 Fcl=7.727612e-5 Fcol=0.000000e0 D3=23 minh=1.39e-2 maxrel=1.13e-4
+parts=[6, 6, 6, 6] center=false F=7.994573e-5 Fcl=7.994573e-5 Fcol=0.000000e0 D3=23 minh=7.50e-3 maxrel=1.13e-4
+parts=[3, 21] center=false F=1.446968e-4 Fcl=1.446968e-4 Fcol=0.000000e0 D3=32 minh=4.62e-3 maxrel=1.20e-14
+parts=[12, 12] center=false F=1.770802e-4 Fcl=1.770802e-4 Fcol=0.000000e0 D3=24 minh=4.24e-3 maxrel=3.33e-15
+parts=[6, 18] center=false F=2.173710e-4 Fcl=2.173710e-4 Fcol=0.000000e0 D3=27 minh=8.23e-3 maxrel=2.77e-4
+parts=[8, 16] center=false F=2.480618e-4 Fcl=2.480618e-4 Fcol=0.000000e0 D3=27 minh=4.69e-3 maxrel=1.31e-4
+parts=[4, 20] center=false F=3.753340e-4 Fcl=3.753340e-4 Fcol=0.000000e0 D3=31 minh=6.29e-3 maxrel=1.71e-4
+parts=[4, 4, 16] center=false F=3.754253e-4 Fcl=3.754253e-4 Fcol=0.000000e0 D3=48 minh=4.56e-3 maxrel=6.69e-15
+parts=[6, 6, 12] center=false F=4.029519e-4 Fcl=4.029519e-4 Fcol=0.000000e0 D3=42 minh=6.50e-3 maxrel=3.87e-15
+parts=[6, 9, 9] center=false F=4.825311e-4 Fcl=4.825311e-4 Fcol=0.000000e0 D3=56 minh=4.22e-3 maxrel=7.57e-15
+parts=[3, 3, 18] center=false F=5.075175e-4 Fcl=5.075175e-4 Fcol=0.000000e0 D3=49 minh=4.63e-3 maxrel=2.66e-4
+parts=[4, 10, 10] center=false F=5.162695e-4 Fcl=5.162695e-4 Fcol=0.000000e0 D3=62 minh=4.02e-3 maxrel=3.22e-15
+parts=[4, 8, 12] center=false F=5.350688e-4 Fcl=5.350688e-4 Fcol=0.000000e0 D3=54 minh=8.36e-3 maxrel=1.34e-4
+parts=[3, 7, 14] center=false F=5.496512e-4 Fcl=5.496512e-4 Fcol=0.000000e0 D3=85 minh=4.39e-3 maxrel=2.37e-4
+parts=[3, 3, 9, 9] center=false F=5.563981e-4 Fcl=5.563981e-4 Fcol=0.000000e0 D3=58 minh=4.75e-3 maxrel=5.82e-15
+parts=[4, 4, 8, 8] center=false F=5.803460e-4 Fcl=5.803460e-4 Fcol=0.000000e0 D3=54 minh=5.00e-3 maxrel=1.33e-4
+parts=[9, 15] center=false F=5.940777e-4 Fcl=5.940777e-4 Fcol=0.000000e0 D3=45 minh=6.32e-3 maxrel=2.68e-4
+parts=[3, 5, 15] center=true F=6.361973e-4 Fcl=6.361973e-4 Fcol=0.000000e0 D3=58 minh=5.36e-3 maxrel=2.53e-15
+parts=[3, 3, 6, 12] center=false F=6.592059e-4 Fcl=6.592059e-4 Fcol=0.000000e0 D3=61 minh=4.81e-3 maxrel=1.30e-4
+parts=[3, 3, 3, 15] center=false F=6.776589e-4 Fcl=6.776589e-4 Fcol=0.000000e0 D3=64 minh=6.17e-3 maxrel=2.78e-15
+parts=[4, 4, 4, 12] center=false F=6.810488e-4 Fcl=6.810488e-4 Fcol=0.000000e0 D3=59 minh=4.43e-3 maxrel=1.40e-4
+parts=[10, 14] center=false F=6.871350e-4 Fcl=6.871350e-4 Fcol=0.000000e0 D3=65 minh=6.42e-3 maxrel=4.65e-4
+parts=[5, 19] center=false F=6.940854e-4 Fcl=6.940854e-4 Fcol=0.000000e0 D3=90 minh=4.00e-3 maxrel=3.00e-4
+parts=[3, 9, 12] center=false F=7.044787e-4 Fcl=7.044787e-4 Fcol=0.000000e0 D3=68 minh=4.47e-3 maxrel=2.64e-15
+parts=[7, 17] center=false F=7.455094e-4 Fcl=7.455094e-4 Fcol=0.000000e0 D3=71 minh=4.01e-3 maxrel=5.25e-5
+parts=[3, 6, 15] center=false F=7.529834e-4 Fcl=7.529834e-4 Fcol=0.000000e0 D3=62 minh=4.13e-3 maxrel=2.26e-15
+parts=[4, 6, 14] center=false F=7.717791e-4 Fcl=7.717791e-4 Fcol=0.000000e0 D3=92 minh=4.00e-3 maxrel=1.81e-4
+parts=[3, 7, 7, 7] center=false F=7.904514e-4 Fcl=7.904514e-4 Fcol=0.000000e0 D3=89 minh=4.58e-3 maxrel=2.92e-4
+parts=[5, 5, 14] center=false F=7.945308e-4 Fcl=7.945308e-4 Fcol=0.000000e0 D3=150 minh=4.08e-3 maxrel=2.41e-4

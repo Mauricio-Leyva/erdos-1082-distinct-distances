@@ -1,0 +1,68 @@
+{
+  "H8": {
+    "n": 8,
+    "global_distances": 4,
+    "multiplicities": [
+      2,
+      2,
+      12,
+      12
+    ],
+    "local_min": 3,
+    "local_max": 3,
+    "collinear_triples": 0
+  },
+  "H8_inward": {
+    "n": 8,
+    "global_distances": 4,
+    "multiplicities": [
+      2,
+      2,
+      12,
+      12
+    ],
+    "local_min": 3,
+    "local_max": 3,
+    "collinear_triples": 0
+  },
+  "Xichuan42": {
+    "n": 42,
+    "global_distances": 29,
+    "multiplicities": [
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      84
+    ],
+    "local_min": 20,
+    "local_max": 20,
+    "collinear_triples": 0,
+    "forum_eq1": true,
+    "forum_eq2": true
+  }
+}

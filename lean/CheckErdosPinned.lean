@@ -1,0 +1,4 @@
+import Conjectures.ErdosPinnedDistance
+
+#print axioms ErdosPinnedDistances.erdos_1987_general_position
+#check @ErdosPinnedDistances.erdos_1987_general_position

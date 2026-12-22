@@ -1,0 +1,4 @@
+lattice=rect2 k=9 M=18 max_total_points=8 time=0.100s nodes=334382
+PALETTE [1, 2, 3, 4, 9, 18, 24, 25, 27]
+POINTS [(0, 0), (0, 1), (5, 1), (5, 0), (4, 2), (4, -1), (1, 2), (1, -1)]
+SELF_CHECK distances={2, 3, 9, 18, 24, 25, 27} no3col=true ok=true

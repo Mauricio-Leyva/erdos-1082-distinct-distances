@@ -1,0 +1,37 @@
+== Harborth H8 outward: n=8
+   GLOBAL distinct squared distances (exact): 4
+   multiplicities sorted by value: [2, 2, 12, 12]
+   local distance counts: min=3 max=3 expected=3
+   collinear triples (exact): 0 []
+== Harborth H8 inward: n=8
+   GLOBAL distinct squared distances (exact): 4
+   multiplicities sorted by value: [2, 2, 12, 12]
+   local distance counts: min=3 max=3 expected=3
+   collinear triples (exact): 0 []
+
+Xichuan r0 satisfies r0^3-r0^2-2r0+1 = 0 exactly: True
+== Xichuan/eigensolver 2 x 21-gon (half-step rotation): n=42
+   GLOBAL distinct squared distances (exact): 29
+   multiplicities sorted by value: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 42, 42, 42, 42, 42, 42, 42, 42, 42, 84]
+   local distance counts: min=20 max=20 expected=20
+   collinear triples (exact): 0 []
+forum equality ||A1A4||=||A1B4|| exact: True
+forum equality ||B1B10||=||B1A5|| exact: True
+
+-- deletion analysis for Xichuan (D=29, n=42):
+   distance multiplicity -> exact min vertex cover tau (sorted):
+   [(21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 11), (21, 12), (21, 12), (21, 12), (21, 12), (21, 14), (21, 14), (21, 21), (42, 21), (42, 21), (42, 21), (42, 21), (42, 21), (42, 21), (42, 21), (42, 21), (42, 21), (84, 27)]
+   t where #classes with tau<=t >= classes that must be killed: [(12, 30, 15, 16), (13, 29, 16, 16), (14, 28, 16, 18), (15, 27, 17, 18), (16, 26, 17, 18), (17, 25, 18, 18), (18, 24, 18, 18), (21, 21, 20, 28), (22, 20, 20, 28), (23, 19, 21, 28), (24, 18, 21, 28), (25, 17, 22, 28), (26, 16, 22, 28), (27, 15, 23, 29), (28, 14, 23, 29), (29, 13, 24, 29)]
+   t=0: n'=42, need dismiss >= 9 classes to beat floor(n'/2); classes with exact tau<=0 = 0; impossible by this bound? True
+   t=1: n'=41, need dismiss >= 10 classes to beat floor(n'/2); classes with exact tau<=1 = 0; impossible by this bound? True
+   t=2: n'=40, need dismiss >= 10 classes to beat floor(n'/2); classes with exact tau<=2 = 0; impossible by this bound? True
+   t=4: n'=38, need dismiss >= 11 classes to beat floor(n'/2); classes with exact tau<=4 = 0; impossible by this bound? True
+   t=8: n'=34, need dismiss >= 13 classes to beat floor(n'/2); classes with exact tau<=8 = 0; impossible by this bound? True
+   t=12: n'=30, need dismiss >= 15 classes to beat floor(n'/2); classes with exact tau<=12 = 16; impossible by this bound? False
+   t=16: n'=26, need dismiss >= 17 classes to beat floor(n'/2); classes with exact tau<=16 = 18; impossible by this bound? False
+   t=20: n'=22, need dismiss >= 19 classes to beat floor(n'/2); classes with exact tau<=20 = 18; impossible by this bound? True
+   t=24: n'=18, need dismiss >= 21 classes to beat floor(n'/2); classes with exact tau<=24 = 28; impossible by this bound? False
+   ring bound: exact tau table (9 OO + 9 II tau 11/12/14, 10 cross tau 21, 1 mixed tau 27)
+   ring bound: for every t<=21, max killable classes < needed -> NO subset of size 42-t can beat floor(n'/2)
+
+wrote ../results/exact_constructions.json

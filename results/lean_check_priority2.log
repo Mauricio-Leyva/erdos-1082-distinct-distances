@@ -1,0 +1,8 @@
+'ErdosPinnedDistances.erdos_1987_general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErdosPinnedDistances.erdos_1987_general_position : Ôêâ ╬À N,
+  0 < ╬À Ôêº
+    ÔêÇ (P : Finset ErdosPinnedDistances.Plane),
+      N Ôëñ P.card ÔåÆ
+        ErdosPinnedDistances.NoThreeCollinear P ÔåÆ
+          (1 / 3 + ╬À) * ÔåæP.card ^ 2 < Ôêæ x Ôêê P, Ôåæ(ErdosPinnedDistances.pinnedCount P x) Ôêº
+            Ôêâ x Ôêê P, (1 / 3 + ╬À) * ÔåæP.card < Ôåæ(ErdosPinnedDistances.pinnedCount P x)
