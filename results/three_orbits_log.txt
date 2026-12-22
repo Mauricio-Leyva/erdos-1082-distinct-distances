@@ -1,0 +1,218 @@
+# three_orbits: k=5..119 aligned + non-aligned; k=120..145 aligned only (margin=99: the non-aligned
+# case is proved by hand for k>=119, the aligned one for k>=142). See SYMMETRY_THEOREM_1082.md.
+k=  5 eps=0 n= 15 L=  6 |Z|=    12 non-aligned=  0 margin=  2 triples=      13 min d=   9 
+k=  5 eps=1 n= 16 L=  7 |Z|=     6 non-aligned=  2 margin=  3 triples=       5 min d=  10 
+k=  6 eps=0 n= 18 L=  8 |Z|=    10 non-aligned=  0 margin=  3 triples=       8 min d=   8 
+      d=8 <= L=8: |z2|=1.732050808 arg=0.523598776 |z3|=2.000000000 arg=0.000000000 collinear triples=48
+k=  7 eps=0 n= 21 L=  9 |Z|=    26 non-aligned=  0 margin=  3 triples=      51 min d=  15 
+k=  7 eps=1 n= 22 L= 10 |Z|=     6 non-aligned=  2 margin=  4 triples=       2 min d=  18 
+k=  8 eps=0 n= 24 L= 11 |Z|=    21 non-aligned=  0 margin=  4 triples=      17 min d=  16 
+k=  9 eps=0 n= 27 L= 12 |Z|=    36 non-aligned=  0 margin=  4 triples=     159 min d=  16 
+k=  9 eps=1 n= 28 L= 13 |Z|=     7 non-aligned=  0 margin=  5 triples=      17 min d=  19 
+k= 10 eps=0 n= 30 L= 14 |Z|=    33 non-aligned=  0 margin=  5 triples=      39 min d=  17 
+k= 11 eps=0 n= 33 L= 15 |Z|=    70 non-aligned=  0 margin=  5 triples=     194 min d=  25 
+k= 11 eps=1 n= 34 L= 16 |Z|=     8 non-aligned=  2 margin=  6 triples=       0 min d=   - 
+k= 12 eps=0 n= 36 L= 17 |Z|=    41 non-aligned=  0 margin=  5 triples=     196 min d=  18 
+k= 13 eps=0 n= 39 L= 18 |Z|=    97 non-aligned=  0 margin=  6 triples=     317 min d=  30 
+k= 13 eps=1 n= 40 L= 19 |Z|=     9 non-aligned=  2 margin=  7 triples=       0 min d=   - 
+k= 14 eps=0 n= 42 L= 20 |Z|=    69 non-aligned=  0 margin=  7 triples=     176 min d=  27 
+k= 15 eps=0 n= 45 L= 21 |Z|=   119 non-aligned=  0 margin=  7 triples=     509 min d=  30 
+k= 15 eps=1 n= 46 L= 22 |Z|=    12 non-aligned=  0 margin=  8 triples=      25 min d=  30 
+k= 16 eps=0 n= 48 L= 23 |Z|=    87 non-aligned=  0 margin=  8 triples=     137 min d=  37 
+k= 17 eps=0 n= 51 L= 24 |Z|=   173 non-aligned=  0 margin=  8 triples=     704 min d=  40 
+k= 17 eps=1 n= 52 L= 25 |Z|=    11 non-aligned=  2 margin=  9 triples=       0 min d=   - 
+k= 18 eps=0 n= 54 L= 26 |Z|=    94 non-aligned=  0 margin=  8 triples=     333 min d=  33 
+k= 19 eps=0 n= 57 L= 27 |Z|=   216 non-aligned=  0 margin=  9 triples=     986 min d=  45 
+k= 19 eps=1 n= 58 L= 28 |Z|=    12 non-aligned=  2 margin= 10 triples=       0 min d=   - 
+k= 20 eps=0 n= 60 L= 29 |Z|=   128 non-aligned=  0 margin= 10 triples=     218 min d=  44 
+k= 21 eps=0 n= 63 L= 30 |Z|=   243 non-aligned=  0 margin= 10 triples=    1400 min d=  47 
+k= 21 eps=1 n= 64 L= 31 |Z|=    19 non-aligned=  0 margin= 11 triples=      35 min d=  47 
+k= 22 eps=0 n= 66 L= 32 |Z|=   166 non-aligned=  0 margin= 11 triples=     369 min d=  53 
+k= 23 eps=0 n= 69 L= 33 |Z|=   322 non-aligned=  0 margin= 11 triples=    1783 min d=  55 
+k= 23 eps=1 n= 70 L= 34 |Z|=    14 non-aligned=  2 margin= 12 triples=       0 min d=   - 
+k= 24 eps=0 n= 72 L= 35 |Z|=   166 non-aligned=  0 margin= 11 triples=     783 min d=  50 
+k= 25 eps=0 n= 75 L= 36 |Z|=   380 non-aligned=  0 margin= 12 triples=    2317 min d=  60 
+k= 25 eps=1 n= 76 L= 37 |Z|=    16 non-aligned=  2 margin= 13 triples=       5 min d=  60 
+k= 26 eps=0 n= 78 L= 38 |Z|=   230 non-aligned=  0 margin= 13 triples=     518 min d=  63 
+k= 27 eps=0 n= 81 L= 39 |Z|=   419 non-aligned=  0 margin= 13 triples=    2948 min d=  64 
+k= 27 eps=1 n= 82 L= 40 |Z|=    25 non-aligned=  0 margin= 14 triples=      44 min d=  64 
+k= 28 eps=0 n= 84 L= 41 |Z|=   263 non-aligned=  0 margin= 14 triples=     582 min d=  66 
+k= 29 eps=0 n= 87 L= 42 |Z|=   519 non-aligned=  0 margin= 14 triples=    3681 min d=  70 
+k= 29 eps=1 n= 88 L= 43 |Z|=    17 non-aligned=  2 margin= 15 triples=       0 min d=   - 
+k= 30 eps=0 n= 90 L= 44 |Z|=   250 non-aligned=  0 margin= 13 triples=    1857 min d=  58 
+k= 31 eps=0 n= 93 L= 45 |Z|=   592 non-aligned=  0 margin= 15 triples=    4521 min d=  75 
+k= 31 eps=1 n= 94 L= 46 |Z|=    18 non-aligned=  2 margin= 16 triples=       0 min d=   - 
+k= 32 eps=0 n= 96 L= 47 |Z|=   341 non-aligned=  0 margin= 16 triples=     660 min d=  77 
+k= 33 eps=0 n= 99 L= 48 |Z|=   643 non-aligned=  0 margin= 16 triples=    5574 min d=  79 
+k= 33 eps=1 n=100 L= 49 |Z|=    31 non-aligned=  0 margin= 17 triples=      45 min d=  79 
+k= 34 eps=0 n=102 L= 50 |Z|=   389 non-aligned=  0 margin= 17 triples=     874 min d=  83 
+k= 35 eps=0 n=105 L= 51 |Z|=   759 non-aligned=  0 margin= 17 triples=    6651 min d=  85 
+k= 35 eps=1 n=106 L= 52 |Z|=    21 non-aligned=  2 margin= 18 triples=       7 min d=  85 
+k= 36 eps=0 n=108 L= 53 |Z|=   398 non-aligned=  0 margin= 17 triples=    1900 min d=  85 
+k= 37 eps=0 n=111 L= 54 |Z|=   849 non-aligned=  0 margin= 18 triples=    8005 min d=  90 
+k= 37 eps=1 n=112 L= 55 |Z|=    21 non-aligned=  2 margin= 19 triples=       0 min d=   - 
+k= 38 eps=0 n=114 L= 56 |Z|=   485 non-aligned=  0 margin= 19 triples=    1074 min d=  93 
+k= 39 eps=0 n=117 L= 57 |Z|=   910 non-aligned=  0 margin= 19 triples=    9507 min d=  94 
+k= 39 eps=1 n=118 L= 58 |Z|=    37 non-aligned=  0 margin= 20 triples=      54 min d=  94 
+k= 40 eps=0 n=120 L= 59 |Z|=   539 non-aligned=  0 margin= 20 triples=    1593 min d=  95 
+k= 41 eps=0 n=123 L= 60 |Z|=  1050 non-aligned=  0 margin= 20 triples=   11148 min d= 100 
+k= 41 eps=1 n=124 L= 61 |Z|=    23 non-aligned=  2 margin= 21 triples=       0 min d=   - 
+k= 42 eps=0 n=126 L= 62 |Z|=   534 non-aligned=  0 margin= 20 triples=    3809 min d=  95 
+k= 43 eps=0 n=129 L= 63 |Z|=  1151 non-aligned=  0 margin= 21 triples=   12981 min d= 105 
+k= 43 eps=1 n=130 L= 64 |Z|=    25 non-aligned=  2 margin= 22 triples=       0 min d=   - 
+k= 44 eps=0 n=132 L= 65 |Z|=   645 non-aligned=  0 margin= 22 triples=    1383 min d= 108 
+k= 45 eps=0 n=135 L= 66 |Z|=  1219 non-aligned=  0 margin= 22 triples=   14895 min d= 105 
+k= 45 eps=1 n=136 L= 67 |Z|=    42 non-aligned=  0 margin= 23 triples=      78 min d= 105 
+k= 46 eps=0 n=138 L= 68 |Z|=   706 non-aligned=  0 margin= 23 triples=    1588 min d= 113 
+k= 47 eps=0 n=141 L= 69 |Z|=  1383 non-aligned=  0 margin= 23 triples=   17179 min d= 115 
+k= 47 eps=1 n=142 L= 70 |Z|=    27 non-aligned=  2 margin= 24 triples=       0 min d=   - 
+k= 48 eps=0 n=144 L= 71 |Z|=   718 non-aligned=  0 margin= 23 triples=    3994 min d= 115 
+k= 49 eps=0 n=147 L= 72 |Z|=  1505 non-aligned=  0 margin= 24 triples=   19831 min d= 120 
+k= 49 eps=1 n=148 L= 73 |Z|=    28 non-aligned=  2 margin= 25 triples=       2 min d= 144 
+k= 50 eps=0 n=150 L= 74 |Z|=   826 non-aligned=  0 margin= 25 triples=    1805 min d= 120 
+k= 51 eps=0 n=153 L= 75 |Z|=  1584 non-aligned=  0 margin= 25 triples=   22562 min d= 124 
+k= 51 eps=1 n=154 L= 76 |Z|=    53 non-aligned=  0 margin= 26 triples=      72 min d= 124 
+k= 52 eps=0 n=156 L= 77 |Z|=   898 non-aligned=  0 margin= 26 triples=    1958 min d= 128 
+k= 53 eps=0 n=159 L= 78 |Z|=  1765 non-aligned=  0 margin= 26 triples=   25785 min d= 129 
+k= 53 eps=1 n=160 L= 79 |Z|=    32 non-aligned=  2 margin= 27 triples=       0 min d=   - 
+k= 54 eps=0 n=162 L= 80 |Z|=   913 non-aligned=  0 margin= 26 triples=    4960 min d= 130 
+k= 55 eps=0 n=165 L= 81 |Z|=  1899 non-aligned=  0 margin= 27 triples=   29269 min d= 135 
+k= 55 eps=1 n=166 L= 82 |Z|=    33 non-aligned=  2 margin= 28 triples=       5 min d= 135 
+k= 56 eps=0 n=168 L= 83 |Z|=  1032 non-aligned=  0 margin= 28 triples=    2334 min d= 136 
+k= 57 eps=0 n=171 L= 84 |Z|=  1988 non-aligned=  0 margin= 28 triples=   33232 min d= 139 
+k= 57 eps=1 n=172 L= 85 |Z|=    58 non-aligned=  0 margin= 29 triples=      81 min d= 139 
+k= 58 eps=0 n=174 L= 86 |Z|=  1114 non-aligned=  0 margin= 29 triples=    2547 min d= 143 
+k= 59 eps=0 n=177 L= 87 |Z|=  2195 non-aligned=  0 margin= 29 triples=   37117 min d= 145 
+k= 59 eps=1 n=178 L= 88 |Z|=    35 non-aligned=  2 margin= 30 triples=       0 min d=   - 
+k= 60 eps=0 n=180 L= 89 |Z|=  1109 non-aligned=  0 margin= 28 triples=    8098 min d= 137 
+k= 61 eps=0 n=183 L= 90 |Z|=  2341 non-aligned=  0 margin= 30 triples=   43751 min d= 150 
+k= 61 eps=1 n=184 L= 91 |Z|=    50 non-aligned=  2 margin= 31 triples=      19 min d= 153 
+k= 62 eps=0 n=186 L= 92 |Z|=  1273 non-aligned=  0 margin= 31 triples=    2926 min d= 153 
+k= 63 eps=0 n=189 L= 93 |Z|=  2435 non-aligned=  0 margin= 31 triples=   46868 min d= 152 
+k= 63 eps=1 n=190 L= 94 |Z|=    64 non-aligned=  0 margin= 32 triples=     106 min d= 152 
+k= 64 eps=0 n=192 L= 95 |Z|=  1352 non-aligned=  0 margin= 32 triples=    2972 min d= 157 
+k= 65 eps=0 n=195 L= 96 |Z|=  2667 non-aligned=  0 margin= 32 triples=   52704 min d= 160 
+k= 65 eps=1 n=196 L= 97 |Z|=    40 non-aligned=  2 margin= 33 triples=       5 min d= 160 
+k= 66 eps=0 n=198 L= 98 |Z|=  1372 non-aligned=  0 margin= 32 triples=    8196 min d= 161 
+k= 67 eps=0 n=201 L= 99 |Z|=  2829 non-aligned=  0 margin= 33 triples=   59207 min d= 165 
+k= 67 eps=1 n=202 L=100 |Z|=    42 non-aligned=  2 margin= 34 triples=       2 min d= 199 
+k= 68 eps=0 n=204 L=101 |Z|=  1525 non-aligned=  0 margin= 34 triples=    3857 min d= 167 
+k= 69 eps=0 n=207 L=102 |Z|=  2942 non-aligned=  0 margin= 34 triples=   64689 min d= 169 
+k= 69 eps=1 n=208 L=103 |Z|=    75 non-aligned=  0 margin= 35 triples=     107 min d= 169 
+k= 70 eps=0 n=210 L=104 |Z|=  1612 non-aligned=  0 margin= 35 triples=    3854 min d= 170 
+k= 71 eps=0 n=213 L=105 |Z|=  3192 non-aligned=  0 margin= 35 triples=   72794 min d= 175 
+k= 71 eps=1 n=214 L=106 |Z|=    43 non-aligned=  2 margin= 36 triples=       0 min d=   - 
+k= 72 eps=0 n=216 L=107 |Z|=  1628 non-aligned=  0 margin= 35 triples=    8976 min d= 175 
+k= 73 eps=0 n=219 L=108 |Z|=  3366 non-aligned=  0 margin= 36 triples=   81682 min d= 180 
+k= 73 eps=1 n=220 L=109 |Z|=    46 non-aligned=  2 margin= 37 triples=       0 min d=   - 
+k= 74 eps=0 n=222 L=110 |Z|=  1805 non-aligned=  0 margin= 37 triples=    4353 min d= 183 
+k= 75 eps=0 n=225 L=111 |Z|=  3485 non-aligned=  0 margin= 37 triples=   88972 min d= 180 
+k= 75 eps=1 n=226 L=112 |Z|=    82 non-aligned=  0 margin= 38 triples=     115 min d= 180 
+k= 76 eps=0 n=228 L=113 |Z|=  1906 non-aligned=  0 margin= 38 triples=    4827 min d= 188 
+k= 77 eps=0 n=231 L=114 |Z|=  3753 non-aligned=  0 margin= 38 triples=  100500 min d= 190 
+k= 77 eps=1 n=232 L=115 |Z|=    50 non-aligned=  2 margin= 39 triples=       4 min d= 228 
+k= 78 eps=0 n=234 L=116 |Z|=  1932 non-aligned=  0 margin= 38 triples=   12182 min d= 191 
+k= 79 eps=0 n=237 L=117 |Z|=  3951 non-aligned=  0 margin= 39 triples=  108876 min d= 195 
+k= 79 eps=1 n=238 L=118 |Z|=    52 non-aligned=  2 margin= 40 triples=       3 min d= 233 
+k= 80 eps=0 n=240 L=119 |Z|=  2106 non-aligned=  0 margin= 40 triples=    6148 min d= 195 
+k= 81 eps=0 n=243 L=120 |Z|=  4077 non-aligned=  0 margin= 40 triples=  118385 min d= 199 
+k= 81 eps=1 n=244 L=121 |Z|=    87 non-aligned=  0 margin= 41 triples=     125 min d= 199 
+k= 82 eps=0 n=246 L=122 |Z|=  2210 non-aligned=  0 margin= 41 triples=    5462 min d= 203 
+k= 83 eps=0 n=249 L=123 |Z|=  4366 non-aligned=  0 margin= 41 triples=  133628 min d= 205 
+k= 83 eps=1 n=250 L=124 |Z|=    55 non-aligned=  2 margin= 42 triples=       0 min d=   - 
+k= 84 eps=0 n=252 L=125 |Z|=  2238 non-aligned=  0 margin= 41 triples=   16243 min d= 201 
+k= 85 eps=0 n=255 L=126 |Z|=  4567 non-aligned=  0 margin= 42 triples=  147879 min d= 210 
+k= 85 eps=1 n=256 L=127 |Z|=    64 non-aligned=  2 margin= 43 triples=      15 min d= 210 
+k= 86 eps=0 n=258 L=128 |Z|=  2436 non-aligned=  0 margin= 43 triples=    6524 min d= 212 
+k= 87 eps=0 n=261 L=129 |Z|=  4705 non-aligned=  0 margin= 43 triples=  160527 min d= 214 
+k= 87 eps=1 n=262 L=130 |Z|=   102 non-aligned=  0 margin= 44 triples=     126 min d= 214 
+k= 88 eps=0 n=264 L=131 |Z|=  2549 non-aligned=  0 margin= 44 triples=    7033 min d= 217 
+k= 89 eps=0 n=267 L=132 |Z|=  5021 non-aligned=  0 margin= 44 triples=  177242 min d= 219 
+k= 89 eps=1 n=268 L=133 |Z|=    63 non-aligned=  2 margin= 45 triples=       4 min d= 263 
+k= 90 eps=0 n=270 L=134 |Z|=  2545 non-aligned=  0 margin= 43 triples=   15977 min d= 213 
+k= 91 eps=0 n=273 L=135 |Z|=  5255 non-aligned=  0 margin= 45 triples=  194270 min d= 225 
+k= 91 eps=1 n=274 L=136 |Z|=    67 non-aligned=  2 margin= 46 triples=       2 min d= 270 
+k= 92 eps=0 n=276 L=137 |Z|=  2771 non-aligned=  0 margin= 46 triples=    7717 min d= 228 
+k=5..: generic up to 92, aligned up to 92: cases=132 counterexamples or unproved cases=0
+k= 93 eps=0 n=279 L=138 |Z|=  5401 non-aligned=  0 margin= 46 triples=  211011 min d= 229 
+k= 93 eps=1 n=280 L=139 |Z|=   105 non-aligned=  0 margin= 47 triples=     145 min d= 229 
+k= 94 eps=0 n=282 L=140 |Z|=  2895 non-aligned=  0 margin= 47 triples=    8252 min d= 233 
+k= 95 eps=0 n=285 L=141 |Z|=  5729 non-aligned=  0 margin= 47 triples=  235111 min d= 235 
+k= 95 eps=1 n=286 L=142 |Z|=    85 non-aligned=  2 margin= 48 triples=       7 min d= 235 
+k= 96 eps=0 n=288 L=143 |Z|=  2932 non-aligned=  0 margin= 47 triples=   19869 min d= 235 
+k= 97 eps=0 n=291 L=144 |Z|=  5975 non-aligned=  0 margin= 48 triples=  255939 min d= 239 
+k= 97 eps=1 n=292 L=145 |Z|=    86 non-aligned=  2 margin= 49 triples=      13 min d= 241 
+k= 98 eps=0 n=294 L=146 |Z|=  3150 non-aligned=  0 margin= 49 triples=    9031 min d= 242 
+k= 99 eps=0 n=297 L=147 |Z|=  6125 non-aligned=  0 margin= 49 triples=  274725 min d= 244 
+k= 99 eps=1 n=298 L=148 |Z|=   124 non-aligned=  0 margin= 50 triples=     172 min d= 244 
+k=100 eps=0 n=300 L=149 |Z|=  3270 non-aligned=  0 margin= 50 triples=    9684 min d= 245 
+k=101 eps=0 n=303 L=150 |Z|=  6484 non-aligned=  0 margin= 50 triples=  304114 min d= 250 
+k=101 eps=1 n=304 L=151 |Z|=    91 non-aligned=  2 margin= 51 triples=       0 min d=   - 
+k=102 eps=0 n=306 L=152 |Z|=  3323 non-aligned=  0 margin= 50 triples=   22156 min d= 250 
+k=103 eps=0 n=309 L=153 |Z|=  6738 non-aligned=  0 margin= 51 triples=  335862 min d= 255 
+k=103 eps=1 n=310 L=154 |Z|=   102 non-aligned=  2 margin= 52 triples=      28 min d= 257 
+k=104 eps=0 n=312 L=155 |Z|=  3543 non-aligned=  0 margin= 52 triples=   11170 min d= 257 
+k=105 eps=0 n=315 L=156 |Z|=  6897 non-aligned=  0 margin= 52 triples=  355484 min d= 255 
+k=105 eps=1 n=316 L=157 |Z|=   131 non-aligned=  0 margin= 53 triples=     211 min d= 255 
+k=106 eps=0 n=318 L=158 |Z|=  3682 non-aligned=  0 margin= 53 triples=   11199 min d= 262 
+k=107 eps=0 n=321 L=159 |Z|=  7260 non-aligned=  0 margin= 53 triples=  400486 min d= 265 
+k=107 eps=1 n=322 L=160 |Z|=   122 non-aligned=  2 margin= 54 triples=      12 min d= 268 
+k=108 eps=0 n=324 L=161 |Z|=  3712 non-aligned=  0 margin= 53 triples=   25174 min d= 265 
+k=109 eps=0 n=327 L=162 |Z|=  7555 non-aligned=  0 margin= 54 triples=  433119 min d= 270 
+k=109 eps=1 n=328 L=163 |Z|=   107 non-aligned=  2 margin= 55 triples=       2 min d= 324 
+k=110 eps=0 n=330 L=164 |Z|=  3967 non-aligned=  0 margin= 55 triples=   12722 min d= 270 
+k=111 eps=0 n=333 L=165 |Z|=  7713 non-aligned=  0 margin= 55 triples=  460777 min d= 274 
+k=111 eps=1 n=334 L=166 |Z|=   155 non-aligned=  0 margin= 56 triples=     235 min d= 274 
+k=112 eps=0 n=336 L=167 |Z|=  4121 non-aligned=  0 margin= 56 triples=   15423 min d= 276 
+k=113 eps=0 n=339 L=168 |Z|=  8122 non-aligned=  0 margin= 56 triples=  510109 min d= 279 
+k=113 eps=1 n=340 L=169 |Z|=   131 non-aligned=  2 margin= 57 triples=      17 min d= 283 
+k=114 eps=0 n=342 L=170 |Z|=  4149 non-aligned=  0 margin= 56 triples=   30370 min d= 280 
+k=115 eps=0 n=345 L=171 |Z|=  8411 non-aligned=  0 margin= 57 triples=  551014 min d= 261 
+k=115 eps=1 n=346 L=172 |Z|=   134 non-aligned=  2 margin= 58 triples=      10 min d= 285 
+k=116 eps=0 n=348 L=173 |Z|=  4426 non-aligned=  0 margin= 58 triples=   18308 min d= 250 
+k=117 eps=0 n=351 L=174 |Z|=  8583 non-aligned=  0 margin= 58 triples=  588076 min d= 289 
+k=117 eps=1 n=352 L=175 |Z|=   153 non-aligned=  0 margin= 59 triples=     218 min d= 289 
+k=118 eps=0 n=354 L=176 |Z|=  4572 non-aligned=  0 margin= 59 triples=   16181 min d= 239 
+k=119 eps=0 n=357 L=177 |Z|=  9005 non-aligned=  0 margin= 59 triples=  650624 min d= 268 
+k=119 eps=1 n=358 L=178 |Z|=   147 non-aligned=  2 margin= 60 triples=       9 min d= 351 
+k=93..: generic up to 119, aligned up to 119: cases=41 counterexamples or unproved cases=0
+k=120 eps=0 n=360 L=179 |Z|=  4595 non-aligned=  0 margin= 99 triples=   41952 min d= 236 
+k=121 eps=0 n=363 L=180 |Z|=  9301 non-aligned=  0 margin= 99 triples=  711013 min d= 282 
+k=121 eps=1 n=364 L=181 |Z|=   145 non-aligned=  0 margin= 99 triples=      69 min d= 301 
+k=122 eps=0 n=366 L=182 |Z|=  4905 non-aligned=  0 margin= 99 triples=   25044 min d= 241 
+k=123 eps=0 n=369 L=183 |Z|=  9483 non-aligned=  0 margin= 99 triples=  750694 min d= 296 
+k=123 eps=1 n=370 L=184 |Z|=   190 non-aligned=  0 margin= 99 triples=     247 min d= 304 
+k=124 eps=0 n=372 L=185 |Z|=  5049 non-aligned=  0 margin= 99 triples=   20999 min d= 244 
+k=125 eps=0 n=375 L=186 |Z|=  9932 non-aligned=  0 margin= 99 triples=  828765 min d= 277 
+k=125 eps=1 n=376 L=187 |Z|=   164 non-aligned=  0 margin= 99 triples=      23 min d= 310 
+k=126 eps=0 n=378 L=188 |Z|=  5057 non-aligned=  0 margin= 99 triples=   41776 min d= 249 
+k=127 eps=0 n=381 L=189 |Z|= 10256 non-aligned=  0 margin= 99 triples=  895671 min d= 289 
+k=127 eps=1 n=382 L=190 |Z|=   185 non-aligned=  0 margin= 99 triples=      61 min d= 316 
+k=128 eps=0 n=384 L=191 |Z|=  5379 non-aligned=  0 margin= 99 triples=   25425 min d= 252 
+k=129 eps=0 n=387 L=192 |Z|= 10450 non-aligned=  0 margin= 99 triples=  943162 min d= 300 
+k=129 eps=1 n=388 L=193 |Z|=   208 non-aligned=  0 margin= 99 triples=     296 min d= 318 
+k=130 eps=0 n=390 L=194 |Z|=  5579 non-aligned=  0 margin= 99 triples=   27971 min d= 257 
+k=131 eps=0 n=393 L=195 |Z|= 10906 non-aligned=  0 margin= 99 triples= 1043963 min d= 303 
+k=131 eps=1 n=394 L=196 |Z|=   218 non-aligned=  0 margin= 99 triples=     140 min d= 304 
+k=132 eps=0 n=396 L=197 |Z|=  5588 non-aligned=  0 margin= 99 triples=   52969 min d= 260 
+k=133 eps=0 n=399 L=198 |Z|= 11245 non-aligned=  0 margin= 99 triples= 1124211 min d= 281 
+k=133 eps=1 n=400 L=199 |Z|=   201 non-aligned=  0 margin= 99 triples=      53 min d= 303 
+k=134 eps=0 n=402 L=200 |Z|=  5909 non-aligned=  0 margin= 99 triples=   27984 min d= 263 
+k=135 eps=0 n=405 L=201 |Z|= 11439 non-aligned=  0 margin= 99 triples= 1183841 min d= 299 
+k=135 eps=1 n=406 L=202 |Z|=   238 non-aligned=  0 margin= 99 triples=     301 min d= 302 
+k=136 eps=0 n=408 L=203 |Z|=  6084 non-aligned=  0 margin= 99 triples=   34027 min d= 268 
+k=137 eps=0 n=411 L=204 |Z|= 11942 non-aligned=  0 margin= 99 triples= 1304464 min d= 270 
+k=137 eps=1 n=412 L=205 |Z|=   209 non-aligned=  0 margin= 99 triples=      32 min d= 300 
+k=138 eps=0 n=414 L=206 |Z|=  6121 non-aligned=  0 margin= 99 triples=   58724 min d= 271 
+k=139 eps=0 n=417 L=207 |Z|= 12280 non-aligned=  0 margin= 99 triples= 1405210 min d= 263 
+k=139 eps=1 n=418 L=208 |Z|=   256 non-aligned=  0 margin= 99 triples=     217 min d= 294 
+k=140 eps=0 n=420 L=209 |Z|=  6423 non-aligned=  0 margin= 99 triples=   37447 min d= 276 
+k=141 eps=0 n=423 L=210 |Z|= 12509 non-aligned=  0 margin= 99 triples= 1473658 min d= 276 
+k=141 eps=1 n=424 L=211 |Z|=   237 non-aligned=  0 margin= 99 triples=     321 min d= 279 
+k=142 eps=0 n=426 L=212 |Z|=  6637 non-aligned=  0 margin= 99 triples=   42488 min d= 278 
+k=143 eps=0 n=429 L=213 |Z|= 13003 non-aligned=  0 margin= 99 triples= 1628682 min d= 259 
+k=143 eps=1 n=430 L=214 |Z|=   240 non-aligned=  0 margin= 99 triples=     111 min d= 283 
+k=144 eps=0 n=432 L=215 |Z|=  6663 non-aligned=  0 margin= 99 triples=   72724 min d= 281 
+k=145 eps=0 n=435 L=216 |Z|= 13370 non-aligned=  0 margin= 99 triples= 1737649 min d= 254 
+k=145 eps=1 n=436 L=217 |Z|=   253 non-aligned=  0 margin= 99 triples=      78 min d= 287 
+k=120..: generic up to 119, aligned up to 145: cases=39 counterexamples or unproved cases=0
