@@ -1,0 +1,7 @@
+== corona 13 10 0 12 1000000 six.txt {}
+N=13 K=10 s=4 minc=0: 70 tables, 70 up to symmetry; 36020 of 36020 branches 4.4s
+== tables corona_13_10_0t.txt 13 six.txt 12 10 22 {'TRIES': '6', 'TOP': '1'}
+1 patterns on 13 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+     1 patterns,    6 enclosures  sets, not in a chain (6 points)
+5s

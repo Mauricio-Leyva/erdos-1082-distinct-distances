@@ -2,7 +2,9 @@
 
 Fecha: 2026-12-21.
 
-**Estado.** #1082 (Q1) sigue **abierto**, también para $n=18$. Aquí se cierran los dos casos que
+**Nota (2026-12-22).** `N18_GENERAL_1082.md` demuestra Q1 para $n=18$ y $n=19$ sin suponer simetría. Lo que sigue es anterior e independiente, y clasifica además los conjuntos simétricos con ternas colineales.
+
+**Estado.** #1082 (Q1) sigue **abierto**. Aquí se cierran los dos casos que
 `SYMMETRY_THEOREM_1082.md` dejaba pendientes: rotación de orden $2$ y de orden $3$.
 
 > **Teorema.** Sea $P$ un conjunto de 18 puntos del plano con $d(P)\le8$, invariante bajo una rotación de

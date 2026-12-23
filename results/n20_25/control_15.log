@@ -1,0 +1,50 @@
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+1016 patterns, 6 points, sets of 15 points with 7 lengths; 369553 six-point patterns
+7 points: 51529 patterns 50s
+      40504 no such set (6 points)
+         17 no such set (algebra)
+        294 open: flexible
+        126 open: lengths not separated
+          2 open: set, SET
+          1 open: set, budget
+         40 open: set, cands
+          5 open: set, two
+      10445 sets, not in a chain (6 points)
+         95 sets, not in a chain (algebra)
+   60s
+8 points: 1468 patterns 83s
+        101 no such set (6 points)
+         22 no such set (algebra)
+         69 open: flexible
+          1 open: lengths not separated
+         19 open: set, SET
+          2 open: set, cands
+       1210 sets, not in a chain (6 points)
+         44 sets, not in a chain (algebra)
+   85s
+9 points: 181 patterns 90s
+         15 open: flexible
+         36 open: set, SET
+        130 sets, not in a chain (6 points)
+   91s
+10 points: 50 patterns 92s
+          1 open: flexible
+         31 open: set, SET
+         18 sets, not in a chain (6 points)
+   93s
+11 points: 17 patterns 94s
+         17 open: set, SET
+   94s
+12 points: 7 patterns 95s
+          7 open: set, SET
+   95s
+13 points: 3 patterns 95s
+          3 open: set, SET
+   95s
+14 points: 1 patterns 95s
+          1 open: set, SET
+   96s
+15 points: 1 patterns 96s
+          1 open: set, SET
+   96s
+OPEN

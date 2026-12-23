@@ -10,7 +10,7 @@ be the number of distinct distances determined by $P$.
 - **Q1 (open):** Is $d(P) \ge \lfloor n/2\rfloor$ for every such $P$?
 - **Q2 (disproved):** Must some single point $p\in P$ determine at least $\lfloor n/2\rfloor$ distinct distances? (No: Harborth's $8$-point set and Xichuan's $42$-point set are counterexamples.)
 
-The full conjecture Q1 remains **open**. This note summarizes the proved partial results on the linear lower bound and on the first open finite case $n=18$. Detailed proofs, verifications and references are in the companion markdown files.
+The full conjecture Q1 remains **open**. This note summarizes the proved partial results on the linear lower bound and on small $n$; Q1 is settled for $n\le25$ (`N18_GENERAL_1082.md` and `N20_25_GENERAL_1082.md`, computer-assisted). Detailed proofs, verifications and references are in the companion markdown files.
 
 ---
 
@@ -133,7 +133,7 @@ Theorem 2 is an external, non-peer-reviewed result at the time of writing; its w
 
 **Q2 is false:** Harborth's 8-point configuration has no three collinear and only 3 distinct distances from each point; Xichuan's 42-point configuration has 20 distinct distances from each point. Both are verified exactly in $\mathbb{Q}(\zeta_{84})$ by `scripts/verify_constructions_exact.py`.
 
-**Known exact values.** The baseline literature (Erdos–Fishburn, Shinohara, Wei) gives $\min d(P)=\lfloor n/2\rfloor$ for $n\le15$. For $n=16,17$, modulo Theorem 1 of Amit–Claude (`hexagon:2610.00534v3`) and exact integer checks (`verify_1082.py`), the minimum is also $\lfloor n/2\rfloor$ (regular $16$- and $17$-gons attain it). Thus the first open case is $n=18$, $d=8$.
+**Known exact values.** The baseline literature (Erdos–Fishburn, Shinohara, Wei) gives $\min d(P)=\lfloor n/2\rfloor$ for $n\le15$. For $n=16,17$, modulo Theorem 1 of Amit–Claude (`hexagon:2610.00534v3`) and exact integer checks (`verify_1082.py`), the minimum is also $\lfloor n/2\rfloor$ (regular $16$- and $17$-gons attain it). A computer-assisted proof in `N18_GENERAL_1082.md` gives $n=16,17$ without that classification, and also $n=18,19$. Puniru ([`erdos-1082-note`](https://github.com/Puniru01/erdos-1082-note), 2026-12-16, not reviewed) claims all $n\le23$, also computer-assisted. `N20_25_GENERAL_1082.md` proves $20\le n\le25$ by another method, also with a computer. The first open case is $n=26$, $d=12$.
 
 **Convex-hull bounds (`H_BOUND_1082.md`, `LOWER_BOUND_1082.md`).** Let $H$ be the convex hull vertices of $P$, $h=|H|$, $d=d(P)$, $d(H)=d(\text{vertices of }H)$. Modulo Altman's theorem on convex polygons and Fishburn's classification of convex polygons with few distances, one has for all relevant parameters:
 - $h\ne2d+1$;
@@ -141,9 +141,9 @@ Theorem 2 is an external, non-peer-reviewed result at the time of writing; its w
 - $(h,d(H))\ne(2d-1,d-1)$ (for $d\ge3$, $n\ge2d+1$);
 - $(h,d(H))\ne(2d-2,d-1)$ (for $d\ge5$, $n\ge2d$).
 
-**Corollary for $n=18$, $d=8$.** Any hypothetical counterexample satisfies
+**Corollary for $n=18$, $d=8$** (superseded: `N18_GENERAL_1082.md` excludes every counterexample, without using these bounds). Any hypothetical counterexample satisfies
 $$h\le15,$$
-and if $h=15$ then $d(H)=8$ and $H$ is **not cyclic**; if $h=14$ then $d(H)=8$. The cases $h=17,16$, $(h,d(H))=(15,7)$ and $(14,7)$ are excluded, and the cyclic $h=15$ case is excluded unconditionally by the circle-count/diameter argument in `LOWER_BOUND_1082.md` §I.4. The remaining cases for $n=18$ are $h\le14$, and $h=15$ non-cyclic with $d(H)=8$; they remain open.
+and if $h=15$ then $d(H)=8$ and $H$ is **not cyclic**; if $h=14$ then $d(H)=8$. The cases $h=17,16$, $(h,d(H))=(15,7)$ and $(14,7)$ are excluded, and the cyclic $h=15$ case is excluded unconditionally by the circle-count/diameter argument in `LOWER_BOUND_1082.md` §I.4. This argument alone leaves $h\le14$, and $h=15$ non-cyclic with $d(H)=8$.
 
 ---
 
@@ -165,9 +165,9 @@ These constructions have $D_T\sim n^2$ and are not counterexamples to the defect
 
 ## 6. What Remains Open
 
-1. **Finite frontier $n=18$:** settle the remaining hull cases $h\le14$ and $h=15$ non-cyclic with $d(H)=8$ (or find an exact counterexample), then continue to $n\ge19$.
-2. **Global conjecture $d(P)\ge\lfloor n/2\rfloor$:** the unconditional bound $d(P)>(\frac13+\eta)n$ is far from $n/2$. In defect language, $d\ge n/2$ roughly corresponds to $F\ge2n^2-O(n)$ ($\alpha=2$), which is sharp for regular polygons; a much stronger structural theorem would be required.
-3. **Explicit constants:** the pinned-distance proof gives no numerical value of $\eta$ or $N$; extracting explicit constants and exploring sharp threshold values remains open research.
+1. **Finite frontier $n=26$:** decide whether 26 points with no three collinear can determine only 12 distances. For $n=24,25$ the only proof is the one in this repository; an independent one is desirable.
+2. **Global conjecture $d(P)\ge\lfloor n/2\rfloor$:** the unconditional bounds, $d(P)>(\frac13+\eta)n$ here and the explicit $d(P)>0.345n$ of Puniru (2026, not reviewed), are far from $n/2$. The same author's working paper claims $n/2$ for all sufficiently large $n$ without a numerical threshold; it is unreviewed and we have not verified it. Even if it is correct, every $26\le n<N_0$ stays open. In defect language, $d\ge n/2$ roughly corresponds to $F\ge2n^2-O(n)$ ($\alpha=2$), which is sharp for regular polygons; a much stronger structural theorem would be required.
+3. **Explicit constants:** the pinned-distance proof gives no numerical value of $\eta$ or $N$; Puniru's certificates give explicit constants by another route ($0.345n$ for $n\ge4$, $0.35n$ for $n\ge510\,000$).
 
 ---
 
@@ -178,6 +178,8 @@ These constructions have $D_T\sim n^2$ and are not counterexamples to the defect
 | Exact finite witnesses (H8, Xichuan42, regular polygons, lattice records) | `scripts/verify_constructions_exact.py`, `verify_lattice.py` | PASS |
 | Defect identity, stability, structural lemmas | `scripts/stability_audit.py`, `scripts/ldc_attack_checks.py` | PASS |
 | Hull bounds for $n=18$ | `scripts/verify_h_bound.py`, `scripts/verify_hull_n18.py` | PASS |
+| $n=16,\dots,19$: pieces of the computer proof | `scripts/verify_n18_general.py` (the proof itself: `rust/src/bin/n18_proof/`) | PASS |
+| $n=20,\dots,25$: pieces of the computer proof | `scripts/verify_n20_25.py` (the proof itself: `rust/chains/`); reduction: `lean/chains/` | PASS |
 | $A_{90}$ exact $n=5$ and families | `scripts/verify_a90.py` | PASS |
 | Priority 1: 60-case exact Farkas certificate + constants | `scripts/priority1_ldc_check.py` | PASS (`VERIFIED`, smallest gap $3.2604\cdot10^{-6}$) |
 | Priority 2: 22 Lean source hashes + algebra + implication | `scripts/priority2_audit.py` | PASS |

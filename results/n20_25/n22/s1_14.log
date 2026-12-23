@@ -1,0 +1,17 @@
+== corona 14 10 0 12 1000000 six.txt {}
+N=14 K=10 s=4 minc=0: 12004 tables, 850 up to symmetry; 36020 of 36020 branches 12.7s
+== tables corona_14_10_0t.txt 14 six.txt 12 10 22 {'TRIES': '6', 'TOP': '1'}
+196 patterns on 14 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+     2 patterns,    0 enclosures  open: flexible
+    12 patterns,   81 enclosures  sets, not in a chain (6 points)
+   182 patterns, 1178 enclosures  sets, not in a chain (algebra)
+128s
+== patgrow six.txt six.txt 12 1 corona_14_10_0t.txt.open 14 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+2 patterns, 14 points, sets of 22 points with 10 lengths; 369553 six-point patterns
+15 points: 2 patterns 9s
+          1 sets, not in a chain (6 points)
+          1 sets, not in a chain (algebra)
+   9s
+ALL DECIDED

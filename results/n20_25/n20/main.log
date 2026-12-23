@@ -1,0 +1,37 @@
+== patgrow six.txt e6.txt 12 4 seeds6.txt 6 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+841 patterns, 6 points, sets of 7 points with 6 lengths; 11107 six-point patterns
+7 points: 572 patterns 25s
+         45 open: flexible
+          1 open: set, budget
+          2 open: set, cands
+         22 open: set, near
+        501 sets, not in a chain (6 points)
+          1 sets, not in a chain (algebra)
+   28s
+OPEN
+== patgrow six.txt e6.txt 12 3 seeds6.txt.7 7 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+70 patterns, 7 points, sets of 10 points with 7 lengths; 11107 six-point patterns
+8 points: 332 patterns 8s
+         59 open: flexible
+          8 open: set, near
+        264 sets, not in a chain (6 points)
+          1 sets, not in a chain (algebra)
+   10s
+9 points: 112 patterns 12s
+         12 open: flexible
+          1 open: set, near
+         99 sets, not in a chain (6 points)
+   13s
+10 points: 19 patterns 13s
+          1 open: flexible
+         18 sets, not in a chain (6 points)
+   13s
+OPEN
+== patgrow six.txt six.txt 12 2 seeds6.txt.7.10 10 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+1 patterns, 10 points, sets of 14 points with 8 lengths; 369553 six-point patterns
+11 points: 0 patterns 6s
+   6s
+ALL DECIDED

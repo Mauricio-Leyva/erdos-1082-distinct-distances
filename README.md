@@ -6,7 +6,7 @@ A verified partial result on [Erdos Problem #1082](https://www.erdosproblems.com
 > - **Q1 (open):** Does $P$ determine at least $\lfloor n/2\rfloor$ distinct distances?
 > - **Q2 (disproved):** Must there be a single point determining at least $\lfloor n/2\rfloor$ distinct distances? (No: Harborth's 8-point set, Xichuan's 42-point set.)
 
-The full conjecture Q1 remains **open**. This repository collects the verified partial results obtained up to 2026-12-21: an exact defect identity and its stability consequences, a reduction of the first open case $n=18$ via the convex hull, exact finite verifications up to $n=17$ (modulo the Amit–Claude classification at $n=16,17$), the refutation of the $A_{90}$ route, and — most importantly — the resolution of both Priority 1 and Priority 2 of the linear-improvement program:
+The full conjecture Q1 remains **open**. This repository collects the verified partial results obtained up to 2026-12-22: an exact defect identity and its stability consequences, a computer-assisted proof of Q1 for $16\le n\le25$, the refutation of the $A_{90}$ route, and — most importantly — the resolution of both Priority 1 and Priority 2 of the linear-improvement program:
 
 1. **Conditional linear improvement / LDC under no four concyclic** (explicit constants, via McKenna's exact certificate).
 2. **Unconditional LDC and linear improvement** $d(P) > (1/3+\eta)n$ for all large sets with no three collinear, with **no restriction on concyclic points** (via a Lean-4-verified pinned-distance theorem).
@@ -25,11 +25,14 @@ The full conjecture Q1 remains **open**. This repository collects the verified p
 | Pinned-distance bound $\sum_x d_P(x) > (1/3+\eta)n^2$ | **PROVEN** (same theorem) |
 | Exact $A_{90} \ge n^2/4$ conjecture | **FALSE** (exact $n=5$ witness with $A_{90}=0$; infinite families) |
 | Exact $\min D(P)=\lfloor n/2\rfloor$ for $n\le 15$ | Known literature |
-| $n=16,17$: $\min D(P)=\lfloor n/2\rfloor$ | Closed modulo Amit–Claude `2610.00534v3` + exact checks |
-| First open case $n=18$, target $d=8$ | **OPEN**; hypothetical counterexample has no rotational symmetry and $h\le15$; if $h=15$ then $D(H)=8$ and $H$ non-cyclic; if $h=14$ then $D(H)=8$ |
+| The same for $n\le23$ | Claimed by [Puniru (2026)](https://github.com/Puniru01/erdos-1082-note), computer-assisted, not reviewed. Proved here independently for $16\le n\le23$ |
+| $n=16,17$: $\min D(P)=\lfloor n/2\rfloor$ | **PROVEN**, computer-assisted ([`N18_GENERAL_1082.md`](N18_GENERAL_1082.md)); earlier also modulo Amit–Claude (`hexagon:2610.00534v3`) + exact checks |
 | Q1 for sets with rotational symmetry of order $k\ge17\sqrt n$ | **PROVEN** modulo Beukers–Smyth ([`SYMMETRY_THEOREM_1082.md`](SYMMETRY_THEOREM_1082.md)) |
 | Q1 for at most 3 rotation orbits, $n\ge18$; hence an 18-point counterexample has rotational symmetry of order $\le3$ | **PROVEN** (hand proof for large $k$, exhaustive floating-point computation for small $k$) |
 | $n=18,19$: a counterexample has **no rotational symmetry** (orders 2 and 3 excluded) | **PROVEN**, computer-assisted with exact integer arithmetic ([`N18_SYMMETRY_1082.md`](N18_SYMMETRY_1082.md)) |
+| **$n=18$ and $n=19$**: at least 9 distances, so Q1 holds | **PROVEN**, computer-assisted: exact algebra and interval arithmetic; not formalized, not externally reviewed. Not the first proof (Puniru, $n\le23$, dated 2026-12-16), but independent of it ([`N18_GENERAL_1082.md`](N18_GENERAL_1082.md)) |
+| **$20\le n\le25$**: Q1 holds ($n=24,25$ not claimed elsewhere as far as we know) | **PROVEN**, computer-assisted: exact algebra and interval arithmetic. The reduction to finitely many cases is verified in Lean 4; the finite computations are not. Not externally reviewed ([`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md)) |
+| First open case: $n=26$, target $d=12$ | **OPEN** |
 | Full conjecture Q1 ($\lfloor n/2\rfloor$ distances) | **OPEN** |
 
 **Caveats.** Two external results are used and audited here, both non-peer-reviewed at the time of writing:
@@ -37,6 +40,19 @@ The full conjecture Q1 remains **open**. This repository collects the verified p
 - the Solved Conjectures / Cinna Davis proof of the pinned-distance theorem `ErdosPinnedDistances.erdos_1987_general_position`, whose 22-module Lean 4.35.0 closure is copied under `lean/` and was rebuilt and axiom-audited locally.
 
 The constants $\eta>0$ and $N$ from the pinned-distance theorem are non-explicit. The full #1082 conjecture asks for $n/2$, far beyond $(1/3+\eta)n$, and remains open.
+
+## Related Work and Current State of Q1
+
+Other recent work goes further than this repository on several points. None of it is peer-reviewed or formalized as far as we know, and we have not re-run its computations.
+
+| Result | Source |
+| --- | --- |
+| Q1 for $2\le n\le23$; $D>0.345n$ for $n\ge4$; $D>0.35n$ for $n\ge510\,000$; Q1 whenever some circle contains more than $D$ points | [Puniru, `erdos-1082-note`](https://github.com/Puniru01/erdos-1082-note) (2026-12-16) |
+| Q1 for all sufficiently large $n$, **without a numerical threshold** | Working paper in the same repository, adapting [Y. Wang, `hexagon:2612.02041`](https://hexagonmath.org/2612.02041v1). Its authors ask for independent review |
+| Sets close to one circle | Yi Yu, [Zenodo 24730456](https://zenodo.org/records/24730456) |
+| At least $\lfloor n/3\rfloor+1$ distances | Ágoston–Bhowmick, [arXiv:2611.25148](https://arxiv.org/abs/2611.25148) |
+
+So the explicit bound $0.345n$ supersedes the non-explicit $(1/3+\eta)n$ quoted above, and the picture for Q1 is: proved with computer assistance for $n\le25$ (up to $n=23$ also by Puniru), claimed for $n\ge N_0$ with $N_0$ unknown, and **open for every $26\le n<N_0$**. A proof for large $n$ without an explicit $N_0$ cannot be completed by checking finitely many cases.
 
 ---
 
@@ -51,6 +67,8 @@ The constants $\eta>0$ and $N$ from the pinned-distance theorem are non-explicit
 - [`A90_ANALYSIS_1082.md`](A90_ANALYSIS_1082.md) — Analysis of $A_{90}(P)=\sum_\theta |n_\theta-n_{\theta+\pi/2}|$: exact $n=5$ witness in $\mathbb{Z}[\sqrt5]^2$, $n=8$ numerical/105-digit witness, infinite families with $A_{90}\approx(7/32)n^2$, and why small $A_{90}$ does not threaten the defect bound.
 - [`SYMMETRY_THEOREM_1082.md`](SYMMETRY_THEOREM_1082.md) — Rotationally symmetric sets: overlap lemma, the $k\ge17\sqrt n$ theorem, exhaustive two- and three-orbit cases, consequence for $n=18$, and a cyclotomic counterexample search (`rust/src/bin/{two_orbits,three_orbits,orbit_search}.rs`, `scripts/verify_orbits.py`).
 - [`N18_SYMMETRY_1082.md`](N18_SYMMETRY_1082.md) — The 18-point sets with at most 8 distances and a rotation of order 2 or 3: exactly two, both in the triangular lattice and with collinear triples (`rust/src/bin/{central_symmetry,threefold_symmetry}.rs`, `scripts/verify_{central,threefold}.py`).
+- [`N18_GENERAL_1082.md`](N18_GENERAL_1082.md) — **Proof of Q1 for $n=18,19$** (and again for $n=16,17$): reduction to five cases, certified classification of 7-point patterns with at most 6 distances, certified extension (`rust/src/bin/n18_proof/`, `scripts/verify_n18_general.py`; earlier numerical search: `rust/src/bin/seed_search.rs`).
+- [`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md) — **Proof of Q1 for $20\le n\le25$**: a chain of subsets with fewer and fewer distances, certified classification of 6-point patterns with at most 7 distances, coronas, and point-by-point extension (`rust/chains/`, `scripts/verify_n20_25.py`, logs in `results/n20_25/`).
 - [`QWEN_NOTES_1082.md`](QWEN_NOTES_1082.md) — Research log (search campaigns, exact constructions, records, failed attempts).
 - [`verify_1082.py`](verify_1082.py) — Standalone exact integer verification of the $n=16,17$ classification closure (Amit–Claude sets $E_1,E_2$, palettes, collinear triples, maximum no-3-collinear subset, regular polygons).
 - [`scripts/`](scripts/) — All Python verification and exploration scripts (standard library only), including:
@@ -63,6 +81,7 @@ The constants $\eta>0$ and $N$ from the pinned-distance theorem are non-explicit
   - `verify_constructions_exact.py`, `verify_lattice.py`, `verify_lattice_opt.py`, `subset_search.py`, `extendability_test.py`, `stability_audit.py`, etc. — exact witnesses and lattice searches.
 - [`rust/`](rust/) — Rust search/optimization sources (`anneal`, `rings`, `lattice`, `sym_hunt`, `min_f`, `min_a90`) with `Cargo.toml` / `Cargo.lock`.
 - [`lean/`](lean/) — Minimal audit copy of the 22-module Lean 4.35.0 closure of `ErdosPinnedDistances.erdos_1987_general_position` (MIT, attribution to `1337isnot1337/solved-conjectures` commit `7ab4f7d87840`), with `CheckErdosPinned.lean` and reproduction instructions.
+  - [`lean/chains/`](lean/chains/) — a separate Lean project of our own: the reduction used for $16\le n\le25$ (crossing diameters, coronas, the chain) and `q1_20_to_25`, with the finite computations as hypotheses.
 - [`results/`](results/) — Saved exact-search data, candidate files, audit materials:
   - `results/mckenna_verify/` — McKenna's independent exact verifier, certificate (1.3 MB JSON.gz), and preprint source;
   - `results/pinned_distance_audit/` — solved-conjectures proof, review, receipt, finite checker, and Lean audit files;

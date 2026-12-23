@@ -1,0 +1,5 @@
+info: Erdos1082.lean:908:0: 'Erdos1082.q1_24_of_computations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chains.lean:49:0: 'Erdos1082.q1_20_to_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Order.lean:307:0: 'Erdos1082.Diam.odd_corona' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Order.lean:308:0: 'Erdos1082.Diam.even_corona' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3142 jobs).
