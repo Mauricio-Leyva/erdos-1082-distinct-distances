@@ -147,7 +147,12 @@ of the verified steps:
    - If \(K\) were contained in a circle (together with its centre), a
      circle centred at \(x\) meets the supporting circle in at most 2
      points, except in the case of the centre, which also forces finite support.
-   Both alternatives contradict \(K\) being infinite/non-trivial.
+   - If \(K\) were contained in a line, a circle centred at a pin \(x\in K\) would
+     meet that line in at most 2 points, so there could not be three distinct
+     bases, although \(X\ne Y_1\) has positive probability.
+
+   Hence \(K\) is infinite and is contained neither in a line nor in a circle
+   together with its centre.
 
 5. **Lift to the paraboloid and normality.** Let
    \(F(y)=(y_1,y_2,\|y\|^2)\), \(m=\mathbb E_\mu F(Y)\),
@@ -299,8 +304,8 @@ modules.
 - Erdős #1082 asks for \(d(P)\ge\lfloor n/2\rfloor\), far above
   \((1/3+\eta)n\). The theorem does not give a numerical constant and does not reach
   \(n/2\).
-- The finite case \(n=18,d=8\) still depends on `H_BOUND_1082.md` and on the
-  analysis of the convex hull.
+- The finite case \(n=18,d=8\) does not follow from this theorem either. It was
+  open when this was written and was closed later in `N18_GENERAL_1082.md`.
 - No explicit constant \(\eta\) is obtained from the proof (the proof gives
   existence by contradiction/compactness).
 

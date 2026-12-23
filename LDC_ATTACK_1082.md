@@ -1,8 +1,12 @@
 # Attack on the Quadratic Defect Lemma (LDC) — Erdős #1082
 
-Date: 2026-12-21. Everything is inside this repository.
-`H_BOUND_1082.md` and `rust/src/bin/min_f.rs` were not modified; no repo was
-created and no push was made; no attempt was made to evade the HAL anti-bot.
+Date: 2026-12-21. Corrected on 2026-12-22.
+
+**Status (2026-12-22).** This is a dated log. §0–§10 describe the state before
+§11 and §12, which obtain the LDC from external theorems. The case \(n=18\),
+pending here, was closed later: `N18_GENERAL_1082.md` and
+`N20_25_GENERAL_1082.md` prove Q1 for \(16\le n\le25\). The full conjecture is
+still open.
 
 This document is additive with respect to `LOWER_BOUND_1082.md` §II.1–II.6
 (nothing there is overwritten). Verification scripts:
@@ -11,7 +15,7 @@ This document is additive with respect to `LOWER_BOUND_1082.md` §II.1–II.6
   implications of “no 4 concyclic”, short chord lemma on arcs,
   axis identity).
 
-## 0. Honest summary
+## 0. Honest summary (before §11 and §12)
 
 - **We did not obtain** an unconditional proof of
   \(F(P)\ge \alpha n^2-O(n)\) with \(\alpha>0\).
@@ -137,7 +141,7 @@ hence
 \[
 d(P)\ge \Big(\frac13+\frac{|A||B|}{3n^2}\Big)n-O(1).
 \]
-In particular, if \(|A||B|\ge 3n^2/1100\) then \(1/3+1/4400\) is exceeded; for
+In particular, if \(|A||B|>3n^2/4400\) then \(1/3+1/4400\) is exceeded; for
 \(|A|=|B|=n/2\) one obtains \(c\ge1/12\).
 
 This is lemma (L5) of §II.6, included here for the record; the bound on \(c\)
@@ -224,13 +228,15 @@ and, since \(\sum_\theta (n_\theta-n_{\theta+\pi/2})=0\),
 No elementary geometric theorem was found that prevents a set
 with no 3 collinear and no 4 concyclic from having its distribution of directions almost
 invariant under \(90^\circ\), with the exception of \(O(\varepsilon n^2)\) pairs.
-Examples with exact symmetry of directions with `col=0, conc=0` **do exist**:
-see the update in §10 and `A90_ANALYSIS_1082.md` (n=5 and n=8 with \(A_{90}=0\);
-infinite families with \(A_{90}\approx(7/32)n^2< n^2/4\)). Therefore
-closeness to symmetry of directions does **not** by itself force 4 concyclic
-points; the attempt to prove \(A_{90}\ge c n^2\) unconditionally under
-“no 4 concyclic” is false. **This is the point where the conditional route
-stops.**
+Examples with exact symmetry of directions with `col=0, conc=0` **do exist**
+for small \(n\): \(A_{90}=0\) at n=4 and n=5 (exact) and at n=8 (numerical, 105
+digits). For large \(n\) the smallest known value is \(A_{90}=(7/32)n^2\)
+(see the update in §10 and `A90_ANALYSIS_1082.md`). Therefore:
+- no bound \(A_{90}\ge cn^2\) with \(c>0\) holds for every \(n\);
+- no bound \(A_{90}\ge cn^2-O(n)\) with \(c>7/32\) holds;
+- whether \(A_{90}\ge cn^2-O(n)\) holds for some \(0<c\le7/32\) is **open**.
+
+**This is the point where the conditional route stops.**
 
 Nor was an elementary lower bound obtained for \(N_0\) (or for the asymmetry
 of directions) of order \(c n^2\): the only lines that are immediately
@@ -327,13 +333,14 @@ of that type was found.
 | Vesztergombi 2nd distance | **FAILED** | It only controls one column |
 | Reflections / axes | **exact reduction, FAILED** | Collisions \(k_L\ge2\) not controlled |
 
-**No \(\alpha>0\) was obtained, either unconditionally or conditionally under “no 4
-concyclic”.** The only positive constants proved are the
+**With these routes alone, no \(\alpha>0\) was obtained, either unconditionally or
+conditionally under “no 4 concyclic”** (§11 and §12 obtain it later from external
+theorems). The only positive constants proved are the
 conditional ones of Theorems A–C. The Quadratic Defect Lemma
 \[
 F(P)\ge\alpha n^2-O(n)
 \]
-is still the exact gap; the Euclidean geometry used so far
+was the exact gap at this point; the Euclidean geometry used so far
 (perpendicular bisectors, circles, arcs, convexity, diameter lemma) does not suffice to
 exclude the abstract 3-regular model.
 
@@ -378,7 +385,7 @@ Explicit families with no 3 collinear and no 4 concyclic:
 
 ### Update (2026-12-21, in the light of `A90_ANALYSIS_1082.md`): the conjecture `A_90 ≥ n²/4` is FALSE
 
-Points 1–2 above are **refuted** by the verified results
+Point 2 above is **refuted**, and point 1 is sharpened (no \(c>7/32\)), by the verified results
 (see `A90_ANALYSIS_1082.md` and `scripts/verify_a90.py`):
 - **n=5:** there exists \(P\subset\mathbb{Z}[\sqrt5]^2\), with no 3 collinear and no 4
   concyclic, with **\(A_{90}(P)=0\)**, \(D_T=19\) (\(T=1\)), \(d=9\)
@@ -388,19 +395,20 @@ Points 1–2 above are **refuted** by the verified results
   syzygies, Jacobian of rank 12) with \(A_{90}=0\),
   \(D_T=56\) (\(T=0\)), \(d=28\). (Rigour: high precision + syzygies; a rigorous
   interval/Newton certificate or an exact minimal polynomial is missing.)
-- **Infinite families for every \(n=4m\ge8\):** \(A_{90}=\frac14 n^2-n+4
+- **Infinite families:** for every \(n=4m\ge8\), \(A_{90}\le\frac14 n^2-n+4
   <\frac14 n^2\) (adjusted phase `scaled 4-fold`), and for \(n=16k\),
   \(A_{90}=\frac{7}{32}n^2=0.21875n^2<\frac14 n^2\) (\(3:1\) mixture of
-  spiral windows \(\{0,1,2,3\}\) and \(\{0,1,4,5\}\)), always with
+  spiral windows \(\{0,1,2,3\}\) and \(\{0,1,4,5\}\)). The second family has
   \(T=0\), \(D_T=n(n-1)\), \(d=\binom n2\).
-- **Logical consequence:** there is no unconditional bound
-  \(A_{90}(P)\ge c n^2\) under “no 3 collinear, no 4 concyclic”. The
-  argument “\(A_{90}\ge c n²\Rightarrow\) LDC” was only a sufficient
-  condition, and that sufficient condition is false. The constructions that
-  break \(A_{90}\) have \(D_T\sim n^2\) (almost no isosceles triangle),
-  so they **do not threaten the LDC**; in fact they illustrate that small \(A_{90}\)
-  can be achieved only by destroying \(T\), not by reducing \(F\). The proof of
-  LDC (and of \(D_T\ge c n^2-O(n)\)) is still open.
+- **Logical consequence:** under “no 3 collinear, no 4 concyclic” there is no
+  bound \(A_{90}(P)\ge c n^2\) with \(c>0\) valid for every \(n\), and no bound
+  \(A_{90}(P)\ge c n^2-O(n)\) with \(c>7/32\). For \(0<c\le7/32\) the second
+  bound is **open** (`A90_ANALYSIS_1082.md` §4), and it would still be a
+  sufficient condition for the LDC in this case. The constructions with small
+  \(A_{90}\) found so far have \(D_T\sim n^2\) (almost no isosceles triangle),
+  so they **do not threaten the LDC**: in them \(A_{90}\) is small because
+  \(T\) is destroyed, not because \(F\) is reduced. When this was written, the
+  proof of LDC (and of \(D_T\ge c n^2-O(n)\)) was still open; see §11.
 
 ---
 
@@ -421,10 +429,9 @@ See `PRIORITY1_LDC_1082.md` and `scripts/priority1_ldc_check.py`.
   \(3.2604\cdot10^{-6}\)); the SHA-256 matches the published one.
 - **The general case of #1082 is still open** (it allows 4 concyclic):
   it needs Priority 2 (reduction to the case with no 4 concyclic or control
-  of concyclic quadruples) and, for \(n=18\), the hull analysis of
-  `H_BOUND_1082.md`. The sentence “the proof of LDC is still open” of §10 must
-  now be read as “the proof of LDC **without** the no-4-concyclic hypothesis
-  is still open”.
+  of concyclic quadruples; done in §12) and, for \(n=18\), the hull analysis of
+  `H_BOUND_1082.md` (no longer needed: `N18_GENERAL_1082.md` closes \(n=18\)
+  by another route).
 
 ---
 
@@ -452,7 +459,8 @@ See `PRIORITY2_LDC_1082.md` and `scripts/priority2_audit.py`.
   concyclic is not needed**: the external theorem gives directly the unconditional
   linear improvement (non-explicit constant \(\eta>0\)).
 - **#1082 is still open**: the bound obtained is \((\frac13+\eta)n\), not
-  \(\lfloor n/2\rfloor\); the case \(n=18\) is still pending on the hull.
+  \(\lfloor n/2\rfloor\). The case \(n=18\), pending when this was written, was
+  closed later by `N18_GENERAL_1082.md`.
 - Local evidence: 22/22 Lean modules with SHA-256 equal to the receipt
   `general_position_receipt.json`, without `sorry`/`axiom`/`native_decide`;
   `python -I scripts\priority2_audit.py` passes; see `PRIORITY2_LDC_1082.md`

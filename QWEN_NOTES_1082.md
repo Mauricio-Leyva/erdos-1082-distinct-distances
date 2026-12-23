@@ -48,28 +48,30 @@ No new repo was created and no `git push` was made.
   the threshold $A_{90}(P) \ge \tfrac14 n^2$ was **broken** both for every finite $n$
   tested ($n=5..24$) and **asymptotically**: (i) `A_90 = 0` exists not only at
   `n=4`, but also at **`n=5` (exact in $\mathbb{Z}[\sqrt{5}]^2$)** and at
-  **`n=8` (algebraic solution isolated to 105+ digits thanks to 2 universal
+  **`n=8` (numerical solution to 105+ digits, helped by 2 universal
   syzygies in $\mathrm{Sym}^2(\mathbb{R}^8)$)**; (ii) `n=6,7` reach the
   exact global minimum by parity `A_90 = 2`, and `n=12,16` go down to
   `A_90/n² = 1/12 ≈ 0.0833` and `1/8 = 0.1250`; (iii) mixing 3:1 the spiral
   windows `{0,1,2,3}` and `{0,1,4,5}` gives a **valid infinite family
   (`n = 16k`) with `A_90(P) = (7/32)n² = 0.21875 n² < (1/4)n²` exactly** (and it is
   proved by SOS that `7/32` is the universal minimum of every mixture of coupled
-  spiral windows). However, all these configurations have
-  `D_T = n(n−1)` (`T = 0`, `D_T/n² → 1`, `d = C(n,2)`), so they do **not** break
+  spiral windows). However, all these configurations have almost no isosceles
+  triangle (`T = 0`, so `D_T = n(n−1)`; only `T = 1` at `n=5`), so they do **not** break
   the LDC; proving `A_90 ≥ c n² − O(n)` (e.g. `c = 7/32` or `c > 0`) or `D_T ≥ c n²`
   unconditionally outside the spiral ansatz is still open.
 
 - **No exact counterexample to #1082 was found** (neither for n=18 nor for
   any other n). The smallest candidate case is still the first open one:
-  n=18 with ≤8 distances and no three collinear.
+  n=18 with ≤8 distances and no three collinear. *(True on 2026-12-21. Closed
+  since: `N18_GENERAL_1082.md` and `N20_25_GENERAL_1082.md` prove Q1 for
+  16≤n≤25, and the first open case is now n=26.)*
 - **Goal 1 (continuous/off-lattice search):** two multi-threaded Rust
   searchers were built (annealing with a 1D k-means gradient + collinearity
   barrier; and search over concentric regular polygons). For n=18..32,
   with k=⌊n/2⌋−1, **no configuration with D≤k appeared**; the minimum
   observed is the regular n-gon with D=⌊n/2⌋ (and variants such as the
   regular (n−1)-gon + centre, also with D=⌊n/2⌋). The best non-convex
-  candidates have D3 between 10 and 212; the only one with D3=10 is n=20 (a tie with
+  candidates have D3 between 10 and 213; the only one with D3=10 is n=20 (a tie with
   ⌊20/2⌋=10, and at tolerance 10⁻⁶ it has 148 distances), not a counterexample. Nothing
   with D≤k.
 - **Harborth H8 (exact in Q(ζ84)):** n=8, **4 global distances** (=⌊8/2⌋),
@@ -191,7 +193,7 @@ regular 20-gon also gives D=10. In the table “best D” means the minimum of
 distinct distances verified exactly by the regular polygon; the
 non-convex values are numerical diagnostics, not exact configurations.)
 
-**Deep search specific to n=18 (the smallest open case):**
+**Deep search specific to n=18 (the smallest open case at that time):**
 `results/deep_n18_log.txt`:
 - anneal 90 s, 24168 restarts: best D3=9 (regular 18-gon, maxrel 2.7e-15);
   best non-convex D3=113 (maxrel 6e-4, minh 3.2e-2).
@@ -436,7 +438,7 @@ Verified exactly:
 
 ## 5. Reproducibility
 
-From `...\erdos-1082\rust`:
+From the folder `rust`:
 ```
 cargo build --release
 .\target\release\lattice.exe tri 8 24 12 ..\results\lat_tri_k8_M24.txt
@@ -447,7 +449,7 @@ cargo build --release
 (In PowerShell, avoid `| Select-Object -First 1` because it closes stdout and the
 binary panics when printing; redirect with `Out-Null` or to a file.)
 
-From `...\erdos-1082`:
+From the root of the repository:
 ```
 python verify_1082.py
 python scripts\run_all_checks.py
@@ -517,3 +519,6 @@ See `PROOF.md`, `H_BOUND_1082.md`, `PRIORITY1_LDC_1082.md` and
 LDC with no 4 concyclic (explicit constants 3/10 and 3000) and the unconditional
 LDC / linear improvement via the pinned distances theorem
 verified in Lean 4 (`lean/`).
+
+On 2026-12-22, `N18_GENERAL_1082.md` and `N20_25_GENERAL_1082.md` closed
+16≤n≤25. The first open case is n=26.

@@ -90,7 +90,7 @@ If \(2\le n<10^4\), by (2) and since \(\frac{3}{10}n\le3000\):
   F\ge0\ \ge\ \frac{3}{10}n^2-3000n . \tag{4}
 \]
 For \(n\ge10^4\), (3) also implies \(F>\frac{3}{10}n^2-3000n\) (since
-\(3000\ge8\)). At \(n=10^4\) both sides of (4) are \(0\), and (3) gives
+\(3000\ge8\)). At \(n=10^4\) the right-hand side of (4) is \(0\), and (3) gives
 \(F>29\,920\,000\). Therefore (LDC-cond) holds for all \(n\ge2\). \(\square\)
 
 ### Consequence for \(d\) (explicit constants)
@@ -194,8 +194,9 @@ No contradiction with our definitions of
   concyclic, or else bounding the defect directly when there are many
   concyclic quadruples (using the Circle Defect Lemma / Theorems A–C and
   “peeling” of large circles).
-- The finite case \(n=18,d=8\) still depends on `H_BOUND_1082.md` and on
-  the cases \(h\le15\) (it is not a consequence of McKenna, which is asymptotic
+- The finite case \(n=18,d=8\) depended on `H_BOUND_1082.md` and on
+  the cases \(h\le15\) when this was written. It was closed later, by another
+  route, in `N18_GENERAL_1082.md` (it is not a consequence of McKenna, which is asymptotic
   with \(n\ge10^4\)).
 
 ---

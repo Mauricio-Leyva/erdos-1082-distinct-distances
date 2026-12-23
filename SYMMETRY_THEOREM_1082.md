@@ -5,7 +5,8 @@ Date: 2026-12-21.
 **Status.** #1082 (Q1) is still **open**. Here Q1 is proved for one class of sets: those
 invariant under a rotation whose order is large relative to their size. Consequence for the frontier
 $n=18$: an 18-point counterexample can only have rotational symmetry of order 1, 2 or 3.
-**Update:** orders 2 and 3 are now excluded too; see `N18_SYMMETRY_1082.md`.
+**Update:** orders 2 and 3 are now excluded too; see `N18_SYMMETRY_1082.md`. Later, `N18_GENERAL_1082.md`
+proved Q1 for $n=18$ without assuming symmetry.
 
 | Result | Rigour |
 |---|---|
@@ -194,8 +195,8 @@ $n\ge9$ all the ties were subsets of a single circle.
 
 1. ~~$n=18$ with $k=3$ and $k=2$~~: **solved** in `N18_SYMMETRY_1082.md`. An 18-point counterexample has
    no rotational symmetry.
-2. **Sets without symmetry**: nothing above applies. The best general bound is still
-   $(\frac13+\eta)n$, and going from there to $n/2$ requires a new idea.
+2. **Sets without symmetry**: nothing above applies. The best general bound we know is
+   about $0.35n$ (Puniru, not reviewed), and going from there to $n/2$ requires a new idea.
 3. The exponent $\sqrt n$ of Theorem 1 is the limit of this method: with pairwise overlaps bounded by a
    constant, no more than $O(k^2)$ distances are guaranteed, and $Mk/2$ are needed.
 

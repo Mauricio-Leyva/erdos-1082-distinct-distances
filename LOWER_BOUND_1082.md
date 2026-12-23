@@ -337,7 +337,7 @@ Comparing (D) with (2):
 \]
 and since d≤n,
 \[
-12n(d-n/3)\ge \alpha n^2-(\beta+20+8)n-10,
+12n(d-n/3)\ge \alpha n^2-(\beta+20-8)n-10,
 \]
 so
 \[
@@ -387,8 +387,8 @@ From F=2D_T+S_a+S_r, with each term ≥0:
   \[
   |P\setminus H|=n-h\ge \Big(\frac13-2\varepsilon\Big)n-1. \tag{4}
   \]
-  Moreover S_a≤F: except for O(εn²) (in any case) points of the hull, the diameter
-  degrees on H are 2 or 3.
+  Moreover S_a≤F=O(εn²)+O(n). This bounds Σ_{p∈H}(a_p−2)(a_p−3), but it does not
+  force most diameter degrees on H to be 2 or 3, because H has only O(n) points.
 - **Diameter.** The interior points are not endpoints of a diameter
   (a_p=0). The diameter graph has m_Δ≤h edges (planar diameter
   theorem). The bound of Vesztergombi (1987) for the second largest distance is

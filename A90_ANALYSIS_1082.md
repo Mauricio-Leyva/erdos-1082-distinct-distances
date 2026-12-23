@@ -1,9 +1,11 @@
 # Analysis of Directional Asymmetry at $90^\circ$ ($A_{90}(P)$) under General Position — Erdős #1082
 
-Date: 2026-12-21. All the work was done exclusively inside this repository.
-`H_BOUND_1082.md`, `LOWER_BOUND_1082.md`, `LDC_ATTACK_1082.md` and
-`rust/src/bin/min_f.rs` were not modified; no repo was created and no `git push`
-was made; no attempt was made to evade the HAL anti-bot.
+Date: 2026-12-21. Corrected on 2026-12-22.
+
+**Labels.** `PROVEN` means a written proof or exact arithmetic. `VERIFIED` and
+`EXACT/VERIFIED` mean a numerical check at the stated precision (up to 105 digits
+at $n=8$). They are strong evidence that an exact solution exists, not a rigorous
+certificate of it.
 
 Associated tools and scripts:
 - `rust/src/bin/min_a90.rs` (multi-threaded optimiser without external
@@ -416,10 +418,10 @@ giving exactly $A_{90} = 56, 224, 504, 896$.
 2. **General position margins at $n=12,16,20,24$:** although `verify_a90.py`
    certifies all the candidates with `min_h` and `min_c` between $300\times$ and
    $10^5\times$ above the thresholds $10^{-6}$/$10^{-7}$ (and the `Decimal`
-   polishing with 100 digits confirms that the perpendicularities are exact
-   algebraic zeros, not floating-point artefacts), for $n=8$ the solution is given with
-   105 decimal digits + symbolic verification of the 2 syzygies, not by a
-   closed minimal polynomial in $\mathbb{Q}[x]$ (unlike $n=5$, which is indeed
+   polishing with 100 digits strongly indicates that the perpendicularities are exact
+   zeros, not floating-point artefacts), for $n=8$ the solution is given with
+   105 decimal digits + symbolic verification of the 2 syzygies, not by an interval
+   certificate or a closed minimal polynomial in $\mathbb{Q}[x]$ (unlike $n=5$, which is indeed
    closed exactly in $\mathbb{Z}[\sqrt{5}]^2$).
 3. **Scope of the floor $\tfrac{7}{32}$:** the SOS proof of $\tfrac{7}{32}n^2$ covers
    exactly generic mixtures of coupled windows $E_a \cup (E_a+1)$ of a
