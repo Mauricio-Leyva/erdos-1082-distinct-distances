@@ -1,0 +1,20 @@
+== corona 7 7 0 12 1000000 e6.txt {}
+N=7 K=7 s=4 minc=0: 55 tables, 25 up to symmetry; 21650 of 21650 branches 66.5ms
+== tables corona_7_7_0t.txt 7 six.txt 12 7 10 8 14 9 20 {'TRIES': '6', 'E2': 'e6.txt'}
+10 patterns on 7 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+     1 patterns,    3 enclosures  OPEN set, budget n=7 b=4
+     3 patterns,    0 enclosures  open: flexible
+     6 patterns,   44 enclosures  sets, not in a chain (algebra)
+5s
+== patgrow six.txt e6.txt 12 3 corona_7_7_0t.txt.open 7 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+4 patterns, 7 points, sets of 10 points with 7 lengths; 11107 six-point patterns
+8 points: 2 patterns 5s
+          1 open: flexible
+          1 sets, not in a chain (6 points)
+   6s
+9 points: 1 patterns 6s
+          1 sets, not in a chain (6 points)
+   6s
+ALL DECIDED

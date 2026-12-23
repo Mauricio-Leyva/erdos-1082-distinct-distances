@@ -33,6 +33,8 @@ if __name__ == "__main__":
     run("verify_orbits.py")
     run("verify_central.py")
     run("verify_threefold.py")
+    run("verify_n18_general.py")
+    run("verify_n20_25.py")
     # Independent Python optimality cross-check on standard/selected palettes
     run("verify_lattice_opt.py", ("tri",))
     run("verify_lattice_opt.py", ("square",))

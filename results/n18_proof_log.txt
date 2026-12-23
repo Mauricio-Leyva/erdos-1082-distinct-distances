@@ -1,0 +1,349 @@
+n18_proof (N18_GENERAL_1082.md, section 5).  Built with overflow checks; 12 threads.
+
+== command: n18_proof 18 8 a b11 b12 b13 b14 --write n18_patterns   (exit code 0)
+5 points, at most 6 distances: 1150 candidates, 794 patterns kept
+6 points, at most 6 distances: 375037 candidates, 234065 refuted by rank, 126232 by certificate, 14740 patterns kept, 139s
+7 points, at most 6 distances: 7337 candidates, 5189 refuted by rank, 216 by certificate, 1932 patterns kept, 149s
+
+== 18 points, 8 distances: case a
+7 points: 1932 patterns, 5s
+       1847 finitely many sets, not extendable
+          1 open: 3 distances, extension not excluded
+          3 open: 4 distances, extension not excluded
+          2 open: 4 distances, not placed
+          5 open: 5 distances, extension not excluded
+          8 open: 5 distances, flexible
+         29 open: 6 distances, extension not excluded
+         37 open: 6 distances, flexible
+   4010 sets enclosed, none in a set of 18 points
+1357602 ways to add a point, 666319 compatible with the coordinates of the seed
+8 points: 666319 patterns, 983s
+       9029 finitely many sets, not extendable
+      50339 no such set (certificate)
+     606360 no such set (rank)
+          5 open: 4 distances, extension not excluded
+          1 open: 4 distances, not placed
+         12 open: 5 distances, flexible
+         37 open: 6 distances, extension not excluded
+         32 open: 6 distances, flexible
+         33 open: 7 distances, extension not excluded
+        160 open: 7 distances, flexible
+          9 open: 8 distances, extension not excluded
+        302 open: 8 distances, flexible
+   20620 sets enclosed, none in a set of 18 points
+9 points: 17531 patterns, 1080s
+       1693 finitely many sets, not extendable
+       3955 no such set (certificate)
+      11335 no such set (rank)
+          6 open: 5 distances, flexible
+          6 open: 6 distances, extension not excluded
+         11 open: 7 distances, extension not excluded
+        131 open: 7 distances, flexible
+         22 open: 8 distances, extension not excluded
+        372 open: 8 distances, flexible
+   3880 sets enclosed, none in a set of 18 points
+10 points: 249 patterns, 1087s
+         17 finitely many sets, not extendable
+          3 no such set (certificate)
+         16 no such set (rank)
+          1 open: 7 distances, flexible
+         11 open: 8 distances, extension not excluded
+        201 open: 8 distances, flexible
+   32 sets enclosed, none in a set of 18 points
+11 points: 40 patterns, 1089s
+         40 open: 8 distances, flexible
+   0 sets enclosed, none in a set of 18 points
+12 points: 8 patterns, 1089s
+          8 open: 8 distances, flexible
+   0 sets enclosed, none in a set of 18 points
+13 points: 0 patterns, 1089s
+   0 sets enclosed, none in a set of 18 points
+ALL DECIDED
+
+== 18 points, 8 distances: case b11
+11 points in convex position, opposite vertices at the largest distance, at most 7 distances
+36893 rank tables for 7 consecutive vertices
+7 points: 6993 patterns, 12s
+         74 finitely many sets, not extendable
+        647 no such set (certificate)
+       6264 no such set (rank)
+          3 open: 7 distances, flexible
+          5 open: 7 distances, not lifted
+   384 sets enclosed, none in a set of 18 points
+375 rank tables for 8 consecutive vertices
+8 points: 3 patterns, 12s
+          3 no such set (rank)
+   0 sets enclosed, none in a set of 18 points
+ALL DECIDED
+
+== 18 points, 8 distances: case b12
+12 points in convex position, opposite vertices at the largest distance, at most 7 distances
+40469 rank tables for 7 consecutive vertices
+7 points: 7341 patterns, 13s
+         94 finitely many sets, not extendable
+        876 no such set (certificate)
+       6356 no such set (rank)
+         10 open: 7 distances, flexible
+          5 open: 7 distances, not lifted
+   464 sets enclosed, none in a set of 18 points
+747 rank tables for 8 consecutive vertices
+8 points: 49 patterns, 13s
+         22 finitely many sets, not extendable
+         27 no such set (rank)
+   82 sets enclosed, none in a set of 18 points
+ALL DECIDED
+
+== 18 points, 8 distances: case b13
+13 points in convex position, opposite vertices at the largest distance, at most 8 distances
+40469 rank tables for 7 consecutive vertices
+7 points: 12109 patterns, 209s
+        164 finitely many sets, not extendable
+      10864 no such set (certificate)
+        967 no such set (rank)
+          4 no such set (saturation)
+          7 open: 7 distances, flexible
+         73 open: 8 distances, flexible
+         30 open: 8 distances, not lifted
+   380 sets enclosed, none in a set of 18 points
+2369 rank tables for 8 consecutive vertices
+8 points: 859 patterns, 212s
+         28 finitely many sets, not extendable
+        106 no such set (certificate)
+        725 no such set (rank)
+   172 sets enclosed, none in a set of 18 points
+ALL DECIDED
+
+== 18 points, 8 distances: case b14
+14 points in convex position, opposite vertices at the largest distance, at most 8 distances
+40898 rank tables for 7 consecutive vertices
+7 points: 12109 patterns, 212s
+        164 finitely many sets, not extendable
+      10864 no such set (certificate)
+        967 no such set (rank)
+          4 no such set (saturation)
+          7 open: 7 distances, flexible
+         73 open: 8 distances, flexible
+         30 open: 8 distances, not lifted
+   380 sets enclosed, none in a set of 18 points
+2603 rank tables for 8 consecutive vertices
+8 points: 933 patterns, 216s
+         44 finitely many sets, not extendable
+        147 no such set (certificate)
+        736 no such set (rank)
+          6 open: 8 distances, flexible
+   284 sets enclosed, none in a set of 18 points
+399 rank tables for 9 consecutive vertices
+9 points: 64 patterns, 217s
+         16 finitely many sets, not extendable
+         48 no such set (rank)
+   107 sets enclosed, none in a set of 18 points
+ALL DECIDED
+
+== command: n18_proof 16 7 a b11 b12 --read n18_patterns   (exit code 0)
+5 points, at most 6 distances: 1150 candidates, 794 patterns kept
+6-point patterns read from ./n18_patterns6.txt
+7-point patterns read from ./n18_patterns7.txt
+
+== 16 points, 7 distances: case a
+7 points: 1932 patterns, 4s
+       1856 finitely many sets, not extendable
+          1 open: 3 distances, extension not excluded
+          5 open: 5 distances, extension not excluded
+          8 open: 5 distances, flexible
+         25 open: 6 distances, extension not excluded
+         37 open: 6 distances, flexible
+   4026 sets enclosed, none in a set of 16 points
+53281 ways to add a point, 28398 compatible with the coordinates of the seed
+8 points: 28398 patterns, 25s
+       1844 finitely many sets, not extendable
+        590 no such set (certificate)
+      25703 no such set (rank)
+         12 open: 5 distances, flexible
+         28 open: 6 distances, extension not excluded
+         32 open: 6 distances, flexible
+         29 open: 7 distances, extension not excluded
+        160 open: 7 distances, flexible
+   3544 sets enclosed, none in a set of 16 points
+9 points: 657 patterns, 29s
+        307 finitely many sets, not extendable
+         22 no such set (certificate)
+        174 no such set (rank)
+          6 open: 5 distances, flexible
+          6 open: 6 distances, extension not excluded
+         11 open: 7 distances, extension not excluded
+        131 open: 7 distances, flexible
+   923 sets enclosed, none in a set of 16 points
+10 points: 7 patterns, 29s
+          3 finitely many sets, not extendable
+          3 no such set (rank)
+          1 open: 7 distances, flexible
+   3 sets enclosed, none in a set of 16 points
+11 points: 0 patterns, 29s
+   0 sets enclosed, none in a set of 16 points
+ALL DECIDED
+
+== 16 points, 7 distances: case b11
+11 points in convex position, opposite vertices at the largest distance, at most 7 distances
+36893 rank tables for 7 consecutive vertices
+7 points: 6993 patterns, 12s
+         74 finitely many sets, not extendable
+        647 no such set (certificate)
+       6264 no such set (rank)
+          3 open: 7 distances, flexible
+          5 open: 7 distances, not lifted
+   384 sets enclosed, none in a set of 16 points
+375 rank tables for 8 consecutive vertices
+8 points: 3 patterns, 12s
+          3 no such set (rank)
+   0 sets enclosed, none in a set of 16 points
+ALL DECIDED
+
+== 16 points, 7 distances: case b12
+12 points in convex position, opposite vertices at the largest distance, at most 7 distances
+40469 rank tables for 7 consecutive vertices
+7 points: 7341 patterns, 12s
+         94 finitely many sets, not extendable
+        876 no such set (certificate)
+       6356 no such set (rank)
+         10 open: 7 distances, flexible
+          5 open: 7 distances, not lifted
+   464 sets enclosed, none in a set of 16 points
+747 rank tables for 8 consecutive vertices
+8 points: 49 patterns, 13s
+         22 finitely many sets, not extendable
+         27 no such set (rank)
+   82 sets enclosed, none in a set of 16 points
+ALL DECIDED
+
+== command: n18_proof 15 7 a --read n18_patterns   (positive control: must stay OPEN, because of the regular 15-gon)
+5 points, at most 6 distances: 1150 candidates, 794 patterns kept
+6-point patterns read from ./n18_patterns6.txt
+7-point patterns read from ./n18_patterns7.txt
+
+== 15 points, 7 distances: case a
+7 points: 1932 patterns, 4s
+       1853 finitely many sets, not extendable
+          1 open: 3 distances, extension not excluded
+          5 open: 5 distances, extension not excluded
+          8 open: 5 distances, flexible
+         28 open: 6 distances, extension not excluded
+         37 open: 6 distances, flexible
+   4023 sets enclosed, none in a set of 15 points
+54509 ways to add a point, 28403 compatible with the coordinates of the seed
+8 points: 28403 patterns, 25s
+       1834 finitely many sets, not extendable
+        590 no such set (certificate)
+      25703 no such set (rank)
+         12 open: 5 distances, flexible
+         37 open: 6 distances, extension not excluded
+         32 open: 6 distances, flexible
+         35 open: 7 distances, extension not excluded
+        160 open: 7 distances, flexible
+   3516 sets enclosed, none in a set of 15 points
+9 points: 684 patterns, 30s
+        306 finitely many sets, not extendable
+         22 no such set (certificate)
+        174 no such set (rank)
+          6 open: 5 distances, flexible
+          6 open: 6 distances, extension not excluded
+         39 open: 7 distances, extension not excluded
+        131 open: 7 distances, flexible
+   919 sets enclosed, none in a set of 15 points
+10 points: 63 patterns, 30s
+          3 finitely many sets, not extendable
+          3 no such set (rank)
+         56 open: 7 distances, extension not excluded
+          1 open: 7 distances, flexible
+   3 sets enclosed, none in a set of 15 points
+11 points: 70 patterns, 31s
+         70 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 15 points
+12 points: 56 patterns, 33s
+         56 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 15 points
+13 points: 28 patterns, 33s
+         28 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 15 points
+14 points: 8 patterns, 34s
+          8 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 15 points
+OPEN
+
+== command: n18_proof 14 7 a --read n18_patterns   (positive control: 15-gon minus a vertex, 14-gon, 13-gon and centre)
+5 points, at most 6 distances: 1150 candidates, 794 patterns kept
+6-point patterns read from ./n18_patterns6.txt
+7-point patterns read from ./n18_patterns7.txt
+
+== 14 points, 7 distances: case a
+7 points: 1932 patterns, 4s
+       1836 finitely many sets, not extendable
+          1 open: 3 distances, extension not excluded
+          2 open: 4 distances, extension not excluded
+          5 open: 5 distances, extension not excluded
+          8 open: 5 distances, flexible
+         43 open: 6 distances, extension not excluded
+         37 open: 6 distances, flexible
+   3933 sets enclosed, none in a set of 14 points
+65898 ways to add a point, 28787 compatible with the coordinates of the seed
+8 points: 28787 patterns, 28s
+       1887 finitely many sets, not extendable
+        653 no such set (certificate)
+      25840 no such set (rank)
+          4 open: 4 distances, extension not excluded
+         12 open: 5 distances, flexible
+        121 open: 6 distances, extension not excluded
+         32 open: 6 distances, flexible
+         78 open: 7 distances, extension not excluded
+        160 open: 7 distances, flexible
+   3749 sets enclosed, none in a set of 14 points
+9 points: 1112 patterns, 35s
+        283 finitely many sets, not extendable
+         25 no such set (certificate)
+        200 no such set (rank)
+          2 open: 4 distances, extension not excluded
+          6 open: 5 distances, flexible
+        216 open: 6 distances, extension not excluded
+        249 open: 7 distances, extension not excluded
+        131 open: 7 distances, flexible
+   847 sets enclosed, none in a set of 14 points
+10 points: 763 patterns, 43s
+          3 finitely many sets, not extendable
+          3 no such set (rank)
+        280 open: 6 distances, extension not excluded
+        476 open: 7 distances, extension not excluded
+          1 open: 7 distances, flexible
+   3 sets enclosed, none in a set of 14 points
+11 points: 770 patterns, 52s
+        210 open: 6 distances, extension not excluded
+        560 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 14 points
+12 points: 476 patterns, 61s
+         84 open: 6 distances, extension not excluded
+        392 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 14 points
+13 points: 168 patterns, 64s
+         14 open: 6 distances, extension not excluded
+        154 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 14 points
+14 points: 28 patterns, 66s
+         28 open: 7 distances, extension not excluded
+   0 sets enclosed, none in a set of 14 points
+OPEN
+
+== command: n18_proof control --read n18_patterns   (exit code 0)
+5 points, at most 6 distances: 1150 candidates, 794 patterns kept
+6-point patterns read from ./n18_patterns6.txt
+7-point patterns read from ./n18_patterns7.txt
+   17-gon: 17 points, 8 distances, 42 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 17
+   16-gon: 16 points, 8 distances, 42 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 16
+   15-gon and centre: 16 points, 8 distances, 40 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 16
+   15-gon: 15 points, 7 distances, 21 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 15
+   14-gon: 14 points, 7 distances, 64 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 14
+   13-gon and centre: 14 points, 7 distances, 947 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 14
+   12-gon: 12 points, 6 distances, 455 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 12
+   two pentagons: 10 points, 6 distances, 112 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 10
+   two pentagons, centre: 11 points, 7 distances, three collinear: true; not used
+   two squares: 8 points, 4 distances, 8 labelled 7-point subsets: 0 missing in the table, 0 refuted, 0 not extendable to 8
+   two triangles: 7 points, 6 distances, three collinear: true; not used
+   two hexagons: 12 points, 6 distances, three collinear: true; not used
+CONTROL PASSED

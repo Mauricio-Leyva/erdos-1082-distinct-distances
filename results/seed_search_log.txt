@@ -1,0 +1,50 @@
+seed_search: numerical search described in N18_GENERAL_1082.md (double precision, random starts).
+
+== calibration: gen 5 7 0 200 (collinear triples allowed), to compare with published counts
+n=4: candidates 24 (0.0s), kept patterns 23, (distances, dim): sets [((2, 0), 6), ((3, 0), 0), ((3, 1), 12), ((4, 0), 0), ((4, 2), 8), ((5, 0), 0), ((5, 3), 4)], 0.0s
+n=5: candidates 942 (0.0s), kept patterns 664, (distances, dim): sets [((2, 0), 1), ((3, 0), 34), ((4, 0), 465), ((4, 1), 28), ((4, 3), 1), ((5, 0), 0), ((5, 1), 458), ((5, 2), 10)], 0.7s
+n=6: candidates 109084 (8.5s), kept patterns 1499, (distances, dim): sets [((3, 0), 9), ((4, 0), 149), ((4, 1), 4), ((5, 0), 3060), ((5, 1), 45), ((5, 2), 2), ((5, 4), 1)], 266.7s
+n=7: candidates 389 (0.9s), kept patterns 377, (distances, dim): sets [((3, 0), 2), ((4, 0), 42), ((5, 0), 508), ((5, 1), 9)], 1.4s
+
+== seeds: gen 6 7 1 200
+n=4: candidates 25 (0.0s), kept patterns 24, (distances, dim): sets [((2, 0), 6), ((3, 0), 0), ((3, 1), 9), ((4, 0), 0), ((4, 2), 7), ((5, 0), 0), ((5, 3), 2), ((6, 0), 0), ((6, 4), 1)], 0.0s
+n=5: candidates 1150 (0.0s), kept patterns 788, (distances, dim): sets [((2, 0), 1), ((3, 0), 25), ((4, 0), 348), ((4, 1), 23), ((5, 0), 0), ((5, 1), 361), ((5, 2), 8), ((6, 0), 0), ((6, 2), 237), ((6, 3), 1)], 0.3s
+n=6: candidates 368345 (13.4s), kept patterns 13863, (distances, dim): sets [((3, 0), 7), ((4, 0), 91), ((4, 1), 4), ((5, 0), 2355), ((5, 1), 34), ((5, 2), 1), ((6, 0), 35216), ((6, 1), 687), ((6, 2), 3)], 347.1s
+n=7: candidates 6546 (6.0s), kept patterns 1730, (distances, dim): sets [((3, 0), 1), ((4, 0), 10), ((5, 0), 229), ((5, 1), 8), ((6, 0), 3642), ((6, 1), 37)], 12.8s
+-- same with SEED=7: identical pattern lists
+n=4: candidates 25 (0.0s), kept patterns 24, (distances, dim): sets [((2, 0), 6), ((3, 0), 0), ((3, 1), 9), ((4, 0), 0), ((4, 2), 7), ((5, 0), 0), ((5, 3), 2), ((6, 0), 0), ((6, 4), 1)], 0.0s
+n=5: candidates 1150 (0.0s), kept patterns 788, (distances, dim): sets [((2, 0), 1), ((3, 0), 25), ((4, 0), 348), ((4, 1), 23), ((5, 0), 0), ((5, 1), 361), ((5, 2), 8), ((6, 0), 0), ((6, 2), 237), ((6, 3), 1)], 1.1s
+n=6: candidates 368345 (42.2s), kept patterns 13863, (distances, dim): sets [((3, 0), 7), ((4, 0), 91), ((4, 1), 4), ((5, 0), 2355), ((5, 1), 34), ((5, 2), 1), ((6, 0), 35217), ((6, 1), 687), ((6, 2), 3)], 860.6s
+n=7: candidates 6546 (16.8s), kept patterns 1730, (distances, dim): sets [((3, 0), 1), ((4, 0), 10), ((5, 0), 229), ((5, 1), 8), ((6, 0), 3645), ((6, 1), 37)], 33.8s
+
+== rigid seeds: ext
+4059 rigid seeds (45 flexible skipped), target 18: largest set seen (below target only a lower bound) {7: 4056, 9: 3}; candidates mean 11 max 197; nodes 132; over limit 0; 0.1s
+4059 rigid seeds (45 flexible skipped), target 17: largest set seen (below target only a lower bound) {7: 4056, 9: 3}; candidates mean 11 max 197; nodes 192; over limit 0; 0.1s
+4059 rigid seeds (45 flexible skipped), target 16: largest set seen (below target only a lower bound) {7: 4054, 9: 5}; candidates mean 11 max 197; nodes 320; over limit 0; 0.1s
+38098 rigid seeds (729 flexible skipped), target 18: largest set seen (below target only a lower bound) {6: 38088, 8: 10}; candidates mean 15 max 542; nodes 617; over limit 0; 1.1s
+FOUND 16 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon, and its centre
+FOUND 16 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon, and its centre
+FOUND 16 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon, and its centre
+FOUND 16 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon, and its centre
+38098 rigid seeds (729 flexible skipped), target 16: largest set seen (below target only a lower bound) {6: 38062, 8: 26, 9: 6, 16: 4}; candidates mean 15 max 542; nodes 1474; over limit 0; 1.2s
+FOUND 15 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon
+FOUND 15 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon
+FOUND 15 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon
+FOUND 15 points from 35271803418797: 15 on one circle, vertices of the regular 15-gon
+38098 rigid seeds (729 flexible skipped), target 15: largest set seen (below target only a lower bound) {6: 38010, 8: 63, 9: 21, 15: 4}; candidates mean 15 max 542; nodes 2724; over limit 0; 1.4s
+
+== one-parameter seeds of 7 points: flex, target 18, step 0.002
+TOTAL 45 families: steps 188482, loose searches 114505, special seeds 1428, largest sets {7: 1428}, ends {"long": 2, "merge": 240}; 160.6s
+
+== the same, target 17 (positive control)
+TOTAL 45 families: steps 188482, loose searches 116752, special seeds 2525, largest sets {7: 2477, 17: 48}, ends {"long": 2, "merge": 240}; 184.8s
+     48 FOUND 17 points from flexible 9243714129583223557: 17 on one circle, vertices of the regular 17-gon
+
+== one-parameter seeds of 6 points: flex, target 18, step 0.003
+TOTAL 725 families: steps 3582809, loose searches 3404095, special seeds 33490, largest sets {6: 28250, 8: 5240}, ends {"long": 54, "merge": 5308, "tangent": 2}; 1934.4s
+
+== those with at most 5 distances, target 16
+TOTAL 38 families: steps 68950, loose searches 68950, special seeds 20235, largest sets {6: 17612, 8: 2480, 9: 9, 16: 134}, ends {"merge": 200}; 186.9s
+    106 FOUND 16 points from 15 on one circle, vertices of the regular 15-gon, and its centre
+     18 FOUND 16 points from 16 on one circle, vertices of the regular 16-gon
+     10 FOUND 16 points from 16 on one circle, vertices of the regular 17-gon

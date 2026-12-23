@@ -1,0 +1,9 @@
+== corona 18 11 0 11 1000000 six.txt {}
+N=18 K=11 s=3 minc=0: 5154 tables, 273 up to symmetry; 23144 of 23144 branches 28.4s
+== arcs arcs_18.txt 18 11 24 {}
+   1 subsets of the regular 18-gon with 9 lengths: in a set of 24 points with at most 11 lengths? Some(false)
+   1 subsets of the regular 19-gon with 9 lengths: in a set of 24 points with at most 11 lengths? Some(false)
+   1 subsets of the regular 20-gon with 10 lengths: in a set of 24 points with at most 11 lengths? Some(false)
+  12 subsets of the regular 21-gon with 10 lengths: in a set of 24 points with at most 11 lengths? Some(false)
+   5 subsets of the regular 22-gon with 11 lengths: in a set of 24 points with at most 11 lengths? Some(false)
+  79 subsets of the regular 23-gon with 11 lengths: in a set of 24 points with at most 11 lengths? Some(false)

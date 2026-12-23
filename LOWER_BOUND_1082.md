@@ -197,7 +197,9 @@ Combinando I.2–I.4 *(audit-corregido 2026-12-21)*:
 Para h=15 cíclico la obstrucción es incondicional (sólo el lema del diámetro
 y conteo de círculos en C).
 
-Esto no cierra n=18: quedan h=3,...,14 y h=15 no cíclico (con d(H)=8). Comentarios honestos:
+**Nota (2026-12-22):** `N18_GENERAL_1082.md` cierra n=18 y n=19 por otro camino.
+
+Este argumento no cierra n=18: quedan h=3,...,14 y h=15 no cíclico (con d(H)=8). Comentarios honestos:
 
 - **Trabajo paralelo en el mismo directorio:** `H_BOUND_1082.md` +
   `scripts/verify_h_bound.py` (aportados por la sesión paralela) prueban,

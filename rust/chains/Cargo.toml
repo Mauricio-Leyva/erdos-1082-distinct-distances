@@ -1,0 +1,10 @@
+[package]
+name = "chain2"
+version = "0.1.0"
+edition = "2021"
+
+# a package of its own, apart from ../Cargo.toml
+[workspace]
+
+[profile.release]
+overflow-checks = true

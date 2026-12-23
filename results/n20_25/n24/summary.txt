@@ -1,0 +1,31 @@
+   rounds six.txt 11 e6.txt: 1298 s
+   corona 17 11 0 11 1000000 six.txt: 2 s
+   arcs arcs_17.txt 17 11 24: 0 s
+24 points, s1, 17-coronas with 11 distances: DECIDED
+   corona 18 11 0 11 1000000 six.txt: 29 s
+   arcs arcs_18.txt 18 11 24: 8 s
+24 points, s1, 18-coronas with 11 distances: DECIDED
+   corona 9 10 0 11 1000000 six.txt: 80 s
+   tables corona_9_10_0t.txt 9 six.txt 11 10 16 11 24: 19 s
+   patgrow six.txt six.txt 11 2 corona_9_10_0t.txt.open 9: 1213 s
+24 points, s2, 9-coronas with 10 distances: DECIDED
+   corona 10 10 0 11 1000000 six.txt: 2402 s
+   tables corona_10_10_0t.txt 10 six.txt 11 10 16 11 24: 205 s
+   patgrow six.txt six.txt 11 2 corona_10_10_0t.txt.open 10: 1242 s
+24 points, s2, 10-coronas with 10 distances: DECIDED
+   corona 7 9 0 11 1000000 e6.txt: 1 s
+   tables corona_7_9_0t.txt 7 six.txt 11 9 12 10 16 11 24: 8 s
+   patgrow six.txt e6.txt 11 3 corona_7_9_0t.txt.open 7: 1772 s
+24 points, s3, 7-coronas with 9 distances: DECIDED
+   corona 8 9 0 11 1000000 e6.txt: 197 s
+   join e6.txt 12 1: 1516 s
+   patgrow six.txt e6.txt 12 3 open9.txt 9: 161 s
+   patgrow six.txt six.txt 12 2 open9.txt.12 12: 21 s
+24 points, main case: DECIDED
+24 points: ALL CASES DECIDED (main)
+   corona 8 9 0 12 1000000 e6.txt: 170 s
+   tables corona_8_9_0t.txt 8 six.txt 12 9 12 10 16 11 24: 283 s
+   patgrow six.txt e6.txt 12 3 corona_8_9_0t.txt.open 8: 399 s
+   patgrow six.txt six.txt 12 2 corona_8_9_0t.txt.open.12 12: 10 s
+24 points, s3, 8-coronas with 9 distances: DECIDED
+24 points: ALL CASES DECIDED (s3)

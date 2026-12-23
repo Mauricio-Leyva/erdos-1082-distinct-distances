@@ -1,0 +1,8 @@
+== rounds six.txt 12 e6.txt {}
+[(7, 9), (8, 12), (9, 16), (10, 22)]
+369553 patterns, 359862 rigid
+228s possible in P2: 12110  in P3: 11627 (9691 without enclosures)
+301s round 1: 1465 excluded, 471 left {"budget n=6 b=3": 47, "budget n=6 b=4": 5, "cands": 6, "fuel": 41, "near": 365, "two old lengths": 7}
+364s round 2: 69 excluded, 402 left {"budget n=6 b=3": 47, "budget n=6 b=4": 5, "cands": 6, "fuel": 3, "near": 335, "two old lengths": 6}
+411s round 3: 2 excluded, 400 left {"budget n=6 b=3": 47, "budget n=6 b=4": 5, "cands": 7, "near": 335, "two old lengths": 6}
+421s round 4: 0 excluded, 400 left {"budget n=6 b=3": 47, "budget n=6 b=4": 5, "cands": 7, "near": 335, "two old lengths": 6}

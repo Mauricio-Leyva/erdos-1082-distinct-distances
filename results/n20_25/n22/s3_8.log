@@ -1,0 +1,43 @@
+== corona 8 8 0 12 1000000 e6.txt {}
+N=8 K=8 s=5 minc=0: 4031 tables, 870 up to symmetry; 21245 of 21245 branches 7.0s
+== tables corona_8_8_0t.txt 8 six.txt 12 8 12 9 16 10 22 {'TRIES': '6', 'E2': 'e6.txt'}
+209 patterns on 8 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+     2 patterns,    5 enclosures  OPEN set, budget n=8 b=4
+    15 patterns,   74 enclosures  OPEN set, near
+     8 patterns,    0 enclosures  no such set (6 points)
+     8 patterns,    0 enclosures  no such set (algebra)
+    15 patterns,    0 enclosures  no such set (rank)
+    29 patterns,    0 enclosures  open: flexible
+     2 patterns,    8 enclosures  open: lengths not separated
+    45 patterns,  247 enclosures  sets, not in a chain (6 points)
+    85 patterns,  472 enclosures  sets, not in a chain (algebra)
+12s
+== patgrow six.txt e6.txt 12 3 corona_8_8_0t.txt.open 8 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+28 patterns, 8 points, sets of 12 points with 8 lengths; 12110 six-point patterns
+9 points: 156 patterns 10s
+          1 no such set (6 points)
+         18 no such set (algebra)
+         10 open: flexible
+          7 open: lengths not separated
+          1 open: set, cands
+          3 open: set, near
+         84 sets, not in a chain (6 points)
+         32 sets, not in a chain (algebra)
+   12s
+10 points: 35 patterns 14s
+          1 no such set (algebra)
+          4 open: flexible
+          2 open: set, near
+         19 sets, not in a chain (6 points)
+          9 sets, not in a chain (algebra)
+   15s
+11 points: 6 patterns 16s
+          1 open: flexible
+          5 sets, not in a chain (6 points)
+   17s
+12 points: 1 patterns 17s
+          1 sets, not in a chain (6 points)
+   17s
+ALL DECIDED

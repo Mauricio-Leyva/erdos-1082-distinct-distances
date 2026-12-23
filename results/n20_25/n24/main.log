@@ -1,0 +1,80 @@
+== join e6.txt 12 1 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+13034 seeds, tables 13034 19786
+8701576 numbered patterns 5s
+   500 seeds 13s
+   1000 seeds 27s
+   1500 seeds 41s
+   2000 seeds 65s
+   2500 seeds 84s
+   3000 seeds 107s
+   3500 seeds 134s
+   4000 seeds 158s
+   4500 seeds 186s
+   5000 seeds 232s
+   5500 seeds 269s
+   6000 seeds 313s
+   6500 seeds 378s
+   7000 seeds 410s
+   7500 seeds 460s
+   8000 seeds 495s
+   8500 seeds 539s
+   9000 seeds 614s
+   9500 seeds 637s
+   10000 seeds 676s
+   10500 seeds 746s
+   11000 seeds 822s
+   11500 seeds 849s
+   12000 seeds 887s
+   12500 seeds 925s
+408 large seeds left 953s
+   13000 seeds 1174s
+one point 8089s, pairs 3049s, triples 573s (large seeds: wall time); rank tests with 8 points 867s (7728469); one point without the rank test 1459s
+12474019 ways to add a point, 5382651 allowed; 54834837 pairs, 86414 patterns with 9 points, 31154 not excluded at once 1442s
+3661 up to numbering
+9 points: 3661 patterns 1516s
+        893 finitely many sets, not in a chain
+       2502 no such set (certificate)
+         27 no such set (no real point)
+        101 no such set (rank)
+          1 open: k=4 chain, budget
+          3 open: k=5 chain, near
+          1 open: k=5 flexible
+         24 open: k=6 chain, near
+          7 open: k=7 chain, near
+         15 open: k=7 flexible
+          2 open: k=8 chain, cands
+         22 open: k=8 chain, near
+         63 open: k=8 flexible
+OPEN 1516s
+== patgrow six.txt e6.txt 12 3 open9.txt 9 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+138 patterns, 9 points, sets of 12 points with 9 lengths; 19786 six-point patterns
+10 points: 757 patterns 98s
+         22 no such set (6 points)
+        122 no such set (algebra)
+         55 open: flexible
+         26 open: lengths not separated
+          9 open: set, cands
+         13 open: set, near
+        424 sets, not in a chain (6 points)
+         86 sets, not in a chain (algebra)
+   121s
+11 points: 91 patterns 151s
+          2 no such set (algebra)
+          8 open: flexible
+          1 open: set, near
+         50 sets, not in a chain (6 points)
+         30 sets, not in a chain (algebra)
+   157s
+12 points: 6 patterns 160s
+          3 open: flexible
+          3 sets, not in a chain (6 points)
+   160s
+OPEN
+== patgrow six.txt six.txt 12 2 open9.txt.12 12 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+3 patterns, 12 points, sets of 16 points with 10 lengths; 369553 six-point patterns
+13 points: 0 patterns 21s
+   21s
+ALL DECIDED

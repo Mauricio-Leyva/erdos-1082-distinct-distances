@@ -1,0 +1,67 @@
+== corona 8 9 0 11 1000000 e6.txt {}
+N=8 K=9 s=6 minc=0: 42346 tables, 12103 up to symmetry; 32256 of 32256 branches 197.1s
+== tables corona_8_9_0t.txt 8 six.txt 11 9 12 10 16 11 24 {'TRIES': '6', 'E2': 'e6.txt'}
+5590 patterns on 8 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+== corona 8 9 0 12 1000000 e6.txt {}
+N=8 K=9 s=6 minc=0: 42346 tables, 12103 up to symmetry; 32256 of 32256 branches 169.5s
+== tables corona_8_9_0t.txt 8 six.txt 12 9 12 10 16 11 24 {'TRIES': '6', 'E2': 'e6.txt'}
+5590 patterns on 8 points
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+     5 patterns,   22 enclosures  OPEN set, budget n=8 b=4
+     2 patterns,    5 enclosures  OPEN set, budget n=8 b=5
+     1 patterns,   16 enclosures  OPEN set, cands
+    29 patterns,  127 enclosures  OPEN set, near
+   528 patterns,    0 enclosures  no such set (6 points)
+  3070 patterns,    0 enclosures  no such set (algebra)
+   308 patterns,    0 enclosures  no such set (rank)
+   173 patterns,    0 enclosures  open: flexible
+    15 patterns,   71 enclosures  open: lengths not separated
+     1 patterns,    0 enclosures  open: zeros
+   227 patterns, 1232 enclosures  sets, not in a chain (6 points)
+  1231 patterns, 7573 enclosures  sets, not in a chain (algebra)
+282s
+== patgrow six.txt e6.txt 12 3 corona_8_9_0t.txt.open 8 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+165 patterns, 8 points, sets of 12 points with 9 lengths; 19786 six-point patterns
+9 points: 6697 patterns 185s
+        715 no such set (6 points)
+       4424 no such set (algebra)
+         40 open: flexible
+        124 open: lengths not separated
+          1 open: set, budget
+         13 open: set, cands
+         16 open: set, near
+        532 sets, not in a chain (6 points)
+        832 sets, not in a chain (algebra)
+   290s
+10 points: 520 patterns 352s
+         16 no such set (6 points)
+        113 no such set (algebra)
+         18 open: flexible
+          9 open: lengths not separated
+          1 open: set, cands
+          9 open: set, near
+        123 sets, not in a chain (6 points)
+        231 sets, not in a chain (algebra)
+   374s
+11 points: 77 patterns 391s
+          2 no such set (algebra)
+          2 open: flexible
+          1 open: set, near
+         29 sets, not in a chain (6 points)
+         43 sets, not in a chain (algebra)
+   396s
+12 points: 5 patterns 398s
+          1 open: flexible
+          2 sets, not in a chain (6 points)
+          2 sets, not in a chain (algebra)
+   399s
+OPEN
+== patgrow six.txt six.txt 12 2 corona_8_9_0t.txt.open.12 12 {}
+5 points, at most 6 distances: 1226 candidates, 869 patterns kept
+1 patterns, 12 points, sets of 16 points with 10 lengths; 369553 six-point patterns
+13 points: 1 patterns 9s
+          1 sets, not in a chain (algebra)
+   10s
+ALL DECIDED
