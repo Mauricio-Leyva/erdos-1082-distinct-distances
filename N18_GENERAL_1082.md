@@ -1,160 +1,160 @@
-# $n=18$ y $n=19$: demostración asistida por computador — Erdős #1082
+# $n=18$ and $n=19$: computer-assisted proof — Erdős #1082
 
-Fecha: 2026-12-22.
+Date: 2026-12-22.
 
-> **Teorema.** Todo conjunto de 18 puntos del plano sin tres colineales determina al menos 9 distancias.
+> **Theorem.** Every set of 18 points in the plane with no three collinear determines at least 9 distances.
 
-> **Corolario.** La pregunta Q1 de #1082 tiene respuesta afirmativa para $n=18$ y $n=19$: $\lfloor18/2\rfloor=\lfloor19/2\rfloor=9$, y un conjunto de 19 puntos contiene uno de 18.
-> Los polígonos regulares de 18 y 19 vértices alcanzan el 9.
+> **Corollary.** Question Q1 of #1082 has an affirmative answer for $n=18$ and $n=19$: $\lfloor18/2\rfloor=\lfloor19/2\rfloor=9$, and a set of 19 points contains one of 18.
+> The regular polygons with 18 and 19 vertices attain 9.
 
-El mismo programa da también:
+The same program also gives:
 
-> **Teorema (bis).** Todo conjunto de 16 puntos sin tres colineales determina al menos 8 distancias. Esto cierra $n=16$ y $n=17$ sin usar la clasificación de Amit y Claude.
+> **Theorem (bis).** Every set of 16 points with no three collinear determines at least 8 distances. This settles $n=16$ and $n=17$ without using the classification of Amit and Claude.
 
-**La conjetura general sigue abierta.** Este resultado no es el primero: Puniru ([`erdos-1082-note`](https://github.com/Puniru01/erdos-1082-note), 16-12-2026, sin revisar) anuncia Q1 para todo $n\le23$, también con computador. La prueba de aquí es independiente:
-se hizo sin conocer aquella y con otro método. La continuación, para $20\le n\le25$, está en [`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md).
+**The general conjecture remains open.** This result is not the first: Puniru ([`erdos-1082-note`](https://github.com/Puniru01/erdos-1082-note), 16-12-2026, not reviewed) announces Q1 for all $n\le23$, also by computer. The proof given here is independent:
+it was done without knowledge of that one and by another method. The continuation, for $20\le n\le25$, is in [`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md).
 
-| Pieza | Rigor |
+| Part | Rigour |
 |---|---|
-| Reducción a cinco casos (§1, §2) | Prueba escrita, autocontenida (usa solo el teorema de Kőnig) |
-| Clasificación de patrones y soluciones (§3) | Computador: álgebra exacta sobre $\mathbb Z$ e intervalos con redondeo hacia fuera |
-| Extensión a 18 puntos (§4) | Prueba escrita del método + computador con intervalos; usa $g(t)\le2t+1$ para $t\le4$ (Erdős–Fishburn) |
-| Comprobación independiente (§6) | Python, sin código común; **parcial**: no repite el cómputo entero |
+| Reduction to five cases (§1, §2) | Written proof, self-contained (it uses only Kőnig's theorem) |
+| Classification of patterns and solutions (§3) | Computer: exact algebra over $\mathbb Z$ and intervals with outward rounding |
+| Extension to 18 points (§4) | Written proof of the method + computer with intervals; it uses $g(t)\le2t+1$ for $t\le4$ (Erdős–Fishburn) |
+| Independent check (§6) | Python, with no common code; **partial**: it does not repeat the whole computation |
 
-No depende de los teoremas de Altman y de Fishburn sobre polígonos convexos ni de `H_BOUND_1082.md`. **Sí** usa un dato externo: un conjunto plano con $t=1,2,3,4$ distancias tiene a lo sumo
-$g(t)=3,5,7,9$ puntos (Erdős–Fishburn, 1996). Los Lemas 1 a 4 están verificados en Lean 4 (`lean/chains/`); el cómputo no. Nadie ajeno lo ha revisado.
+It does not depend on the theorems of Altman and of Fishburn on convex polygons, nor on `H_BOUND_1082.md`. It **does** use one external fact: a plane set with $t=1,2,3,4$ distances has at most
+$g(t)=3,5,7,9$ points (Erdős–Fishburn, 1996). Lemmas 1 to 4 are verified in Lean 4 (`lean/chains/`); the computation is not. No outside person has reviewed it.
 
-Notación: *GP* = sin tres colineales. Los conjuntos son finitos. $G(Y)$ es el grafo de los pares de $Y$ a la distancia máxima $D$ de $Y$; $\tau$ es el
-tamaño mínimo de un recubrimiento por vértices de $G(Y)$ y $\nu$ el de un emparejamiento máximo.
+Notation: *GP* = no three collinear. Sets are finite. $G(Y)$ is the graph of the pairs of $Y$ at the maximum distance $D$ of $Y$; $\tau$ is the
+minimum size of a vertex cover of $G(Y)$ and $\nu$ that of a maximum matching.
 
 ---
 
-## 1. Reducción
+## 1. Reduction
 
-**Lema 1.** Los extremos de aristas de $G(Y)$ están en posición estrictamente convexa, y dos aristas sin extremos comunes se cruzan.
+**Lemma 1.** The endpoints of edges of $G(Y)$ are in strictly convex position, and two edges with no common endpoint cross.
 
-*Prueba.* Si $|xy|=D$, $Y$ está en el disco de centro $x$ y radio $D$, e $y$ está en su borde: es punto extremo de la envolvente. Si $ab$ y $cd$ fueran aristas disjuntas que no se
-cruzan, serían lados opuestos del cuadrilátero convexo que forman, y sus diagonales sumarían más que $|ab|+|cd|=2D$. $\square$
+*Proof.* If $|xy|=D$, then $Y$ lies in the disc with centre $x$ and radius $D$, and $y$ is on its boundary: it is an extreme point of the convex hull. If $ab$ and $cd$ were disjoint edges that do not
+cross, they would be opposite sides of the convex quadrilateral that they form, and its diagonals would add up to more than $|ab|+|cd|=2D$. $\square$
 
-**Lema 2.** O bien $\nu\ge\tau$, o bien $G(Y)$ contiene un ciclo de longitud $2\tau-1$.
+**Lemma 2.** Either $\nu\ge\tau$, or $G(Y)$ contains a cycle of length $2\tau-1$.
 
-*Prueba.* Si $G$ no tiene ciclos impares, es bipartito y $\nu=\tau$ (Kőnig). Sea $C$ un ciclo impar, de longitud $2r+1$.
-- *Toda arista $xy$ tiene un extremo en $C$.* Si no, cada arista de $C$ cruza $xy$ y los vértices de $C$ alternan de lado respecto de la recta $xy$: imposible en un ciclo impar.
-- *$C$ no tiene cuerdas en $G$.* Una cuerda $xy$ parte $C$ en un camino de longitud par, que con $xy$ forma un ciclo impar $C'$, y otro de longitud impar, al menos 3, cuya segunda arista no toca $C'$. Contradice lo anterior.
-- *Un vértice $y\notin C$ tiene a lo sumo un vecino.* Sus vecinos están en $C$. Si $x,z$ fueran dos, el camino impar de $C$ entre ellos forma con $xyz$ un ciclo impar $C'$. El camino par, si mide 4 o más, tiene una segunda arista que no toca $C'$.
-  Si mide 2, es $xpz$ y $xpzy$ es un rombo de lado $D$; como $|xz|^2+|py|^2=4D^2$, una diagonal supera $D$.
+*Proof.* If $G$ has no odd cycles, it is bipartite and $\nu=\tau$ (Kőnig). Let $C$ be an odd cycle, of length $2r+1$.
+- *Every edge $xy$ has an endpoint in $C$.* Otherwise each edge of $C$ crosses $xy$, and the vertices of $C$ alternate sides with respect to the line $xy$: impossible in an odd cycle.
+- *$C$ has no chords in $G$.* A chord $xy$ splits $C$ into a path of even length, which together with $xy$ forms an odd cycle $C'$, and another of odd length, at least 3, whose second edge does not touch $C'$. This contradicts the previous item.
+- *A vertex $y\notin C$ has at most one neighbour.* Its neighbours are in $C$. If $x,z$ were two of them, the odd path of $C$ between them forms with $xyz$ an odd cycle $C'$. The even path, if it has length 4 or more, has a second edge that does not touch $C'$.
+  If it has length 2, it is $xpz$, and $xpzy$ is a rhombus of side $D$; since $|xz|^2+|py|^2=4D^2$, one diagonal exceeds $D$.
 
-Así, $G$ es $C$ con algunas aristas colgantes. Si no hay ninguna, $\tau=r+1$ y $C$ mide $2\tau-1$. Si hay una, $pq$ con $p\in C$, entonces $G-p$ es bipartito y $q$ queda aislado en él:
+Thus $G$ is $C$ with some pendant edges. If there are none, $\tau=r+1$ and $C$ has length $2\tau-1$. If there is one, $pq$ with $p\in C$, then $G-p$ is bipartite and $q$ is isolated in it:
 $\tau(G)\le1+\tau(G-p)=1+\nu(G-p)\le\nu(G)$. $\square$
 
-Llamemos **$N$-corona** a $N$ puntos $u_0,\dots,u_{N-1}$ en posición estrictamente convexa, en ese orden, con $|u_iu_{i+r}|=D$ para todo $i$, donde $r=\lfloor N/2\rfloor$ y $D$ es su distancia máxima.
+We call **$N$-corona** a set of $N$ points $u_0,\dots,u_{N-1}$ in strictly convex position, in that order, with $|u_iu_{i+r}|=D$ for all $i$, where $r=\lfloor N/2\rfloor$ and $D$ is its maximum distance.
 
-**Lema 3.** Si $\tau(G(Y))\ge t\geq 2$, $Y$ contiene una $2t$-corona o una $(2t-1)$-corona.
+**Lemma 3.** If $\tau(G(Y))\ge t\geq 2$, then $Y$ contains a $2t$-corona or a $(2t-1)$-corona.
 
-*Prueba.* Si $\nu\ge t$, hay $t$ aristas disjuntas, que se cruzan dos a dos; cada una deja $t-1$ extremos a cada lado, luego une puntos opuestos de los $2t$. Si no, $\nu<t\le\tau$. Por el Lema 2, $G$ tiene un ciclo
-de longitud $2\tau-1$, que contiene $\tau-1$ aristas disjuntas; así $\tau-1\le\nu<t$ y $\tau=t$. Sea $xy$ una arista del ciclo. El resto del camino de $y$ a $x$ tiene $2t-3$ vértices que
-alternan de lado respecto de $xy$: hay $t-1$ a un lado y $t-2$ al otro. Luego las $2t-1$ aristas del ciclo son los $2t-1$ pares $u_iu_{i+t-1}$. $\square$
+*Proof.* If $\nu\ge t$, there are $t$ disjoint edges, which cross pairwise; each one leaves $t-1$ endpoints on each side, so it joins opposite points of the $2t$. Otherwise, $\nu<t\le\tau$. By Lemma 2, $G$ has a cycle
+of length $2\tau-1$, which contains $\tau-1$ disjoint edges; thus $\tau-1\le\nu<t$ and $\tau=t$. Let $xy$ be an edge of the cycle. The rest of the path from $y$ to $x$ has $2t-3$ vertices, which
+alternate sides with respect to $xy$: there are $t-1$ on one side and $t-2$ on the other. Hence the $2t-1$ edges of the cycle are the $2t-1$ pairs $u_iu_{i+t-1}$. $\square$
 
-**Proposición 1.** Sea $X$ un conjunto GP de 18 puntos con a lo sumo 8 distancias. Entonces $X$ contiene uno de estos subconjuntos:
-- **(a)** 7 puntos con a lo sumo 6 distancias;
-- **(b14)**, **(b13)** una 14-corona o una 13-corona, con a lo sumo 8 distancias;
-- **(b12)**, **(b11)** una 12-corona o una 11-corona, con a lo sumo 7 distancias.
+**Proposition 1.** Let $X$ be a GP set of 18 points with at most 8 distances. Then $X$ contains one of these subsets:
+- **(a)** 7 points with at most 6 distances;
+- **(b14)**, **(b13)** a 14-corona or a 13-corona, with at most 8 distances;
+- **(b12)**, **(b11)** a 12-corona or an 11-corona, with at most 7 distances.
 
-*Prueba.* Si $\tau(G(X))\ge7$, el Lema 3 da (b14) o (b13). Si no, al quitar un recubrimiento quedan 12 puntos o más, $X'$, sin la distancia máxima de $X$: a lo sumo 7 distancias. Si $\tau(G(X'))\ge6$, el Lema 3 da (b12) o (b11).
-Si no, al quitar otro recubrimiento quedan al menos $18-6-5=7$ puntos con a lo sumo 6 distancias. $\square$
+*Proof.* If $\tau(G(X))\ge7$, Lemma 3 gives (b14) or (b13). Otherwise, removing a cover leaves 12 points or more, $X'$, without the maximum distance of $X$: at most 7 distances. If $\tau(G(X'))\ge6$, Lemma 3 gives (b12) or (b11).
+Otherwise, removing another cover leaves at least $18-6-5=7$ points with at most 6 distances. $\square$
 
-Para 16 puntos y 7 distancias basta un paso: o hay una 12-corona o una 11-corona, o quedan al menos $16-5=11$ puntos con a lo sumo 6 distancias, y se está en (a).
+For 16 points and 7 distances one step is enough: either there is a 12-corona or an 11-corona, or at least $16-5=11$ points with at most 6 distances are left, and we are in (a).
 
-## 2. Coronas: tablas de rangos
+## 2. Coronas: rank tables
 
-Demos rango $s$ a la distancia máxima de una $N$-corona con a lo sumo $s$ distancias, $s-1$ a la siguiente, etc. Sea $g$ la distancia cíclica entre $i$ y $j$ ($1\le g\le r$).
+Give rank $s$ to the maximum distance of an $N$-corona with at most $s$ distances, $s-1$ to the next one, etc. Let $g$ be the cyclic distance between $i$ and $j$ ($1\le g\le r$).
 
-**Lema 4.** Al alejar $u_j$ de $u_i$ un paso, $|u_iu_j|$ crece estrictamente, siempre que la nueva distancia cíclica sea $\le r$ si $N$ es impar, o $\le r-1$ si $N$ es par.
+**Lemma 4.** When $u_j$ is moved one step away from $u_i$, $|u_iu_j|$ strictly increases, provided that the new cyclic distance is $\le r$ if $N$ is odd, or $\le r-1$ if $N$ is even.
 
-*Prueba.* Comparemos $|u_0u_j|$ con $|u_0u_{j+1}|$. El punto $w=u_{j+1+r}$ cumple $|wu_{j+1}|=D\ge|wu_j|$, así que no está estrictamente del lado de $u_{j+1}$ de la mediatriz $m$ de $u_ju_{j+1}$. La recta $m$ corta el lado $u_ju_{j+1}$ del
-polígono y otro punto del borde, situado entre $u_{j+1}$ y $w$. Los vértices estrictamente posteriores a $w$, hasta $u_j$, están estrictamente del lado de $u_j$. Uno de ellos es $u_0$ si $j+1+r<N$, es decir, $j+1\le r$ para $N$ impar y $j+1\le r-1$ para $N$ par. $\square$
+*Proof.* Compare $|u_0u_j|$ with $|u_0u_{j+1}|$. The point $w=u_{j+1+r}$ satisfies $|wu_{j+1}|=D\ge|wu_j|$, so it is not strictly on the side of $u_{j+1}$ of the perpendicular bisector $m$ of $u_ju_{j+1}$. The line $m$ meets the side $u_ju_{j+1}$ of the
+polygon and one other point of the boundary, located between $u_{j+1}$ and $w$. The vertices strictly after $w$, up to $u_j$, are strictly on the side of $u_j$. One of them is $u_0$ if $j+1+r<N$, that is, $j+1\le r$ for $N$ odd and $j+1\le r-1$ for $N$ even. $\square$
 
-Por tanto el rango de $|u_iu_j|$ es $s$ si $g=r$, y en otro caso está entre $g$ y $g+e$, con $e=s-r$ ($N$ impar) o $e=s-r+1$ ($N$ par). **En los cuatro casos $e=2$.** Hay pocas tablas de rangos para 7 vértices consecutivos:
+Therefore the rank of $|u_iu_j|$ is $s$ if $g=r$, and otherwise it is between $g$ and $g+e$, with $e=s-r$ ($N$ odd) or $e=s-r+1$ ($N$ even). **In all four cases $e=2$.** There are few rank tables for 7 consecutive vertices:
 
-| Caso | (b11) | (b12) | (b13) | (b14) |
+| Case | (b11) | (b12) | (b13) | (b14) |
 |---|---|---|---|---|
-| Tablas | 36 893 | 40 469 | 40 469 | 40 898 |
+| Tables | 36 893 | 40 469 | 40 469 | 40 898 |
 
-Cada tabla fija el patrón (qué distancias son iguales) de los 7 puntos. Si tiene a lo sumo 6 distancias, es el caso (a). Si no se decide, se añade el siguiente vértice de la corona, con todos sus rangos posibles.
+Each table fixes the pattern (which distances are equal) of the 7 points. If it has at most 6 distances, it is case (a). If it is not decided, the next vertex of the corona is added, with all its possible ranks.
 
-## 3. Patrones: qué conjuntos hay
+## 3. Patterns: which sets there are
 
-Un *patrón* es una coloración de los pares de $n$ puntos con $k$ colores; el color $c$ tiene una incógnita $x_c$, la distancia al cuadrado.
-Primero se descartan los patrones que incumplen reglas de incidencia (dos circunferencias se cortan en a lo sumo 2 puntos; una mediatriz contiene a lo sumo 2; no hay 4 puntos equidistantes) o contienen un patrón ya descartado.
+A *pattern* is a colouring of the pairs of $n$ points with $k$ colours; the colour $c$ has an unknown $x_c$, the squared distance.
+First we discard the patterns that violate incidence rules (two circles meet in at most 2 points; a perpendicular bisector contains at most 2; there are no 4 equidistant points) or contain a pattern already discarded.
 
-**Ecuaciones.** Los menores $3\times3$ de la matriz de Gram son formas cúbicas en $x_0,\dots,x_{k-1}$ que se anulan en todo conjunto plano del patrón. Hay formas que **no** se anulan: $x_a$, $x_a-x_b$ y $16\,\text{área}^2$ de cada triángulo.
-Si $\ell h\in I$ con $\ell$ no nula, $h$ también se anula y se añade al ideal $I$ (saturación).
+**Equations.** The $3\times3$ minors of the Gram matrix are cubic forms in $x_0,\dots,x_{k-1}$ that vanish on every plane set with the pattern. There are forms that do **not** vanish: $x_a$, $x_a-x_b$ and $16\,\text{area}^2$ of each triangle.
+If $\ell h\in I$ with $\ell$ nonvanishing, then $h$ also vanishes and is added to the ideal $I$ (saturation).
 
-**Refutaciones.** Un patrón no tiene ningún conjunto si ocurre una de estas cosas:
-- *Rango:* las ecuaciones generan todos los monomios de algún grado. Se comprueba módulo un primo, y es válido porque el rango módulo $p$ no supera al rango sobre $\mathbb Q$.
-- *Certificado:* un producto $L$ de formas no nulas cumple $L\cdot R_e\subset I$, con $R_e$ todos los monomios de grado $e$. Se comprueba sobre una base exacta del dual de $I_d$: vectores enteros que se anulan en todos los generadores por monomios, y que son tantos
-  como permite el rango módulo $p$. Todo en enteros de 128 bits con control de desbordamiento.
+**Refutations.** A pattern has no set if one of these things happens:
+- *Rank:* the equations generate all monomials of some degree. This is checked modulo a prime, and it is valid because the rank modulo $p$ does not exceed the rank over $\mathbb Q$.
+- *Certificate:* a product $L$ of nonvanishing forms satisfies $L\cdot R_e\subset I$, with $R_e$ all the monomials of degree $e$. This is checked on an exact basis of the dual of $I_d$: integer vectors that vanish on all generators times monomials, and that are as many
+  as the rank modulo $p$ allows. Everything in 128-bit integers with overflow checks.
 
-**Soluciones.** Si el ideal tiene finitas soluciones, cada una da una solución de un problema de autovalores $y(P-tQ)=0$ construido con el dual. Tras un cambio de base aproximado, $P$ es casi diagonal y $Q$ casi la identidad. Mirando la coordenada mayor de $y$, los
-discos de Gershgorin encierran $t$, después $y$, y después cada $x_c$. No se pierde ninguna solución, porque el cambio de base solo tiene que ser invertible, y la dominancia diagonal lo garantiza. Cuando los autovalores están demasiado juntos se usa subdivisión con Newton de intervalos.
+**Solutions.** If the ideal has finitely many solutions, each one gives a solution of an eigenvalue problem $y(P-tQ)=0$ built with the dual. After an approximate change of basis, $P$ is almost diagonal and $Q$ almost the identity. Looking at the largest coordinate of $y$, the
+Gershgorin discs enclose $t$, then $y$, and then each $x_c$. No solution is lost, because the change of basis only has to be invertible, and diagonal dominance guarantees it. When the eigenvalues are too close together, subdivision with interval Newton is used.
 
-**Clasificación con a lo sumo 6 distancias** (los que quedan contienen todos los realizables, y quizá alguno que no lo es):
+**Classification with at most 6 distances** (those that are left contain all the realizable ones, and perhaps some that is not):
 
-| Puntos | Candidatos | Refutados por rango | Refutados por certificado | Quedan |
+| Points | Candidates | Refuted by rank | Refuted by certificate | Left |
 |---|---|---|---|---|
-| 5 | 1150 | 356 (rango o saturación) | | 794 |
+| 5 | 1150 | 356 (rank or saturation) | | 794 |
 | 6 | 375 037 | 234 065 | 126 232 | 14 740 |
 | 7 | 7337 | 5189 | 216 | **1932** |
 
-## 4. Extensión hasta 18 puntos
+## 4. Extension to 18 points
 
-Sea $S=\{p_1,\dots,p_n\}\subset X$ una semilla con $k$ distancias, conocida salvo un error de intervalo, y $b=8-k$ el número de distancias nuevas que pueden aparecer. Siempre $n\ge b+2$.
+Let $S=\{p_1,\dots,p_n\}\subset X$ be a seed with $k$ distances, known up to an interval error, and $b=8-k$ the number of new distances that may appear. Always $n\ge b+2$.
 
-**Lema 5 (candidatos).** Cada $q\in X\setminus S$ es
-1. un corte de dos circunferencias con centro en $S$ y radio una distancia de $S$; o
-2. un corte de una de esas circunferencias con la mediatriz de un par de $S$; o
-3. el circuncentro de tres puntos de $S$; o
-4. si $n\le2b$, el corte de dos mediatrices distintas de pares disjuntos de $S$, o un punto de un eje común a $n-b$ o más pares disjuntos de $S$. Cada eje contiene a lo sumo 2 puntos de $X$.
+**Lemma 5 (candidates).** Each $q\in X\setminus S$ is
+1. an intersection of two circles with centre in $S$ and radius a distance of $S$; or
+2. an intersection of one of those circles with the perpendicular bisector of a pair of $S$; or
+3. the circumcentre of three points of $S$; or
+4. if $n\le2b$, the intersection of two different bisectors of disjoint pairs of $S$, or a point of an axis common to $n-b$ or more disjoint pairs of $S$. Each axis contains at most 2 points of $X$.
 
-*Prueba.* Según cuántas distancias de $q$ a $S$ sean antiguas: si dos o más, (1). Si una, las otras $n-1>b$ usan a lo sumo $b$ valores y dos coinciden: (2). Si ninguna y un valor se repite tres veces, (3). Si ninguna y no hay valores triples, $n\le2b$ y hay al
-menos $n-b\ge2$ pares disjuntos equidistantes de $q$: (4). $\square$
+*Proof.* According to how many distances from $q$ to $S$ are old: if two or more, (1). If one, the other $n-1>b$ use at most $b$ values and two coincide: (2). If none and a value is repeated three times, (3). If none and there are no triple values, $n\le2b$ and there are at
+least $n-b\ge2$ disjoint pairs equidistant from $q$: (4). $\square$
 
-Los ejes se reconocen por el patrón: $p_i,p_j$ y $p_s,p_t$ solo pueden tener la misma mediatriz si $|p_ip_s|=|p_jp_t|$ y $|p_ip_t|=|p_jp_s|$. En ese caso, intercambiar $p_i\leftrightarrow p_j$ y $p_s\leftrightarrow p_t$ es una isometría:
-una reflexión (hay eje común) o una media vuelta, y entonces las mediatrices se cortan en el punto medio de $p_ip_j$, que no puede estar en $X$ porque sería colineal con ellos. Si hay varios ejes, se suman los puntos que admite cada uno, y dos ejes solo se
-identifican cuando los puntos medios de los pares son distintos, lo que descarta la media vuelta.
+The axes are recognised by the pattern: $p_i,p_j$ and $p_s,p_t$ can have the same bisector only if $|p_ip_s|=|p_jp_t|$ and $|p_ip_t|=|p_jp_s|$. In that case, exchanging $p_i\leftrightarrow p_j$ and $p_s\leftrightarrow p_t$ is an isometry:
+a reflection (there is a common axis) or a half turn, and then the bisectors meet at the midpoint of $p_ip_j$, which cannot be in $X$ because it would be collinear with them. If there are several axes, the points that each one admits are added up, and two axes are only
+identified when the midpoints of the pairs are different, which rules out the half turn.
 
-Los candidatos cuyas cajas se solapan se unen en *cúmulos*. Se descarta el cúmulo que ve $S$ con más de $b$ distancias
-seguro nuevas (número de intervalos disjuntos entre sí y de las distancias antiguas).
+Candidates whose boxes overlap are joined into *clusters*. A cluster is discarded if it sees $S$ with more than $b$ distances
+that are certainly new (number of intervals disjoint from one another and from the old distances).
 
-**Lema 6 (cúmulos sobre un punto $p$ de $S$).** Si la caja es pequeña y $n-2>2(b-1)$, no contiene ningún otro punto $q$ de $X$.
+**Lemma 6 (clusters at a point $p$ of $S$).** If the box is small and $n-2>2(b-1)$, it contains no other point $q$ of $X$.
 
-*Prueba.* $|qp|$ es menor que todas las demás distancias, luego nueva. Para $p_j\ne p$, $|qp_j|$ es igual a $|pp_j|$ o nueva. Lo primero ocurre para a lo sumo un $j$: con dos, $q$ sería el simétrico de $p$ respecto de $p_ip_j$, que está lejos. Un mismo valor nuevo no se repite tres
-veces: $q$ sería el circuncentro de tres puntos $p_j$. Las distancias de $p$ a esos tres puntos son antiguas y difieren entre sí en menos que la separación entre distancias antiguas, luego son iguales, $p$ es también el circuncentro y $q=p$. Así hay al menos $1+\frac{n-2}2$ distancias nuevas, y $n-2\le2(b-1)$. $\square$
+*Proof.* $|qp|$ is smaller than all the other distances, hence new. For $p_j\ne p$, $|qp_j|$ is equal to $|pp_j|$ or new. The former happens for at most one $j$: with two, $q$ would be the reflection of $p$ in $p_ip_j$, which is far away. The same new value is not repeated three
+times: $q$ would be the circumcentre of three points $p_j$. The distances from $p$ to those three points are old and differ from one another by less than the separation between old distances, so they are equal, $p$ is also the circumcentre and $q=p$. Thus there are at least $1+\frac{n-2}2$ new distances, and $n-2\le2(b-1)$. $\square$
 
-**Un punto por cúmulo.** Se buscan conjuntos de cúmulos que junto con $S$ (y los posibles puntos de los ejes) lleguen a 18, con a lo sumo $b$ distancias nuevas en total. De nuevo se cuentan solo intervalos disjuntos, que es una cota inferior.
+**One point per cluster.** We search for sets of clusters that together with $S$ (and the possible points of the axes) reach 18, with at most $b$ new distances in total. Again only disjoint intervals are counted, which is a lower bound.
 
-**Dos puntos $q,q'$ en un cúmulo.** Sea $t\ge1$ el número de distancias dentro de los cúmulos. Son nuevas y menores que todas las demás; un cúmulo tiene a lo sumo $g(t)=2t+1$ puntos si $t\le4$. A lo sumo dos puntos $r\in X$ equidistan de $q$ y $q'$. Para los demás,
-$|qr|\ne|q'r|$ están en un mismo intervalo que toca a lo sumo una distancia antigua, luego una de las dos es nueva. Al quitar dos puntos de $S$, los intervalos hacia los demás forman grupos disjuntos: uno que toca una distancia antigua cuesta al menos una nueva, y uno que no, dos.
-Sea $c$ el coste total y $m$ el número de grupos del primer tipo.
-- Si $c+t>b$ para toda elección de los dos puntos quitados, el cúmulo tiene un solo punto. Si no, puede tener hasta $2t+1$.
-- *Presupuesto reducido.* Llamemos $\omega$ a la mayor anchura de un intervalo entre cajas. En un grupo que toca una distancia antigua $y$ hay una distancia nueva a menos de $\omega$ de $y$. Todo intervalo que la contenga está a menos de $\omega$ de $y$. Por tanto, las distancias nuevas de los
-  intervalos que están *más lejos* de toda distancia antigua son otras: quedan a lo sumo $b-t-m$ para ellas, y solo esos intervalos se cuentan en la búsqueda.
-- *Excepciones.* Si $c+t=b$, todas las distancias nuevas están ya localizadas: $t$ dentro de los cúmulos y $c$ dentro de los grupos. Cada $r\in X$ que no equidista de $q$ y $q'$ tiene una distancia nueva a uno de ellos, luego se ve desde el cúmulo dentro de un grupo. Solo escapan los que
-  equidistan, 2 como mucho. Si algún punto de $S$ queda fuera de los grupos, es uno de ellos.
+**Two points $q,q'$ in a cluster.** Let $t\ge1$ be the number of distances inside the clusters. They are new and smaller than all the others; a cluster has at most $g(t)=2t+1$ points if $t\le4$. At most two points $r\in X$ are equidistant from $q$ and $q'$. For the others,
+$|qr|\ne|q'r|$ are in the same interval, which meets at most one old distance, so one of the two is new. After removing two points from $S$, the intervals to the others form disjoint groups: one that meets an old distance costs at least one new distance, and one that does not, two.
+Let $c$ be the total cost and $m$ the number of groups of the first type.
+- If $c+t>b$ for every choice of the two removed points, the cluster has only one point. Otherwise, it can have up to $2t+1$.
+- *Reduced budget.* Let $\omega$ be the largest width of an interval between boxes. In a group that meets an old distance $y$ there is a new distance less than $\omega$ away from $y$. Every interval that contains it is less than $\omega$ away from $y$. Therefore the new distances of the
+  intervals that are *farther* from every old distance are other ones: at most $b-t-m$ are left for them, and only those intervals are counted in the search.
+- *Exceptions.* If $c+t=b$, all the new distances are already located: $t$ inside the clusters and $c$ inside the groups. Each $r\in X$ that is not equidistant from $q$ and $q'$ has a new distance to one of them, so it is seen from the cluster inside a group. Only those that are
+  equidistant escape, 2 at most. If some point of $S$ lies outside the groups, it is one of them.
 
-Se repite la búsqueda con cada cúmulo en el papel de doble, con estas restricciones y con peso $2t+1$ para los cúmulos que pueden tener varios puntos.
+The search is repeated with each cluster in the role of the double one, with these restrictions and with weight $2t+1$ for the clusters that can have several points.
 
-Las condiciones de «caja pequeña» se comprueban con intervalos. Si fallan, el patrón queda sin decidir.
+The "small box" conditions are checked with intervals. If they fail, the pattern is left undecided.
 
-**Patrones sin decidir** (con infinitas soluciones, o cuya extensión no se descarta). En (b), se añade otro vértice de la corona. En (a) se procede así:
-1. Se añade un octavo punto con todas las distancias posibles que respetan las reglas de incidencia y la lista de patrones: 1 357 602 formas. Si la semilla tiene finitas soluciones, sus coordenadas son conocidas salvo un intervalo, y se eliminan las formas incompatibles con todas ellas
-   (el punto está determinado por dos de sus distancias, o por una distancia y una mediatriz, o por dos mediatrices, y las demás tienen que cuadrar). Quedan 666 319, y se decide cada una.
-2. Todo punto de $X$ fuera de la semilla tiene una de las posiciones aún sin decidir para esa semilla. Los patrones de 9, 10, … puntos se forman combinando solo esas posiciones, con el mismo filtro. A partir de 10 puntos se exige además que cada pareja de puntos añadidos forme con la semilla un patrón de 9 puntos sin decidir.
-3. Se repite hasta que no queda ninguno.
+**Undecided patterns** (with infinitely many solutions, or whose extension is not ruled out). In (b), another vertex of the corona is added. In (a) we proceed as follows:
+1. An eighth point is added with all the possible distances that respect the incidence rules and the list of patterns: 1 357 602 ways. If the seed has finitely many solutions, its coordinates are known up to an interval, and the ways that are incompatible with all of them are eliminated
+   (the point is determined by two of its distances, or by one distance and one bisector, or by two bisectors, and the others have to agree). There remain 666 319, and each one is decided.
+2. Every point of $X$ outside the seed has one of the positions still undecided for that seed. The patterns of 9, 10, … points are formed by combining only those positions, with the same filter. From 10 points on, it is also required that each pair of added points form with the seed an undecided pattern of 9 points.
+3. This is repeated until none is left.
 
-## 5. Resultado
+## 5. Result
 
-| Caso | Puntos | Patrones | Sin conjuntos | Finitos, no extendibles a 18 | Sin decidir |
+| Case | Points | Patterns | No sets | Finite, not extendible to 18 | Undecided |
 |---|---|---|---|---|---|
 | (a) | 7 | 1932 | 0 | 1847 | 85 |
 |  | 8 | 666 319 | 656 699 | 9029 | 591 |
@@ -173,39 +173,39 @@ Las condiciones de «caja pequeña» se comprueban con intervalos. Si fallan, el
 |  | 8 | 933 | 883 | 44 | 6 |
 |  | 9 | 64 | 48 | 16 | **0** |
 
-(Las filas de un mismo caso son refinamientos: los patrones sin decidir de una fila se amplían con un punto más en la siguiente.)
+(The rows of one case are refinements: the undecided patterns of a row are extended by one more point in the next one.)
 
-Con 16 puntos y 7 distancias, los casos (a), (b11) y (b12) también quedan decididos, en menos de un minuto.
+With 16 points and 7 distances, cases (a), (b11) and (b12) are also decided, in less than a minute.
 
-En los cinco casos no queda ningún patrón, y eso prueba el teorema. Registro completo: `results/n18_proof_log.txt`. $\square$
+In all five cases no pattern is left, and this proves the theorem. Full log: `results/n18_proof_log.txt`. $\square$
 
-## 6. Comprobaciones
+## 6. Checks
 
-- **Control positivo** (`n18_proof control`). En nueve conjuntos conocidos con a lo sumo 8 distancias (polígonos regulares de 12 a 17 vértices, con y sin centro, y otros), ninguno de sus subconjuntos de 7 puntos con a lo sumo 6 distancias se refuta ni se declara no extendible hasta el tamaño del conjunto.
-- **Control de toda la cadena.** Con 15 puntos y 7 distancias el caso (a) **no** debe cerrarse, por el 15-gono regular. Los patrones que quedan sin decidir con 10, 11, 12, 13 y 14 puntos son 56, 70, 56, 28 y 8 (más uno flexible con 10): exactamente $\binom83,\dots,\binom87$, las formas de
-  completar 7 vértices consecutivos del 15-gono con los otros 8.
-  Con 14 puntos y 7 distancias quedan 28 patrones de 14 puntos. Un recuento aparte en Python da exactamente $8+5+15=28$ formas de completar una semilla hasta el 15-gono menos un vértice, el 14-gono y el 13-gono con su centro.
-  Es decir, el programa conserva los conjuntos que existen y nada más.
-- **Python independiente** (`scripts/verify_n18_general.py`, sin código común con Rust):
-  - el Lema 2 en los 5684 grafos de diámetros con hasta 10 vértices;
-  - las cuatro cantidades de tablas de rangos de §2, con otra recursión;
-  - los patrones de 5 puntos, a partir de todas las particiones de los 10 pares: salen 1015 candidatos (Rust parte de 1150 porque aplica las reglas de incidencia solo a ternas con el último punto), y los 221 que no están en la lista certificada se refutan de nuevo, módulo otro primo;
-  - los subconjuntos de 7 puntos de doce conjuntos conocidos (polígonos, retículos triangular y cuadrado…) están en la lista certificada;
-  - en el registro, los recuentos cuadran, todos los casos terminan decididos y los dos controles de toda la cadena dan los números esperados.
-- **Revisión del código y de la nota** por un segundo agente de IA, sin acceso al razonamiento previo y con el encargo de buscar huecos. No encontró ninguno que dejara escapar un contraejemplo. Sus pruebas: 260 000 comparaciones del Lema 4 en coronas al azar, 13 806 extensiones reales a 8 puntos (todas generadas) y unos 2 millones de conjuntos con puntos
-  casi coincidentes, sin ninguna exclusión errónea. No sustituye a una revisión humana.
-- **Búsqueda numérica previa** (`seed_search.rs`, `results/seed_search_log.txt`): otro programa, con punto flotante y arranques aleatorios, encontró 788, 13 863 y 1730 patrones realizables de 5, 6 y 7 puntos. Todos están en las listas certificadas (794, 14 740 y 1932), y ninguna semilla se extendía a 18 puntos.
+- **Positive control** (`n18_proof control`). In nine known sets with at most 8 distances (regular polygons with 12 to 17 vertices, with and without centre, and others), none of their subsets of 7 points with at most 6 distances is refuted or declared not extendible to the size of the set.
+- **Control of the whole chain.** With 15 points and 7 distances case (a) must **not** close, because of the regular 15-gon. The patterns left undecided with 10, 11, 12, 13 and 14 points are 56, 70, 56, 28 and 8 (plus a flexible one with 10): exactly $\binom83,\dots,\binom87$, the ways to
+  complete 7 consecutive vertices of the 15-gon with the other 8.
+  With 14 points and 7 distances, 28 patterns of 14 points are left. A separate count in Python gives exactly $8+5+15=28$ ways to complete a seed to the 15-gon minus one vertex, the 14-gon and the 13-gon with its centre.
+  That is, the program keeps the sets that exist and nothing else.
+- **Independent Python** (`scripts/verify_n18_general.py`, with no code in common with Rust):
+  - Lemma 2 on the 5684 diameter graphs with up to 10 vertices;
+  - the four numbers of rank tables of §2, with another recursion;
+  - the patterns of 5 points, from all the partitions of the 10 pairs: this gives 1015 candidates (Rust starts from 1150 because it applies the incidence rules only to triples with the last point), and the 221 that are not in the certified list are refuted again, modulo another prime;
+  - the subsets of 7 points of twelve known sets (polygons, triangular and square lattices…) are in the certified list;
+  - in the log, the counts add up, all the cases end decided and the two controls of the whole chain give the expected numbers.
+- **Review of the code and of the note** by a second AI agent, without access to the previous reasoning and with the task of looking for gaps. It found none that would let a counterexample escape. Its tests: 260 000 comparisons of Lemma 4 in random coronas, 13 806 actual extensions to 8 points (all generated) and about 2 million sets with almost
+  coincident points, without any wrong exclusion. It does not replace a human review.
+- **Earlier numerical search** (`seed_search.rs`, `results/seed_search_log.txt`): another program, with floating point and random starts, found 788, 13 863 and 1730 realizable patterns of 5, 6 and 7 points. All of them are in the certified lists (794, 14 740 and 1932), and no seed extended to 18 points.
 
-**Qué hay que creer.** El programa (unas 2000 líneas de Rust), el compilador y la aritmética IEEE-754 de doble precisión. La comprobación en Python cubre las piezas, no repite la extensión de §4 ni todas las refutaciones. Una segunda implementación completa, o una revisión externa, sería el
-siguiente paso natural antes de citar el resultado como definitivo.
+**What has to be trusted.** The program (about 2000 lines of Rust), the compiler and IEEE-754 double-precision arithmetic. The Python check covers the parts; it does not repeat the extension of §4 or all the refutations. A second complete implementation, or an external review, would be the
+natural next step before citing the result as definitive.
 
-## 7. Qué falta para $n\ge20$
+## 7. What is missing for $n\ge20$
 
-El mismo esquema para $n=20$ y 9 distancias: sin coronas de 13 a 16 puntos, quitar dos recubrimientos deja $20-7-6=7$ puntos con a lo sumo **7** distancias, no 6. Habría que clasificar esos patrones, que son muchos más. Este método no da nada para $n$ general.
+The same scheme for $n=20$ and 9 distances: without coronas of 13 to 16 points, removing two covers leaves $20-7-6=7$ points with at most **7** distances, not 6. Those patterns would have to be classified, and there are many more of them. This method gives nothing for general $n$.
 
-**Nota.** [`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md) resuelve $20\le n\le25$ con cadenas más largas, que llegan a 6 puntos con a lo sumo 7 distancias.
+**Note.** [`N20_25_GENERAL_1082.md`](N20_25_GENERAL_1082.md) settles $20\le n\le25$ with longer chains, which reach 6 points with at most 7 distances.
 
-## 8. Reproducir
+## 8. Reproducing
 
 ```powershell
 cd rust
@@ -214,8 +214,8 @@ cargo build --release --locked --bin n18_proof
 .\target\release\n18_proof.exe 18 8 a b11 b12 b13 b14 --threads 12
 .\target\release\n18_proof.exe 16 7 a b11 b12 --threads 12
 .\target\release\n18_proof.exe control
-.\target\release\n18_proof.exe 15 7 a; .\target\release\n18_proof.exe 14 7 a   # controles: deben acabar en OPEN
+.\target\release\n18_proof.exe 15 7 a; .\target\release\n18_proof.exe 14 7 a   # controls: they must end in OPEN
 cd ..; python scripts\verify_n18_general.py
 ```
 
-La primera orden tarda unos 30 minutos con 12 hilos (18 de ellos en el caso (a)); la segunda, un minuto más la clasificación (3 minutos); Python, menos de un minuto.
+The first command takes about 30 minutes with 12 threads (18 of those minutes in case (a)); the second, one minute plus the classification (3 minutes); Python, less than a minute.

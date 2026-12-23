@@ -1,116 +1,116 @@
-# Puntos en pocos círculos — Erdős #1082
+# Points on few circles — Erdős #1082
 
-Fecha: 2026-12-22. $P$ es un conjunto de $n$ puntos del plano. Aquí se permiten tres puntos colineales.
+Date: 2026-12-22. $P$ is a set of $n$ points in the plane. Three collinear points are allowed here.
 
-> **Teorema 1.** Si $P$, quitando quizá un punto $O$, está en a lo sumo $\frac18n^{1/4}$ círculos de centro $O$, entonces $P$ determina al menos $\lfloor n/2\rfloor$ distancias. Vale para todo $n$. Para $n\ge10^9$ bastan $\frac14n^{1/4}$ círculos.
+> **Theorem 1.** If $P$, possibly after removing one point $O$, lies on at most $\frac18n^{1/4}$ circles centred at $O$, then $P$ determines at least $\lfloor n/2\rfloor$ distances. This holds for every $n$. For $n\ge10^9$, $\frac14n^{1/4}$ circles are enough.
 
-> **Teorema 2.** En un contraejemplo a Q1, para **todo** punto $O$ del plano, los círculos de centro $O$ con al menos $8n^{3/4}$ puntos contienen entre todos menos de $3n^{15/16}$ puntos. (Dice algo desde $n=3^{16}\approx4.3\cdot10^7$.)
+> **Theorem 2.** In a counterexample to Q1, for **every** point $O$ of the plane, the circles centred at $O$ with at least $8n^{3/4}$ points contain fewer than $3n^{15/16}$ points in total. (This says something from $n=3^{16}\approx4.3\cdot10^7$ on.)
 
-> **Teorema 3.** En un contraejemplo a Q1, dos círculos cualesquiera con al menos $4n^{3/4}$ puntos cada uno son **concéntricos**. (Dice algo desde $n\approx4\cdot10^3$.)
+> **Theorem 3.** In a counterexample to Q1, any two circles with at least $4n^{3/4}$ points each are **concentric**. (This says something from $n\approx4\cdot10^3$ on.)
 
-> **Corolario.** En un contraejemplo a Q1:
-> 1. todos los círculos con al menos $8n^{3/4}$ puntos tienen el mismo centro, y quitando menos de $3n^{15/16}$ puntos no queda ninguno;
-> 2. si $n\ge3\cdot10^{12}$, hacen falta más de $\frac1{16}n^{1/4}$ círculos, de centros cualesquiera, para cubrir los puntos.
+> **Corollary.** In a counterexample to Q1:
+> 1. all circles with at least $8n^{3/4}$ points have the same centre, and removing fewer than $3n^{15/16}$ points leaves none of them;
+> 2. if $n\ge3\cdot10^{12}$, more than $\frac1{16}n^{1/4}$ circles, with any centres, are needed to cover the points.
 
-**La conjetura general sigue abierta.** Un contraejemplo no tiene por qué estar en pocos círculos. El Teorema 1 dice algo solo desde $n=65\,536$, que es cuando $\frac18n^{1/4}$ llega a 2; con más anillos que esos, este método no dice nada.
+**The general conjecture remains open.** A counterexample need not lie on few circles. Theorem 1 says something only from $n=65\,536$ on, which is when $\frac18n^{1/4}$ reaches 2. For more rings than that, this method says nothing.
 
-**Qué aporta.** [`RICH_CIRCLE_1082.md`](RICH_CIRCLE_1082.md) ya resolvía hasta unos $\frac25n^{1/8}$ anillos, porque entonces alguno tiene $\frac52n^{7/8}$ puntos. Aquí el exponente pasa de $1/8$ a $1/4$. Y tras quitar menos de $3n^{15/16}$ puntos, los círculos permitidos bajan de $n^{7/8}$ a $n^{3/4}$. Un solo círculo con $n^{0.8}$ puntos sigue sin excluirse.
+**What it adds.** [`RICH_CIRCLE_1082.md`](RICH_CIRCLE_1082.md) already settled up to about $\frac25n^{1/8}$ rings, because then one of them has $\frac52n^{7/8}$ points. Here the exponent goes from $1/8$ to $1/4$. And after removing fewer than $3n^{15/16}$ points, the circles allowed drop from $n^{7/8}$ to $n^{3/4}$ points. A single circle with $n^{0.8}$ points is still not excluded.
 
-**Qué es nuevo y qué no.** El método es conocido: contar pares de segmentos iguales y acotarlos con incidencias entre puntos y curvas. El Teorema 3, con una constante sin calcular en lugar de 4, es consecuencia inmediata de [Pach y de Zeeuw](https://arxiv.org/abs/1308.0177), que acotan las distancias entre dos curvas; aquí solo se calcula la constante. Ellos excluyen los círculos concéntricos, y ese es el caso de los Teoremas 1 y 2.
-[Sheffer, Zahl y de Zeeuw](https://arxiv.org/abs/1308.5620) tienen un resultado parecido, que ningún círculo tiene $\Omega(n^{5/6})$ puntos, pero para conjuntos con $o(n)$ distancias, no con $n/2$. No hemos encontrado publicados los Teoremas 1 y 2, y solo hemos hecho una búsqueda breve.
+**What is new and what is not.** The method is known: count pairs of equal segments and bound them with incidences between points and curves. Theorem 3, with an uncomputed constant in place of 4, is an immediate consequence of [Pach and de Zeeuw](https://arxiv.org/abs/1308.0177), who bound the distances between two curves; here only the constant is computed. They exclude concentric circles, and that is the case of Theorems 1 and 2.
+[Sheffer, Zahl and de Zeeuw](https://arxiv.org/abs/1308.5620) have a similar result, that no circle has $\Omega(n^{5/6})$ points, but for sets with $o(n)$ distances, not with $n/2$. We have not found Theorems 1 and 2 published, and we have only made a brief search.
 
-| Pieza | Rigor |
+| Part | Rigour |
 |---|---|
-| Teoremas 1 y 2 | Prueba escrita. Usan los Teoremas 1 y 2 de `RICH_CIRCLE_1082.md`, que en parte dependen del ordenador, y el lema de cruces de Ackerman |
-| Teorema 3 | Prueba escrita. Usa solo el lema de cruces en el toro, demostrado en `RICH_CIRCLE_1082.md` §3 a partir del de Ackerman |
-| Revisión | Un segundo agente de IA rehízo paso a paso todas las pruebas y no encontró fallos graves; sus correcciones están incluidas. Ninguna persona externa ha revisado la nota, y no está en Lean |
+| Theorems 1 and 2 | Written proof. They use Theorems 1 and 2 of `RICH_CIRCLE_1082.md`, which depend in part on a computer, and Ackerman's crossing lemma |
+| Theorem 3 | Written proof. It uses only the crossing lemma on the torus, proved in `RICH_CIRCLE_1082.md` §3 from Ackerman's |
+| Review | A second AI agent redid all the proofs step by step and found no serious errors; its corrections are included. No external person has reviewed the note, and it is not in Lean |
 
 ---
 
-## 1. Contar segmentos iguales
+## 1. Counting equal segments
 
-Sea $k$ el número de distancias y supongamos $k<\lfloor n/2\rfloor$, es decir, $k\le\frac{n-2}2$. Sean $S\subset P$ con $N$ puntos, repartidos en círculos $C_1,\dots,C_c$ de centro $O$, con $O\notin S$. Sean $S_i=S\cap C_i$, $r_i$ el radio de $C_i$, $t_i=|S_i|$ y $t=\max t_i$.
+Let $k$ be the number of distances and suppose $k<\lfloor n/2\rfloor$, that is, $k\le\frac{n-2}2$. Let $S\subset P$ have $N$ points, distributed on circles $C_1,\dots,C_c$ centred at $O$, with $O\notin S$. Let $S_i=S\cap C_i$, $r_i$ the radius of $C_i$, $t_i=|S_i|$ and $t=\max t_i$.
 
-Sea $Q$ el número de cuádruples $(a,b,a',b')\in S^4$ con $a\ne b$, $a'\neq b'$ y $|ab|=|a'b'|$. Hay $N(N-1)$ pares ordenados y $k$ distancias, así que
+Let $Q$ be the number of quadruples $(a,b,a',b')\in S^4$ with $a\ne b$, $a'\neq b'$ and $|ab|=|a'b'|$. There are $N(N-1)$ ordered pairs and $k$ distances, so
 $$Q\ \ge\ \frac{N^2(N-1)^2}{k}\ \ge\ \frac{2N^2(N-1)^2}{n-2}.\tag{1}$$
 
-Acotamos $Q$ por arriba según los círculos $(C_i,C_j,C_{i'},C_{j'})$ de $a,b,a',b'$. El cuádruple de círculos es **degenerado** si $\{r_i,r_j\}=\{r_{i'},r_{j'}\}$.
+We bound $Q$ from above according to the circles $(C_i,C_j,C_{i'},C_{j'})$ of $a,b,a',b'$. The quadruple of circles is **degenerate** if $\{r_i,r_j\}=\{r_{i'},r_{j'}\}$.
 
-**Los degenerados** son $(i,j,i,j)$ y $(i,j,j,i)$. Fijados tres de los cuatro puntos, el cuarto tiene a lo sumo 2 posiciones, porque su distancia a un punto que no es $O$ está fijada. Suman a lo sumo $4\sum_{i,j}t_it_j\min(t_i,t_j)-2\sum t_i^3$. Con $F(u)=\sum_{t_i>u}t_i\le N$ se tiene $\sum_{i,j}t_it_j\min(t_i,t_j)=\int F^2\le N\int F=N\sum t_i^2$. Luego
+**The degenerate ones** are $(i,j,i,j)$ and $(i,j,j,i)$. Once three of the four points are fixed, the fourth has at most 2 positions, because its distance to a point other than $O$ is fixed. They add up to at most $4\sum_{i,j}t_it_j\min(t_i,t_j)-2\sum t_i^3$. With $F(u)=\sum_{t_i>u}t_i\le N$ we have $\sum_{i,j}t_it_j\min(t_i,t_j)=\int F^2\le N\int F=N\sum t_i^2$. Hence
 $$Q_{\deg}\ \le\ 4N\sum t_i^2-2\sum t_i^3\ \le\ 4tN^2.\tag{2}$$
 
-## 2. Anillos concéntricos: los no degenerados
+## 2. Concentric rings: the non-degenerate ones
 
-Con $\{r_i,r_j\}\ne\{r_{i'},r_{j'}\}$ y ángulos $\alpha,\beta,\alpha',\beta'$, la condición $|ab|=|a'b'|$ dice que $(\alpha-\beta,\alpha'-\beta')$ está en una curva $\Gamma:\cos y=A+B\cos x$ con $B>0$ y $(A,B)\ne(0,1)$. Son las curvas de `RICH_CIRCLE_1082.md` §2.
-Es decir, el punto $(\beta,\beta')$ está en la trasladada $\Gamma+(\alpha,\alpha')$. Hay $W=t_jt_{j'}$ puntos y $L=t_it_{i'}$ trasladadas en el toro. Repetimos el dibujo del Lema 2 de aquella nota, con estos puntos en lugar de la rejilla. Cada curva pierde a lo sumo 8 incidencias al pasar a aristas ($8L$ en total). Conservamos la alternativa $27.8\,W$ del lema de cruces, así que no hace falta su condición $L\ge9.7q$. Si $A=0$ se toman las dos gráficas por separado, porque la traslación $(\pi,\pi)$ las intercambia, y si además $B>1$ se cambian los ejes. Resulta:
+With $\{r_i,r_j\}\ne\{r_{i'},r_{j'}\}$ and angles $\alpha,\beta,\alpha',\beta'$, the condition $|ab|=|a'b'|$ says that $(\alpha-\beta,\alpha'-\beta')$ lies on a curve $\Gamma:\cos y=A+B\cos x$ with $B>0$ and $(A,B)\ne(0,1)$. These are the curves of `RICH_CIRCLE_1082.md` §2.
+In other words, the point $(\beta,\beta')$ lies on the translate $\Gamma+(\alpha,\alpha')$. There are $W=t_jt_{j'}$ points and $L=t_it_{i'}$ translates on the torus. We repeat the drawing of Lemma 2 of that note, with these points in place of the grid. Each curve loses at most 8 incidences when passing to edges ($8L$ in total). We keep the alternative $27.8\,W$ of the crossing lemma, so its condition $L\ge9.7q$ is not needed. If $A=0$ the two graphs are taken separately, because the translation $(\pi,\pi)$ swaps them, and if moreover $B>1$ the axes are swapped. The result is:
 
-- si $A\ne0$, las incidencias $I$ cumplen $(I-8L)^3\le232\,(WL)^2$ o $I-8L\le27.8\,W$;
-- si $A=0$, cada una de las dos gráficas cumple $(I_0-L)^3\le58\,(WL)^2$ o $I_0-L\le13.9\,W$.
+- if $A\ne0$, the incidences $I$ satisfy $(I-8L)^3\le232\,(WL)^2$ or $I-8L\le27.8\,W$;
+- if $A=0$, each of the two graphs satisfies $(I_0-L)^3\le58\,(WL)^2$ or $I_0-L\le13.9\,W$.
 
-Como $2\cdot58^{1/3}<7.75$, en los dos casos $I\le7.75\,(WL)^{2/3}+27.8\,W+8\,L$. Sumando sobre los $c^4$ cuádruples, y con $\sum t_i^{2/3}\le c^{1/3}N^{2/3}$ (Hölder),
+Since $2\cdot58^{1/3}<7.75$, in both cases $I\le7.75\,(WL)^{2/3}+27.8\,W+8\,L$. Adding over the $c^4$ quadruples, and with $\sum t_i^{2/3}\le c^{1/3}N^{2/3}$ (Hölder),
 $$Q-Q_{\deg}\ \le\ 7.75\,c^{4/3}N^{8/3}+35.8\,c^2N^2.\tag{3}$$
 
-## 3. Teorema 1
+## 3. Theorem 1
 
-Sea $S=P\setminus\{O\}$, así que $N\in\{n-1,n\}$, y sea $c\le\frac18n^{1/4}$. Si $c=1$, Q1 se cumple por `RICH_CIRCLE_1082.md` §1. Si $c\ge2$, entonces $n\ge65\,536$. Si algún anillo tiene al menos $n/2$ puntos, se aplica el Teorema 2 de aquella nota ($n\ge4\cdot10^4$).
+Let $S=P\setminus\{O\}$, so $N\in\{n-1,n\}$, and let $c\le\frac18n^{1/4}$. If $c=1$, Q1 holds by `RICH_CIRCLE_1082.md` §1. If $c\ge2$, then $n\ge65\,536$. If some ring has at least $n/2$ points, Theorem 2 of that note applies ($n\ge4\cdot10^4$).
 
-Queda el caso $t<n/2$. La función $4x^2-2x^3$ es convexa en $[0,\frac12]$ y vale $\frac34$ en $\frac12$, así que allí $4x^2-2x^3\le\frac32x$. Con $x=t_i/n$, (2) da $Q_{\deg}\le\frac32n^2N$. Dividiendo (1) y (3) por $Nn^2$,
+The case $t<n/2$ remains. The function $4x^2-2x^3$ is convex on $[0,\frac12]$ and equals $\frac34$ at $\frac12$, so there $4x^2-2x^3\le\frac32x$. With $x=t_i/n$, (2) gives $Q_{\deg}\le\frac32n^2N$. Dividing (1) and (3) by $Nn^2$,
 $$\frac{2(n-1)(n-2)}{n^2}\ \le\ \frac32+\frac{7.75}{16}+\frac{35.8}{64\sqrt n}.$$
-Para $n=65\,536$ el lado izquierdo supera al derecho en $0.013$, y la diferencia crece con $n$. Contradicción.
+For $n=65\,536$ the left-hand side exceeds the right-hand side by $0.013$, and the difference grows with $n$. Contradiction.
 
-Para $n\ge10^9$ y $c\le\frac14n^{1/4}$: por el Teorema 1 de aquella nota, $t<\frac52n^{7/8}$, y $Q_{\deg}\le4tN^2$. Queda $\frac{2(n-1)(n-2)}{n^2}\le10n^{-1/8}+\frac{7.75}{4^{4/3}}+\frac{35.8}{16\sqrt n}$, que también falla. $\square$
+For $n\ge10^9$ and $c\le\frac14n^{1/4}$: by Theorem 1 of that note, $t<\frac52n^{7/8}$, and $Q_{\deg}\le4tN^2$. This leaves $\frac{2(n-1)(n-2)}{n^2}\le10n^{-1/8}+\frac{7.75}{4^{4/3}}+\frac{35.8}{16\sqrt n}$, which also fails. $\square$
 
-## 4. Teorema 2
+## 4. Theorem 2
 
-Sea $S$ el conjunto de puntos en los círculos de centro $O$ con al menos $8n^{3/4}$ puntos. Si hay alguno, $n\ge4096$ y $N\ge8n^{3/4}$. Además $c\le N/(8n^{3/4})$ y $t<\frac52n^{7/8}$. Dividiendo por $N^2$,
+Let $S$ be the set of points on the circles centred at $O$ with at least $8n^{3/4}$ points. If there is any, then $n\ge4096$ and $N\ge8n^{3/4}$. Moreover $c\le N/(8n^{3/4})$ and $t<\frac52n^{7/8}$. Dividing by $N^2$,
 $$\frac{2(N-1)^2}{n}\ <\ 10\,n^{7/8}+\frac{7.75}{16}\cdot\frac{N^2}{n}+\frac{35.8}{64}\cdot\frac{N^2}{n^{3/2}}.$$
-Con esos tamaños resulta $1.4\,N^2<10\,n^{15/8}$, y por tanto $N<3n^{15/16}$. $\square$
+With those sizes this gives $1.4\,N^2<10\,n^{15/8}$, and therefore $N<3n^{15/16}$. $\square$
 
-## 5. Teorema 3
+## 5. Theorem 3
 
-Sean $C_1,C_2$ dos círculos no concéntricos con al menos $4n^{3/4}$ puntos de $P$ cada uno. Entonces $n\ge256$. Sea $m=\lceil4n^{3/4}\rceil$, y sean $S_1\subset P\cap C_1$ y $S_2\subset P\cap C_2$ con $m$ puntos cada uno (pueden compartir hasta 2). Sea $Q$ el número de $(a,b,a',b')$ con $a,a'\in S_1$, $b,b'\in S_2$ y $|ab|=|a'b'|$. Contando la distancia $0$ hay a lo sumo $k+1\le\frac n2$ valores, luego
+Let $C_1,C_2$ be two non-concentric circles with at least $4n^{3/4}$ points of $P$ each. Then $n\ge256$. Let $m=\lceil4n^{3/4}\rceil$, and let $S_1\subset P\cap C_1$ and $S_2\subset P\cap C_2$ have $m$ points each (they may share up to 2). Let $Q$ be the number of $(a,b,a',b')$ with $a,a'\in S_1$, $b,b'\in S_2$ and $|ab|=|a'b'|$. Counting the distance $0$ there are at most $k+1\le\frac n2$ values, so
 $$Q\ \ge\ 2m^4/n.\tag{4}$$
 
-Sean $o,\rho$ el centro y el radio de $C_2$. Para $a,a'\in S_1$ sea $\gamma_{a,a'}=\{(b,b')\in C_2\times C_2:|ab|=|a'b'|\}$. Con $b=o+\rho u$, $b'=o+\rho u'$, $p=a-o$ y $p'=a'-o$, es
+Let $o,\rho$ be the centre and the radius of $C_2$. For $a,a'\in S_1$ let $\gamma_{a,a'}=\{(b,b')\in C_2\times C_2:|ab|=|a'b'|\}$. With $b=o+\rho u$, $b'=o+\rho u'$, $p=a-o$ and $p'=a'-o$, it is
 $$p\cdot u-p'\cdot u'=\tfrac1{2\rho}\big(|p|^2-|p'|^2\big).\tag{5}$$
-La curva es **buena** si $p,p'\ne0$ y $|p|\ne|p'|$. Midiendo los ángulos $x$ de $u$ y $y$ de $u'$ desde $p$ y $p'$, es $\cos y=A+B\cos x$ con $B>0$.
+The curve is **good** if $p,p'\ne0$ and $|p|\ne|p'|$. Measuring the angles $x$ of $u$ and $y$ of $u'$ from $p$ and $p'$, it is $\cos y=A+B\cos x$ with $B>0$.
 
-> **Lema 3.** Dos curvas buenas distintas ($(a_1,a_1')\ne(a_2,a_2')$) se cortan en a lo sumo 4 puntos.
+> **Lemma 3.** Two different good curves ($(a_1,a_1')\ne(a_2,a_2')$) meet in at most 4 points.
 
-*Prueba.*
-- *$p_1,p_2$ independientes, y $p_1',p_2'$ también.* Las dos ecuaciones dan $u=Mu'+v$ con $M$ invertible, y $v\ne0$ porque los términos independientes de (5) no son cero. Al recorrer $u'$ el círculo unidad, $u$ recorre una elipse de centro $v\neq0$, que no es el círculo unidad y lo corta en a lo sumo 4 puntos.
-- *$p_2=\lambda p_1$ y $p_2'=\lambda p_1'$ con el mismo $\lambda$.* Restando sale $\lambda^2(|p_1|^2-|p_1'|^2)=\lambda(|p_1|^2-|p_1'|^2)$ si hay algún punto común. Como $\lambda\ne0$, es $\lambda=1$ y las curvas son la misma.
-- *Resto de casos.* Se elimina una de las variables y queda una ecuación lineal no trivial en la otra: a lo sumo 2 valores. Cada uno deja a lo sumo 2 para la primera. $\square$
+*Proof.*
+- *$p_1,p_2$ independent, and $p_1',p_2'$ too.* The two equations give $u=Mu'+v$ with $M$ invertible, and $v\ne0$ because the constant terms of (5) are not zero. As $u'$ runs over the unit circle, $u$ runs over an ellipse with centre $v\neq0$, which is not the unit circle and meets it in at most 4 points.
+- *$p_2=\lambda p_1$ and $p_2'=\lambda p_1'$ with the same $\lambda$.* Subtracting gives $\lambda^2(|p_1|^2-|p_1'|^2)=\lambda(|p_1|^2-|p_1'|^2)$ if there is any common point. Since $\lambda\ne0$, $\lambda=1$ and the curves are the same.
+- *Remaining cases.* One of the variables is eliminated and a non-trivial linear equation in the other remains: at most 2 values. Each leaves at most 2 for the first one. $\square$
 
-**Incidencias malas.** Como $C_1$ no tiene centro $o$, dado $a$ hay a lo sumo 2 puntos $a'$ con $|p'|=|p|$. Así que hay a lo sumo $2m$ curvas malas con $|p|=|p'|\ne0$, a lo sumo $2m$ con exactamente uno de $p,p'$ igual a cero, y quizá la curva $a=a'=o$. Todas esas curvas ($4m$ como mucho) tienen a lo sumo $2m$ puntos cada una, porque fijado $b$ (o $b'$) quedan 2 posiciones para el otro. La última tiene a lo sumo $m^2$. En total son a lo sumo $9m^2$ incidencias.
-La relación $|ab|=|a'b'|$ no cambia al intercambiar los papeles de $C_1$ y $C_2$. Por tanto, los puntos $(b,b')$ malos (definidos igual, con el centro de $C_1$) aportan a lo sumo otras $9m^2$, y por dos puntos buenos distintos pasan a lo sumo 4 curvas.
+**Bad incidences.** Since $C_1$ is not centred at $o$, for a given $a$ there are at most 2 points $a'$ with $|p'|=|p|$. So there are at most $2m$ bad curves with $|p|=|p'|\ne0$, at most $2m$ with exactly one of $p,p'$ equal to zero, and perhaps the curve $a=a'=o$. All of those curves except the last ($4m$ at most) have at most $2m$ points each, because once $b$ (or $b'$) is fixed 2 positions remain for the other. The last one has at most $m^2$. In total there are at most $9m^2$ incidences.
+The relation $|ab|=|a'b'|$ does not change when $C_1$ and $C_2$ swap roles. Therefore the bad points $(b,b')$ (defined in the same way, with the centre of $C_1$) contribute at most another $9m^2$, and at most 4 curves pass through two different good points.
 
-**Incidencias buenas.** Hay a lo sumo $L=m^2$ curvas y $W=m^2$ puntos en el toro. Cada curva es $\cos y=A+B\cos x$ con $A\ne0$ en sus coordenadas, así que tiene a lo sumo 4 puntos especiales y 4 arcos, como en el Lema 2 de `RICH_CIRCLE_1082.md`. Con multiplicidad 4 y a lo sumo $2L^2$ cruces, son a lo sumo $6.15\,(WL)^{2/3}+27.8\,W+8L$.
+**Good incidences.** There are at most $L=m^2$ curves and $W=m^2$ points on the torus. Each curve is $\cos y=A+B\cos x$ with $A\ne0$ in its coordinates, so it has at most 4 special points and 4 arcs, as in Lemma 2 of `RICH_CIRCLE_1082.md`. With multiplicity 4 and at most $2L^2$ crossings, there are at most $6.15\,(WL)^{2/3}+27.8\,W+8L$.
 
-Sumando todo, $Q\le6.15\,m^{8/3}+53.8\,m^2$. Con (4) y $m\ge4n^{3/4}$,
+Adding everything, $Q\le6.15\,m^{8/3}+53.8\,m^2$. With (4) and $m\ge4n^{3/4}$,
 $$12.6\ <\ 2\cdot4^{4/3}\ \le\ \frac{2m^{4/3}}n\ \le\ 6.15+\frac{53.8}{m^{2/3}}\ <\ 7.5,$$
-porque $m\ge256$. Contradicción. $\square$
+because $m\ge256$. Contradiction. $\square$
 
-**Corolario.** El apartado 1 junta los Teoremas 2 y 3. Para el 2, supongamos que $c\le\frac1{16}n^{1/4}$ círculos cubren $P$. Los que tienen al menos $8n^{3/4}$ puntos cubren menos de $3n^{15/16}$, que es a lo sumo $\frac n2$ si $n\ge6^{16}$ ($\approx2.8\cdot10^{12}$). Los demás cubren menos de $8cn^{3/4}\le\frac n2$. No llegan a cubrir los $n$ puntos. $\square$
+**Corollary.** Part 1 combines Theorems 2 and 3. For part 2, suppose that $c\le\frac1{16}n^{1/4}$ circles cover $P$. Those with at least $8n^{3/4}$ points cover fewer than $3n^{15/16}$, which is at most $\frac n2$ if $n\ge6^{16}$ ($\approx2.8\cdot10^{12}$). The others cover fewer than $8cn^{3/4}\le\frac n2$. Together they do not cover the $n$ points. $\square$
 
-## 6. Qué queda para Q1
+## 6. What remains for Q1
 
-Los puntos que quita el Corolario son una fracción despreciable de $n$. Por eso, para demostrar Q1 con $n$ grande **basta** la conjetura siguiente. (Puniru anuncia Q1 para $n$ grande por otro camino, sin revisar y sin un umbral útil.)
+The points removed by the Corollary are a negligible fraction of $n$. So, to prove Q1 for large $n$, the following conjecture is **enough**. (Puniru announces Q1 for large $n$ by another route, unreviewed and without a useful threshold.)
 
-> **Conjetura 4.** Hay $\delta>0$ tal que, si $n$ es grande, no hay tres puntos colineales y ningún círculo tiene $9n^{3/4}$ puntos, entonces hay al menos $(\frac12+\delta)n$ distancias.
+> **Conjecture 4.** There is $\delta>0$ such that, if $n$ is large, no three points are collinear and no circle has $9n^{3/4}$ points, then there are at least $(\frac12+\delta)n$ distances.
 
-Se pone 9 en lugar de 8 porque, al quitar puntos, el conjunto que queda es algo menor que $n$.
+We put 9 instead of 8 because, after removing points, the set that remains is slightly smaller than $n$.
 
-Frente a la Conjetura 5 de [`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md), aquí se supone más sobre los círculos ($9n^{3/4}$ puntos en lugar de $n/3$) y a cambio se pide un margen $\delta$. En las búsquedas de aquella nota ese margen aparece. No está demostrada.
+Compared with Conjecture 5 of [`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md), here more is assumed about the circles ($9n^{3/4}$ points instead of $n/3$) and in exchange a margin $\delta$ is asked for. That margin does appear in the searches of that note. It is not proved.
 
-La mejor cota que conocemos para conjuntos sin tres colineales es del orden de $0.35n$ ([Puniru](https://github.com/Puniru01/erdos-1082-note), sin revisar), y unas $0.39n$ si los puntos se reparten de manera uniforme en un disco o un cuadrado ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md) §5.3), así que lo que falta sigue siendo mucho.
+The best bound we know for sets with no three collinear is of the order of $0.35n$ ([Puniru](https://github.com/Puniru01/erdos-1082-note), unreviewed), and about $0.39n$ if the points are spread uniformly over a disc or a square ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md) §5.3), so what is missing is still a lot.
 
-## 7. Comprobaciones
+## 7. Checks
 
-`python scripts/verify_rings.py` (unos 15 segundos):
+`python scripts/verify_rings.py` (about 5 seconds):
 
-- las desigualdades numéricas de §3, §4 y §5;
-- la cota (2), y la de §2 para cada cuádruple de anillos, en 60 conjuntos en coma flotante. La (2) es casi exacta (los polígonos regulares llegan al 99 %). Para la otra la prueba es débil: no se pasa del 16 % de la cota;
-- el Lema 3 y el recuento de las incidencias malas en parejas de círculos no concéntricos de $\mathbb Z^2$, con enteros. Solo ve los cortes que caen en puntos del retículo, no todos los de las curvas.
+- the numerical inequalities of §3, §4 and §5;
+- the bound (2), and the one of §2 for each quadruple of rings, on 60 sets in floating point. Bound (2) is almost exact (regular polygons reach 99 %). For the other one the test is weak: it never exceeds 16 % of the bound;
+- Lemma 3 and the count of bad incidences on pairs of non-concentric circles of $\mathbb Z^2$, with integers. It only sees the intersections that fall on lattice points, not all those of the curves.
 
-El revisor contó además los cortes en todo el toro para 144 682 pares de curvas buenas de §5, con vectores $p,p'$ enteros pequeños, y nunca salieron más de 4. Los contó por cambios de signo, así que las tangencias no se ven.
+The reviewer also counted the intersections on the whole torus for 144 682 pairs of good curves of §5, with small integer vectors $p,p'$, and there were never more than 4. They were counted by sign changes, so tangencies are not seen.

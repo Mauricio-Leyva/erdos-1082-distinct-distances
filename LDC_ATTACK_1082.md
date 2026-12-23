@@ -1,460 +1,459 @@
-# Ataque al Lema de Defecto Cuadrático (LDC) — Erdős #1082
+# Attack on the Quadratic Defect Lemma (LDC) — Erdős #1082
 
-Fecha: 2026-12-21. Todo dentro de
-`C:\Users\Mauricio\Downloads\mathmining-lab\problems\erdos-1082\`.
-No se modificó `H_BOUND_1082.md` ni `rust/src/bin/min_f.rs`; no se creó repo
-ni se hizo push; no se intentó evadir el anti-bot de HAL.
+Date: 2026-12-21. Everything is inside this repository.
+`H_BOUND_1082.md` and `rust/src/bin/min_f.rs` were not modified; no repo was
+created and no push was made; no attempt was made to evade the HAL anti-bot.
 
-Este documento es aditivo respecto de `LOWER_BOUND_1082.md` §II.1–II.6
-(no se sobrescribe nada de allí). Scripts de verificación:
-- `scripts/stability_audit.py` (identidad, ejemplos, Lemas 1–5 de §II.6);
-- `scripts/ldc_attack_checks.py` (nuevo: constantes condicionales mejoradas,
-  implicaciones de “sin 4 concíclicos”, lema de cuerda corta en arcos,
-  identidad de ejes).
+This document is additive with respect to `LOWER_BOUND_1082.md` §II.1–II.6
+(nothing there is overwritten). Verification scripts:
+- `scripts/stability_audit.py` (identity, examples, Lemmas 1–5 of §II.6);
+- `scripts/ldc_attack_checks.py` (new: improved conditional constants,
+  implications of “no 4 concyclic”, short chord lemma on arcs,
+  axis identity).
 
-## 0. Resumen honesto
+## 0. Honest summary
 
-- **No se obtuvo** una prueba incondicional de
-  \(F(P)\ge \alpha n^2-O(n)\) con \(\alpha>0\).
-- **Tampoco se obtuvo** una prueba completa condicional bajo “sin 4
-  concíclicos” (aunque ahí se reducen mucho los grados; ver §4).
-- **Sí se obtuvieron** mejoras cuantitativas rigurosas de las condiciones
-  suficientes ya existentes (§2–§3) y una reducción exacta del caso sin 4
-  concíclicos a un problema de simetría de direcciones / líneas no-bisectriz
-  (§4). Todo con constantes explícitas verificadas.
-- El **hueco exacto** sigue siendo el Lema de Defecto Cuadrático. Se indican
-  los puntos precisos donde fallan las rutas de arcos, Vesztergombi,
-  reflexiones/mediatrices y el modelo abstracto 3-regular.
+- **We did not obtain** an unconditional proof of
+  \(F(P)\ge \alpha n^2-O(n)\) with \(\alpha>0\).
+- **Nor did we obtain** a complete conditional proof under “no 4
+  concyclic” (although there the degrees are greatly reduced; see §4).
+- **We did obtain** rigorous quantitative improvements of the already existing
+  sufficient conditions (§2–§3) and an exact reduction of the case with no 4
+  concyclic to a problem of symmetry of directions / non-bisector lines
+  (§4). All with explicit verified constants.
+- The **exact gap** is still the Quadratic Defect Lemma. We indicate
+  the precise points where the routes of arcs, Vesztergombi,
+  reflections/perpendicular bisectors and the abstract 3-regular model fail.
 
 ---
 
-## 1. Recordatorio de la reducción exacta
+## 1. Reminder of the exact reduction
 
-Para \(P\) de \(n\) puntos sin tres colineales, con \(d\) distancias,
+For \(P\) with \(n\) points and no three collinear, with \(d\) distances,
 \(r_{p,j}\), \(T=\sum\binom{r_{p,j}}2\), \(D_T=n(n-1)-T\), \(S_r=\sum_{j<d}
-(r_{p,j}-3)(r_{p,j}-4)\), \(S_a=\sum_{p\in H}(a_p-2)(a_p-3)\) y
-\(F=2D_T+S_a+S_r\), se tiene (LOWER_BOUND §II.1)
+(r_{p,j}-3)(r_{p,j}-4)\), \(S_a=\sum_{p\in H}(a_p-2)(a_p-3)\) and
+\(F=2D_T+S_a+S_r\), we have (LOWER_BOUND §II.1)
 \[
 F=4n(3d-n)-8n+4m_\Delta+6h. \tag{1}
 \]
-Si \(d=(\tfrac13+\varepsilon)n\), entonces
+If \(d=(\tfrac13+\varepsilon)n\), then
 \[
 F\le 12\varepsilon n^2+O(n), \tag{2}
 \]
-y \(d\ge(\tfrac13+\alpha/12)n-O(1)\) si \(F\ge\alpha n^2-O(n)\)
-(LOWER_BOUND §II.2). Por tanto **LDC** (algún \(\alpha>0\)) equivale a la
-mejora lineal.
+and \(d\ge(\tfrac13+\alpha/12)n-O(1)\) if \(F\ge\alpha n^2-O(n)\)
+(LOWER_BOUND §II.2). Therefore **LDC** (some \(\alpha>0\)) is equivalent to the
+linear improvement.
 
-También se usarán los cinco lemas incondicionales de LOWER_BOUND §II.6:
-(L1) rigidez de grado 3; (L2) Circle Defect Lemma; (L3) identidad de ejes;
-(L4) lema de arcos para \(R>\Delta/\sqrt3\); (L5) Empty-Slab Lemma.
+We will also use the five unconditional lemmas of LOWER_BOUND §II.6:
+(L1) degree 3 rigidity; (L2) Circle Defect Lemma; (L3) axis identity;
+(L4) arc lemma for \(R>\Delta/\sqrt3\); (L5) Empty-Slab Lemma.
 
 ---
 
-## 2. Teoremas condicionales PROVEN con constantes explícitas
+## 2. PROVEN conditional theorems with explicit constants
 
-Los siguientes resultados son **incondicionales bajo la hipótesis geométrica
-indicada**, no bajo una hipótesis de estabilidad. Se obtienen de (1)–(2) y de
-los lemas de §II.6. Las constantes están verificadas con `Fraction` en
+The following results are **unconditional under the geometric hypothesis
+indicated**, not under a stability hypothesis. They are obtained from (1)–(2) and from
+the lemmas of §II.6. The constants are verified with `Fraction` in
 `scripts/ldc_attack_checks.py`.
 
-### Teorema A (círculo centrado en un punto de P)
+### Theorem A (circle centred at a point of P)
 
-Si existe \(p\in P\) y una distancia \(R\) con \(r_{p,R}\ge c n\), entonces
+If there exist \(p\in P\) and a distance \(R\) with \(r_{p,R}\ge c n\), then
 \[
 F(P)\ge (cn-3)(cn-4)=c^2n^2-O(n).
 \]
-Por tanto
+Therefore
 \[
 d(P)\ge \Big(\frac13+\frac{c^2}{12}\Big)n-O(1).
 \]
-Para superar \(1/3+1/4400\) basta \(c^2/12>1/4400\), es decir
-\(c^2>3/1100\), que se cumple para \(c\ge 0.053\) (pues
-\((53/1000)^2=0.002809>3/1100=0.002727\ldots\); \(0.052\) no basta).
-Esto afina el 0.06 de §II.6.
+To exceed \(1/3+1/4400\) it is enough that \(c^2/12>1/4400\), that is
+\(c^2>3/1100\), which holds for \(c\ge 0.053\) (since
+\((53/1000)^2=0.002809>3/1100=0.002727\ldots\); \(0.052\) is not enough).
+This sharpens the 0.06 of §II.6.
 
-Prueba. La circunferencia centrada en \(p\in P\) de radio \(R\) contiene
-\(r_{p,R}=r\ge cn\) puntos de \(P\). Si \(R=\Delta\) (la distancia máxima),
-su contribución está en \(S_a\): \((r-2)(r-3)\ge(r-3)(r-4)\). Si \(R<\Delta\),
-es una columna no-diametral y contribuye directamente a \(S_r\) con
-\((r-3)(r-4)\). En ambos casos \(F\ge(r-3)(r-4)\ge(cn-3)(cn-4)\). Aplicar
+Proof. The circle centred at \(p\in P\) of radius \(R\) contains
+\(r_{p,R}=r\ge cn\) points of \(P\). If \(R=\Delta\) (the maximum distance),
+its contribution is in \(S_a\): \((r-2)(r-3)\ge(r-3)(r-4)\). If \(R<\Delta\),
+it is a non-diametral column and contributes directly to \(S_r\) with
+\((r-3)(r-4)\). In both cases \(F\ge(r-3)(r-4)\ge(cn-3)(cn-4)\). Apply
 (1)–(2). ∎
 
-### Teorema B (círculo general no centrado en P) *(audit-corregido 2026-12-21)*
+### Theorem B (general circle not centred in P) *(audit-corrected 2026-12-21)*
 
-> **Corrección de auditoría:** La primera versión afirmaba `F ≥ c(2c−1)n² − O(n)`
-> porque supuso por error que una recta `Op` con `O ∉ P` y *un* ápice `p ∈ P`
-> contiene dos puntos de `P`. En realidad, solo los pares con **2** ápices en
-> `P` determinan una recta por `O` con 2 puntos de `P` (`≤ ⌊n/2⌋` rectas). Los
-> pares restantes solo garantizan `≤ 1` ápice (aporte `≥ 1` a `D_T`, no `2`).
-> Por tanto se mantiene la constante original de `LOWER_BOUND_1082.md` §II.6.
+> **Audit correction:** The first version claimed `F ≥ c(2c−1)n² − O(n)`
+> because it assumed by mistake that a line `Op` with `O ∉ P` and *one* apex `p ∈ P`
+> contains two points of `P`. In reality, only the pairs with **2** apexes in
+> `P` determine a line through `O` with 2 points of `P` (`≤ ⌊n/2⌋` lines). The
+> remaining pairs only guarantee `≤ 1` apex (contribution `≥ 1` to `D_T`, not `2`).
+> Therefore the original constant of `LOWER_BOUND_1082.md` §II.6 is kept.
 
-Sea \(C\) una circunferencia con \(|P\cap C|=cn\), \(c>1/2\), y sea \(O\) su
-centro. Si \(O\notin P\), entonces
+Let \(C\) be a circle with \(|P\cap C|=cn\), \(c>1/2\), and let \(O\) be its
+centre. If \(O\notin P\), then
 \[
 F(P)\ge 2D_T\ge c\Big(c-\frac12\Big)n^2-O(n); \tag{3}
 \]
-por tanto
+therefore
 \[
 d(P)\ge \Big(\frac13+\frac{c(c-1/2)}{12}\Big)n-O(1).
 \]
-Para superar \(1/3+1/4400\) basta \(c(c-1/2)>3/1100\), que se cumple para
-\(c\ge 0.506\) (pues \(0.506\cdot0.006=0.003036>3/1100=0.002727\ldots\);
-\(0.505\) da \(0.002525<3/1100\)).
+To exceed \(1/3+1/4400\) it is enough that \(c(c-1/2)>3/1100\), which holds for
+\(c\ge 0.506\) (since \(0.506\cdot0.006=0.003036>3/1100=0.002727\ldots\);
+\(0.505\) gives \(0.002525<3/1100\)).
 
-Prueba. Sea \(Q=P\cap C\), \(|Q|=cn\). Para cada par \(\{u,v\}\subset Q\), su
-mediatriz \(L_{uv}\) pasa por \(O\). Si \(\{u,v\}\) tiene **2 ápices**
-\(p,q\in P\), entonces \(L_{uv}=\overline{pq}\) contiene \(O\) y dos puntos de
-\(P\). Como no hay tres colineales, los pares \(\{p,q\}\) sobre rectas por
-\(O\) son disjuntos, así que hay a lo sumo \(\lfloor n/2\rfloor\) tales
-rectas. Cada una biseca a lo sumo \(\lfloor cn/2\rfloor\) pares de \(Q\). Luego
-el número total de pares de \(Q\) con **2 ápices** en \(P\) es a lo sumo
+Proof. Let \(Q=P\cap C\), \(|Q|=cn\). For each pair \(\{u,v\}\subset Q\), its
+perpendicular bisector \(L_{uv}\) passes through \(O\). If \(\{u,v\}\) has **2 apexes**
+\(p,q\in P\), then \(L_{uv}=\overline{pq}\) contains \(O\) and two points of
+\(P\). Since no three are collinear, the pairs \(\{p,q\}\) on lines through
+\(O\) are disjoint, so there are at most \(\lfloor n/2\rfloor\) such
+lines. Each one bisects at most \(\lfloor cn/2\rfloor\) pairs of \(Q\). Hence
+the total number of pairs of \(Q\) with **2 apexes** in \(P\) is at most
 \[
 \frac n2\cdot\frac{cn}{2}=\frac{c}{4}n^2.
 \]
-Así, el número \(B_{\mathrm{bad}}(Q)\) de pares de \(Q\) con **\(\le1\) ápice**
-en \(P\) cumple
+Thus the number \(B_{\mathrm{bad}}(Q)\) of pairs of \(Q\) with **\(\le1\) apex**
+in \(P\) satisfies
 \[
 B_{\mathrm{bad}}(Q)\ge \binom{cn}{2}-\frac c4n^2
 =\frac{c(2c-1)}4n^2-O(n).
 \]
-Cada par con \(\le1\) ápice aporta al menos \(1\) a \(D_T\), luego
-\(D_T\ge B_{\mathrm{bad}}(Q)\ge \frac{c(2c-1)}4n^2-O(n)\), y
+Each pair with \(\le1\) apex contributes at least \(1\) to \(D_T\), hence
+\(D_T\ge B_{\mathrm{bad}}(Q)\ge \frac{c(2c-1)}4n^2-O(n)\), and
 \(F\ge2D_T\ge c(c-1/2)n^2-O(n)\). ∎
 
-*(Nota: si se quisiera acotar \(B_0\), las rectas por \(O\) con **1** punto de
-\(P\) pueden ser hasta \(n\), cubriendo hasta \(n\cdot cn/2=(c/2)n^2\ge\binom{cn}{2}\)
-pares, por lo que ese conteo solo no da \(B_0>0\).)*
+*(Note: if one wanted to bound \(B_0\), the lines through \(O\) with **1** point of
+\(P\) can be as many as \(n\), covering up to \(n\cdot cn/2=(c/2)n^2\ge\binom{cn}{2}\)
+pairs, so that count alone does not give \(B_0>0\).)*
 
-### Teorema C (Empty-Slab)
+### Theorem C (Empty-Slab)
 
-Si \(P=A\sqcup B\) con \(A\subset \overline{B(a,r_A)}\),
-\(B\subset\overline{B(b,r_B)}\) y \(|a-b|>3(r_A+r_B)\) (o
-\(>2(r_A+r_B)\) si \(r_A=r_B\)), entonces
+If \(P=A\sqcup B\) with \(A\subset \overline{B(a,r_A)}\),
+\(B\subset\overline{B(b,r_B)}\) and \(|a-b|>3(r_A+r_B)\) (or
+\(>2(r_A+r_B)\) if \(r_A=r_B\)), then
 \[
 F(P)\ge 2D_T\ge 4|A||B|,
 \]
-luego
+hence
 \[
 d(P)\ge \Big(\frac13+\frac{|A||B|}{3n^2}\Big)n-O(1).
 \]
-En particular, si \(|A||B|\ge 3n^2/1100\) se supera \(1/3+1/4400\); para
-\(|A|=|B|=n/2\) se obtiene \(c\ge1/12\).
+In particular, if \(|A||B|\ge 3n^2/1100\) then \(1/3+1/4400\) is exceeded; for
+\(|A|=|B|=n/2\) one obtains \(c\ge1/12\).
 
-Es el lema (L5) de §II.6, incluido aquí para constancia; la cota sobre \(c\)
-es la consecuencia inmediata de \(\alpha=4|A||B|/n^2\) y \(c=\alpha/12\).
+This is lemma (L5) of §II.6, included here for the record; the bound on \(c\)
+is the immediate consequence of \(\alpha=4|A||B|/n^2\) and \(c=\alpha/12\).
 
 ---
 
-## 3. Verificación de las identidades usadas
+## 3. Verification of the identities used
 
-`scripts/ldc_attack_checks.py` comprueba exactamente:
-- Las constantes de los Teoremas A–C con fracciones racionales
+`scripts/ldc_attack_checks.py` checks exactly:
+- The constants of Theorems A–C with rational fractions
   (\(0.053^2>3/1100\), \(0.506(0.506-1/2)>3/1100\), etc.).
-- \((r-3)^2=(r-3)(r-4)+(r-3)\) y
+- \((r-3)^2=(r-3)(r-4)+(r-3)\) and
   \(\sum_{p,j<d}(r_{p,j}-3)=n(n-3d+2)-2m_\Delta\).
-- Que dos pares simétricos respecto de una recta, salvo colinealidad,
-  yacen en una misma circunferencia (álgebra exacta con racionales).
-- La identidad \(N_0=B_{\rm bad}\) cuando \(k_L\in\{0,1\}\).
-- El lema de cuerda corta de §5.
+- That two pairs symmetric with respect to a line, except for collinearity,
+  lie on the same circle (exact algebra with rationals).
+- The identity \(N_0=B_{\rm bad}\) when \(k_L\in\{0,1\}\).
+- The short chord lemma of §5.
 
 ---
 
-## 4. Ruta 1: hipótesis adicional “sin 4 concíclicos”
+## 4. Route 1: additional hypothesis “no 4 concyclic”
 
-Supongamos ahora que \(P\) no tiene 3 colineales **ni 4 concíclicos**.
+Suppose now that \(P\) has no 3 collinear **and no 4 concyclic**.
 
-### 4.1 Lo que se gana (PROVEN)
+### 4.1 What is gained (PROVEN)
 
-1. **Grados acotados:** todo círculo centrado en \(p\in P\) contiene a lo sumo
-   3 puntos de \(P\) (4 serían concíclicos), así que
+1. **Bounded degrees:** every circle centred at \(p\in P\) contains at most
+   3 points of \(P\) (4 would be concyclic), so
    \[
-   r_{p,j}\le 3\quad\text{para todo }p,j.
+   r_{p,j}\le 3\quad\text{for all }p,j.
    \]
-   En particular \(S_r=\sum_{j<d}\sum_p (3-r_{p,j})(4-r_{p,j})\).
-2. **Líneas bisectriz:** para una recta \(L\) determinada por dos puntos de
-   \(P\), sea \(k_L\) el número de pares de \(P\) cuya mediatriz es \(L\). Si
-   \(k_L\ge2\), hay dos pares \(\{u,v\}\), \(\{u',v'\}\) simétricos respecto de
-   \(L\); los cuatro puntos son concíclicos (o colineales si las dos cuerdas
-   están en la misma perpendicular), contradicción. Por tanto
+   In particular \(S_r=\sum_{j<d}\sum_p (3-r_{p,j})(4-r_{p,j})\).
+2. **Bisector lines:** for a line \(L\) determined by two points of
+   \(P\), let \(k_L\) be the number of pairs of \(P\) whose perpendicular bisector is \(L\). If
+   \(k_L\ge2\), there are two pairs \(\{u,v\}\), \(\{u',v'\}\) symmetric with respect to
+   \(L\); the four points are concyclic (or collinear if the two chords
+   are on the same perpendicular), a contradiction. Therefore
    \[
-   k_L\in\{0,1\}\quad\text{para toda }L.
+   k_L\in\{0,1\}\quad\text{for all }L.
    \]
-3. **Identidad de ejes:** con \(N_0=\#\{L:k_L=0\}\) y
-   \(B_{\rm bad}=\#\{\text{pares base con }<2\text{ ápices}\}\),
+3. **Axis identity:** with \(N_0=\#\{L:k_L=0\}\) and
+   \(B_{\rm bad}=\#\{\text{base pairs with }<2\text{ apexes}\}\),
    \[
    \sum_{L:k_L\ge2}(k_L-1)=N_0-B_{\rm bad}
    \]
-   se reduce a \(N_0=B_{\rm bad}\); equivalentemente, el mapa
-   “par base con 2 ápices \(\mapsto\) recta por sus dos ápices” es una
-   biyección sobre las líneas con \(k_L=1\), y las líneas no-bisectriz son
-   exactamente tantas como los pares con menos de 2 ápices.
-4. **La cadena de LDC se mantiene:** si \(F\le12\varepsilon n^2+O(n)\)
-   entonces \(B_{\rm bad}=O(\varepsilon n^2)\) y
+   reduces to \(N_0=B_{\rm bad}\); equivalently, the map
+   “base pair with 2 apexes \(\mapsto\) line through its two apexes” is a
+   bijection onto the lines with \(k_L=1\), and the non-bisector lines are
+   exactly as many as the pairs with fewer than 2 apexes.
+4. **The LDC chain still holds:** if \(F\le12\varepsilon n^2+O(n)\)
+   then \(B_{\rm bad}=O(\varepsilon n^2)\) and
    \[
-   \#\{L\text{ determinada por }P:\ L\text{ NO es mediatriz de ningún par}\}
+   \#\{L\text{ determined by }P:\ L\text{ is NOT the bisector of any pair}\}
    =O(\varepsilon n^2).
    \]
 
-### 4.2 Por qué esto NO basta (FAILED)
+### 4.2 Why this is NOT enough (FAILED)
 
-El modelo abstracto 3-regular de \(K_n\) con \((n-1)/3\) colores y 2 ápices
-por par satisface \(r_{p,j}=3\) y puede etiquetarse de modo que cada par base
-tenga una mediatriz “abstracta” distinta (\(k_L=1\)); por tanto las
-restricciones \(r\le3\) y \(k_L\in\{0,1\}\) **no excluyen el modelo
-abstracto**. Se necesita usar que las mediatrices son rectas euclidianas
-reales.
+The abstract 3-regular model of \(K_n\) with \((n-1)/3\) colours and 2 apexes
+per pair satisfies \(r_{p,j}=3\) and can be labelled so that each base pair
+has a distinct “abstract” bisector (\(k_L=1\)); therefore the
+constraints \(r\le3\) and \(k_L\in\{0,1\}\) **do not exclude the abstract
+model**. One needs to use that the bisectors are real Euclidean
+lines.
 
-La única consecuencia geométrica inmediata que se obtiene de \(k_L\in\{0,1\}\)
-es:
+The only immediate geometric consequence obtained from \(k_L\in\{0,1\}\)
+is:
 
-> Si \(F=o(n^2)\) (sin 4 concíclicos), entonces el multiconjunto de
-> **direcciones** de las \(\binom n2\) rectas determinadas por \(P\) es
-> casi invariante por rotación de \(90^\circ\): cada par (base) de dirección
-> \(\theta\) con 2 ápices produce una recta (la mediatriz) de dirección
-> \(\theta+\pi/2\), y \(k_L\le1\) hace que el mapeo sea casi inyectivo y
-> casi sobreyectivo salvo \(O(\varepsilon n^2)\) excepciones.
+> If \(F=o(n^2)\) (with no 4 concyclic), then the multiset of
+> **directions** of the \(\binom n2\) lines determined by \(P\) is
+> almost invariant under rotation by \(90^\circ\): each (base) pair of direction
+> \(\theta\) with 2 apexes produces a line (the bisector) of direction
+> \(\theta+\pi/2\), and \(k_L\le1\) makes the map almost injective and
+> almost surjective except for \(O(\varepsilon n^2)\) exceptions.
 
-Formalmente: si \(n_\theta\) es el número de pares de \(P\) con dirección
-\(\theta\) (igual al número de líneas de dirección \(\theta\), pues no hay
-tres colineales), entonces \(n_\theta-n_{\theta+\pi/2}\le B_{\rm bad}(\theta)\)
-y, como \(\sum_\theta (n_\theta-n_{\theta+\pi/2})=0\),
+Formally: if \(n_\theta\) is the number of pairs of \(P\) with direction
+\(\theta\) (equal to the number of lines of direction \(\theta\), since no
+three are collinear), then \(n_\theta-n_{\theta+\pi/2}\le B_{\rm bad}(\theta)\)
+and, since \(\sum_\theta (n_\theta-n_{\theta+\pi/2})=0\),
 \[
 \sum_{\theta}\bigl|n_\theta-n_{\theta+\pi/2}\bigr|\le 2B_{\rm bad}\le 2D_T\le 12\varepsilon n^2+O(n).
 \]
-No se encontró ningún teorema geométrico elemental que impida que un conjunto
-sin 3 colineales y sin 4 concíclicos tenga su distribución de direcciones casi
-invariante por \(90^\circ\), con excepción de \(O(\varepsilon n^2)\) pares.
-Ejemplos con simetría exacta de direcciones con `col=0, conc=0` **sí existen**:
-ver la actualización §10 y `A90_ANALYSIS_1082.md` (n=5 y n=8 con \(A_{90}=0\);
-familias infinitas con \(A_{90}\approx(7/32)n^2< n^2/4\)). Por tanto la
-proximidad a la simetría de direcciones **no** fuerza por sí sola 4 puntos
-concíclicos; el intento de probar \(A_{90}\ge c n^2\) incondicional bajo
-“sin 4 concíclicos” es falso. **Este es el punto donde la ruta condicional se
-detiene.**
+No elementary geometric theorem was found that prevents a set
+with no 3 collinear and no 4 concyclic from having its distribution of directions almost
+invariant under \(90^\circ\), with the exception of \(O(\varepsilon n^2)\) pairs.
+Examples with exact symmetry of directions with `col=0, conc=0` **do exist**:
+see the update in §10 and `A90_ANALYSIS_1082.md` (n=5 and n=8 with \(A_{90}=0\);
+infinite families with \(A_{90}\approx(7/32)n^2< n^2/4\)). Therefore
+closeness to symmetry of directions does **not** by itself force 4 concyclic
+points; the attempt to prove \(A_{90}\ge c n^2\) unconditionally under
+“no 4 concyclic” is false. **This is the point where the conditional route
+stops.**
 
-Tampoco se obtuvo una cota inferior elemental de \(N_0\) (o de la asimetría
-de direcciones) del orden \(c n^2\): las únicas líneas que se ve
-inmediatamente que no son mediatriz son las \(h\le n\) aristas del casco
-convexo.
+Nor was an elementary lower bound obtained for \(N_0\) (or for the asymmetry
+of directions) of order \(c n^2\): the only lines that are immediately
+seen not to be bisectors are the \(h\le n\) edges of the convex
+hull.
 
 ---
 
-## 5. Ruta 2: arcos grandes, cuerdas cortas y conteo (parcial PROVEN, no cierra)
+## 5. Route 2: large arcs, short chords and counting (partial PROVEN, does not close)
 
-Del lema (L4) de §II.6: si \(R=\ell_j>\Delta/\sqrt3\) y \(r_{p,j}\ge3\)
-(con \(p\in P\), tres vecinos en el círculo \(C(p,R)\)), entonces los vecinos
-están en un arco abierto de ángulo \(<2\pi/3\) (porque si no, dos de ellos
-tendrían ángulo central \(\ge2\pi/3\) y distancia \(\ge\sqrt3R>\Delta\)).
+From lemma (L4) of §II.6: if \(R=\ell_j>\Delta/\sqrt3\) and \(r_{p,j}\ge3\)
+(with \(p\in P\), three neighbours on the circle \(C(p,R)\)), then the neighbours
+are in an open arc of angle \(<2\pi/3\) (because otherwise two of them
+would have central angle \(\ge2\pi/3\) and distance \(\ge\sqrt3R>\Delta\)).
 
-**Lema de cuerda corta (PROVEN).** Tres puntos en un círculo de radio \(R\)
-contenidos en un arco de ángulo \(<2\pi/3\) tienen una pareja cuya distancia
-es \(<R\).
+**Short chord lemma (PROVEN).** Three points on a circle of radius \(R\)
+contained in an arc of angle \(<2\pi/3\) have a pair whose distance
+is \(<R\).
 
-Prueba. Sean \(g_1,g_2\) los dos huecos angulares interiores entre los tres
-puntos ordenados en el arco; \(g_1+g_2<2\pi/3\), luego
-\(\min(g_1,g_2)<\pi/3\). La cuerda correspondiente mide
+Proof. Let \(g_1,g_2\) be the two interior angular gaps between the three
+points ordered on the arc; \(g_1+g_2<2\pi/3\), hence
+\(\min(g_1,g_2)<\pi/3\). The corresponding chord has length
 \(2R\sin(\min(g_1,g_2)/2)<2R\sin(\pi/6)=R\). ∎
 
-Consecuencia: cada entrada buena \((p,j)\) con \(R>\Delta/\sqrt3\) y
-\(r_{p,j}=3\) produce al menos una pareja \(\{q,r\}\subset N_j(p)\) con
-\(\ell(q,r)<R\). Pero esto **no contradice nada**: el número de entradas
-buenas grandes es a lo sumo el número total de entradas
-\(n(d-1)\approx n^2/3\), y cada pareja de \(P\) admite a lo sumo 2 ápices;
-de hecho
+Consequence: each good entry \((p,j)\) with \(R>\Delta/\sqrt3\) and
+\(r_{p,j}=3\) produces at least one pair \(\{q,r\}\subset N_j(p)\) with
+\(\ell(q,r)<R\). But this **contradicts nothing**: the number of large good
+entries is at most the total number of entries
+\(n(d-1)\approx n^2/3\), and each pair of \(P\) admits at most 2 apexes;
+in fact
 \[
 \#\{(p,j):r_{p,j}=3\}\cdot 1 \le 2\binom n2=n(n-1)
 \]
-es holgado (aprox. \(n^2/3\) frente a \(n^2\)). Para que esta ruta cerrara
-habría que demostrar además que una fracción positiva de las parejas
-cortas \(\{q,r\}\) se repite demasiado o que los radios \(R\) no pueden
-encadenarse; no se encontró ningún argumento de este tipo.
+is slack (approx. \(n^2/3\) against \(n^2\)). For this route to close
+one would also have to prove that a positive fraction of the short
+pairs \(\{q,r\}\) is repeated too often or that the radii \(R\) cannot
+be chained; no argument of this type was found.
 
-Además, si \(\ell_{d-1}\le\Delta/\sqrt3\), todas las distancias no
-diametrales son cortas y (L4) no aplica a ninguna; no hay contradicción con
-los lemas de conteo (el grafo de la distancia segunda podría ser disperso,
-con contribución \(O(n)\) a \(S_r\)).
+Moreover, if \(\ell_{d-1}\le\Delta/\sqrt3\), all the non-diametral
+distances are short and (L4) applies to none of them; there is no contradiction with
+the counting lemmas (the second-distance graph could be sparse,
+with contribution \(O(n)\) to \(S_r\)).
 
 ---
 
-## 6. Ruta 3: Vesztergombi / segunda distancia (FAILED cuantitativamente)
+## 6. Route 3: Vesztergombi / second distance (FAILED quantitatively)
 
-El lema estructural del 2-core del grafo de la segunda distancia
-(Vesztergombi 1987, literatura externa; no reproducido aquí) sólo controla
-la columna \(j=d-1\). Para LDC se necesita una cota inferior de
+The structural lemma on the 2-core of the second-distance graph
+(Vesztergombi 1987, external literature; not reproduced here) only controls
+the column \(j=d-1\). For LDC one needs a lower bound for
 \[
 S_r=\sum_{j=1}^{d-1}\sum_p(r_{p,j}-3)(r_{p,j}-4)\ge\alpha n^2.
 \]
-Una sola columna puede contribuir \(O(n)\) aunque sea totalmente patológica:
-por ejemplo la columna segunda con todos los \(r_{p,d-1}=0\) aporta
-\(12n=O(n)\), que es despreciable frente a \(12\varepsilon n^2\). Con
-estabilidad, una fracción \(1-O(\varepsilon)\) de las \(d-1\approx n/3\)
-columnas es buena, pero la segunda distancia puede ser una de las
-\(O(\varepsilon n)\) columnas malas; no hay teorema estructural para una
-columna buena de rango arbitrario. El ejemplo “polígono regular impar +
-centro” (LOWER_BOUND §II.4(a)) muestra que el defecto cuadrático \(F\sim2n^2\)
-puede venir repartido en columnas de rango medio/bajo, no en la segunda.
+A single column can contribute \(O(n)\) even if it is totally pathological:
+for example the second column with all \(r_{p,d-1}=0\) contributes
+\(12n=O(n)\), which is negligible against \(12\varepsilon n^2\). With
+stability, a fraction \(1-O(\varepsilon)\) of the \(d-1\approx n/3\)
+columns is good, but the second distance can be one of the
+\(O(\varepsilon n)\) bad columns; there is no structural theorem for a
+good column of arbitrary rank. The example “odd regular polygon +
+centre” (LOWER_BOUND §II.4(a)) shows that the quadratic defect \(F\sim2n^2\)
+can come spread over columns of middle/low rank, not in the second one.
 
-**Conclusión:** la ruta Vesztergombi no da \(\alpha n^2\).
+**Conclusion:** the Vesztergombi route does not give \(\alpha n^2\).
 
 ---
 
-## 7. Ruta 4: reflexiones, cometas/rombos, simetría de direcciones (FAILED)
+## 7. Route 4: reflections, kites/rhombi, symmetry of directions (FAILED)
 
-Ya se resumió en §4.2. Añadimos la forma exacta de la identidad de ejes
+This was already summarised in §4.2. We add the exact form of the axis identity
 (PROVEN):
 \[
-\sum_{L: k_L\ge2}(k_L-1)=N_0-B_{\rm bad}. \tag{eje}
+\sum_{L: k_L\ge2}(k_L-1)=N_0-B_{\rm bad}. \tag{axis}
 \]
-Sin “sin 4 concíclicos” no se puede poner \(k_L\le1\): las colisiones
-\(k_L\ge2\) pueden compensar \(N_0-B_{\rm bad}\). H8 tiene \(T=n(n-1)\),
-\(D_T=0\), \(B_{\rm bad}=0\), y realiza colisiones mediante sus 8 ejes de
-simetría (con 4 puntos concíclicos en los cuadrados). Por tanto cualquier
-prueba general debe controlar simultáneamente \(N_0\), las colisiones
-\(k_L\ge2\) y los 4-puntos concíclicos; no se encontró una desigualdad
-cuadrática de ese tipo.
+Without “no 4 concyclic” one cannot put \(k_L\le1\): the collisions
+\(k_L\ge2\) can compensate \(N_0-B_{\rm bad}\). H8 has \(T=n(n-1)\),
+\(D_T=0\), \(B_{\rm bad}=0\), and realises collisions through its 8 axes of
+symmetry (with 4 concyclic points in the squares). Therefore any
+general proof must control simultaneously \(N_0\), the collisions
+\(k_L\ge2\) and the concyclic 4-point sets; no quadratic inequality
+of that type was found.
 
 ---
 
-## 8. Veredicto y hueco exacto
+## 8. Verdict and exact gap
 
-| Ruta | Estado | Qué falta exactamente |
+| Route | Status | What exactly is missing |
 |---|---|---|
-| Teorema A (círculo centrado, \(r\ge cn\)) | **PROVEN condicional** | Tener \(r_{p,j}\ge0.053n\) |
-| Teorema B (círculo general, \(|P\cap C|\ge cn\), \(O\notin P\)) | **PROVEN condicional** (\(c\ge0.506\), audit-corregido) | Tener tal círculo |
-| Teorema C (Empty-Slab) | **PROVEN condicional** | Tener separación \(>3(r_A+r_B)\) |
-| Sin 4 concíclicos | **FAILED** (reducción exacta) | Probar \(N_0\) o asimetría de direcciones \(\ge cn^2\) |
-| Arcos grandes / cuerdas cortas | **parcial PROVEN, FAILED** | El conteo \(n^2/3\le n^2\) no ajusta |
-| Vesztergombi 2ª distancia | **FAILED** | Sólo controla una columna |
-| Reflexiones / ejes | **reducción exacta, FAILED** | Colisiones \(k_L\ge2\) no controladas |
+| Theorem A (centred circle, \(r\ge cn\)) | **conditional PROVEN** | Having \(r_{p,j}\ge0.053n\) |
+| Theorem B (general circle, \(|P\cap C|\ge cn\), \(O\notin P\)) | **conditional PROVEN** (\(c\ge0.506\), audit-corrected) | Having such a circle |
+| Theorem C (Empty-Slab) | **conditional PROVEN** | Having separation \(>3(r_A+r_B)\) |
+| No 4 concyclic | **FAILED** (exact reduction) | Proving \(N_0\) or asymmetry of directions \(\ge cn^2\) |
+| Large arcs / short chords | **partial PROVEN, FAILED** | The count \(n^2/3\le n^2\) is not tight |
+| Vesztergombi 2nd distance | **FAILED** | It only controls one column |
+| Reflections / axes | **exact reduction, FAILED** | Collisions \(k_L\ge2\) not controlled |
 
-**No se obtuvo \(\alpha>0\) incondicional ni condicional bajo “sin 4
-concíclicos”.** Las únicas constantes positivas probadas son las
-condicionales de los Teoremas A–C. El Lema de Defecto Cuadrático
+**No \(\alpha>0\) was obtained, either unconditionally or conditionally under “no 4
+concyclic”.** The only positive constants proved are the
+conditional ones of Theorems A–C. The Quadratic Defect Lemma
 \[
 F(P)\ge\alpha n^2-O(n)
 \]
-sigue siendo el hueco exacto; la geometría euclidiana usada hasta ahora
-(mediatrices, círculos, arcos, convexidad, lema del diámetro) no alcanza a
-excluir el modelo abstracto 3-regular.
+is still the exact gap; the Euclidean geometry used so far
+(perpendicular bisectors, circles, arcs, convexity, diameter lemma) does not suffice to
+exclude the abstract 3-regular model.
 
 ---
 
-## 9. Puntos débiles a auditar primero
+## 9. Weak points to audit first
 
-1. El Teorema B usa que las rectas por \(O\) con \(\ge2\) puntos de \(P\)
-   contienen exactamente2 y son disjuntas; esto usa no3colineal y \(O\notin P\).
-   Verificar que \(O\) no puede ser un punto de \(P\) en la aplicación (si
-   \(O\in P\), aplicar Teorema A en su lugar).
-2. En el Teorema B, “pares de Q con al menos un ápice” se acota por el número
-   de incidencias recta-par; una pareja con2 ápices se cuenta dos veces, lo
-   que sólo hace más fuerte la cota (la cota superior de incidencias sigue
-   siendo válida).
-3. El caso “sin 4 concíclicos” usa que dos pares simétricos respecto de una
-   misma recta son concíclicos salvo que los cuatro sean colineales; esto se
-   verificó algebraicamente en `ldc_attack_checks.py`, pero la reducción a
-   asimetría de direcciones es sólo una reformulación, no una prueba.
-4. Las condiciones de los Teoremas A–C son fuertes y no se derivan de la
-   estabilidad de LDC con las herramientas actuales; cualquier uso
-   incondicional requeriría probar primero que alguna de esas configuraciones
-   existe.
+1. Theorem B uses that the lines through \(O\) with \(\ge2\) points of \(P\)
+   contain exactly 2 and are disjoint; this uses no 3 collinear and \(O\notin P\).
+   Verify that \(O\) cannot be a point of \(P\) in the application (if
+   \(O\in P\), apply Theorem A instead).
+2. In Theorem B, “pairs of Q with at least one apex” is bounded by the number
+   of line-pair incidences; a pair with 2 apexes is counted twice, which
+   only makes the bound stronger (the upper bound on incidences is
+   still valid).
+3. The case “no 4 concyclic” uses that two pairs symmetric with respect to the
+   same line are concyclic unless all four are collinear; this was
+   verified algebraically in `ldc_attack_checks.py`, but the reduction to
+   asymmetry of directions is only a reformulation, not a proof.
+4. The conditions of Theorems A–C are strong and do not follow from the
+   stability of LDC with the current tools; any unconditional
+   use would require first proving that one of those configurations
+   exists.
 
 ---
 
-## 10. Prueba exploratoria de asimetría de direcciones a \(90^\circ\) (2026-12-21)
+## 10. Exploratory test of asymmetry of directions at \(90^\circ\) (2026-12-21)
 
-Verificada en `scripts/dir_asym_test.py` (`ALL 90-DEG DIRECTION ASYMMETRY CHECKS PASSED.`).
-Sea \(A_{90}(P) := \sum_\theta |n_\theta - n_{\theta+\pi/2}|\). Bajo “sin 3 colineales y sin 4 concíclicos” se cumple \(A_{90}(P) \le 2B_{\rm bad} \le 2D_T \le 12\varepsilon n^2 + O(n)\).
+Verified in `scripts/dir_asym_test.py` (`ALL 90-DEG DIRECTION ASYMMETRY CHECKS PASSED.`).
+Let \(A_{90}(P) := \sum_\theta |n_\theta - n_{\theta+\pi/2}|\). Under “no 3 collinear and no 4 concyclic” we have \(A_{90}(P) \le 2B_{\rm bad} \le 2D_T \le 12\varepsilon n^2 + O(n)\).
 
-Familias explícitas sin 3 colineales y sin 4 concíclicos:
-- **`ortho4` (\(n=4\), sistema ortocéntrico):** `col=0, conc=0`, **`A_90 = 0`** exacto (los 6 pares se emparejan a \(90^\circ\)), pero **`D_T = 12` (\(T = 0\))**.
-- **2 copias trasladadas y rotadas \(S \cup (iS + v)\):** `col=0, conc=0`, `A_90 / n² = 0.5000`.
-- **4 copias escaladas \(S \cup (\lambda i S) \cup (-\lambda^2 S) \cup (-\lambda^3 i S)\) (`n = 4m`, \(\lambda = 1.37\)):** `col=0, conc=0`, **`A_90 / n² = 1/4 = 0.2500` exacto** (`A_90 = 4m²` para `m = 2, 4, 6`), y **`D_T / n² = 0.875, 0.9375, 0.9583 → 1`**. (Exige \(\lambda \neq 1\) para evitar 4 concíclicos; si las 4 razones cierran el ciclo, \(\lambda^4 = 1 \Rightarrow \lambda = 1\).)
-- **Espiral logarítmica de 1 vuelta \(z_k = \lambda^k e^{i\pi k/(2M)}\) (`k=0..4M-1`):** `col=0, conc=0`, **`A_90 / n² → 1/4`** (`0.2778 → 0.2569` para `M = 3..6`), y **`D_T / n² → 1`**. *(2 vueltas rompe `no 3 col`: `z_k, z_{k+2M}, z_{k+4M}` son colineales con el origen.)*
+Explicit families with no 3 collinear and no 4 concyclic:
+- **`ortho4` (\(n=4\), orthocentric system):** `col=0, conc=0`, exact **`A_90 = 0`** (the 6 pairs are matched at \(90^\circ\)), but **`D_T = 12` (\(T = 0\))**.
+- **2 translated and rotated copies \(S \cup (iS + v)\):** `col=0, conc=0`, `A_90 / n² = 0.5000`.
+- **4 scaled copies \(S \cup (\lambda i S) \cup (-\lambda^2 S) \cup (-\lambda^3 i S)\) (`n = 4m`, \(\lambda = 1.37\)):** `col=0, conc=0`, exact **`A_90 / n² = 1/4 = 0.2500`** (`A_90 = 4m²` for `m = 2, 4, 6`), and **`D_T / n² = 0.875, 0.9375, 0.9583 → 1`**. (It requires \(\lambda \neq 1\) to avoid 4 concyclic; if the 4 ratios close the cycle, \(\lambda^4 = 1 \Rightarrow \lambda = 1\).)
+- **Logarithmic spiral of 1 turn \(z_k = \lambda^k e^{i\pi k/(2M)}\) (`k=0..4M-1`):** `col=0, conc=0`, **`A_90 / n² → 1/4`** (`0.2778 → 0.2569` for `M = 3..6`), and **`D_T / n² → 1`**. *(2 turns break `no 3 col`: `z_k, z_{k+2M}, z_{k+4M}` are collinear with the origin.)*
 
-**Conclusión (histórica; corregida por la actualización siguiente):**
-1. Ninguna cota `A_90(P) ≥ c n²` puede superar **`c = 1/4`** (incluso con `no 3 col, no 4 conc`).
-2. **NO** encontramos ningún ejemplo con `n ≥ 5`, `col=0, conc=0` y `A_90 < 0.25 n²`. Si se probara `A_90(P) ≥ c n²` para todo `n ≥ 5` (bajo `no 4 conc`), daría `d ≥ (1/3 + c/12)n` (para `c = 1/4`: **`1/3 + 1/48 ≈ 0.354n`**, casi igual a `1/3 + 1/40` de McKenna).
-3. Sigue abierta la prueba de `A_90(P) ≥ c n²` (y su generalización sin la hipótesis “sin 4 concíclicos”).
+**Conclusion (historical; corrected by the following update):**
+1. No bound `A_90(P) ≥ c n²` can exceed **`c = 1/4`** (even with `no 3 col, no 4 conc`).
+2. We did **NOT** find any example with `n ≥ 5`, `col=0, conc=0` and `A_90 < 0.25 n²`. If `A_90(P) ≥ c n²` were proved for every `n ≥ 5` (under `no 4 conc`), it would give `d ≥ (1/3 + c/12)n` (for `c = 1/4`: **`1/3 + 1/48 ≈ 0.354n`**, almost equal to McKenna's `1/3 + 1/40`).
+3. The proof of `A_90(P) ≥ c n²` (and its generalisation without the hypothesis “no 4 concyclic”) is still open.
 
-### Actualización (2026-12-21, a la luz de `A90_ANALYSIS_1082.md`): la conjetura `A_90 ≥ n²/4` es FALSA
+### Update (2026-12-21, in the light of `A90_ANALYSIS_1082.md`): the conjecture `A_90 ≥ n²/4` is FALSE
 
-Los puntos 1–2 anteriores quedan **refutados** por los resultados verificados
-(ver `A90_ANALYSIS_1082.md` y `scripts/verify_a90.py`):
-- **n=5:** existe \(P\subset\mathbb{Z}[\sqrt5]^2\), sin 3 colineales y sin 4
-  concíclicos, con **\(A_{90}(P)=0\)**, \(D_T=19\) (\(T=1\)), \(d=9\)
-  (verificado exactamente también por comprobación independiente propia:
-  los 10 vectores de arista se emparejan en 5 pares perpendiculares exactos).
-- **n=8:** solución numérica de alta precisión (105+ dígitos, 2 sizigias
-  universales exactas, jacobiano de rango 12) con \(A_{90}=0\),
-  \(D_T=56\) (\(T=0\)), \(d=28\). (Rigor: alta precisión + sizigias; falta
-  certificado de intervalo/Newton riguroso o polinomio mínimo exacto.)
-- **Familias infinitas para todo \(n=4m\ge8\):** \(A_{90}=\frac14 n^2-n+4
-  <\frac14 n^2\) (fase ajustada `scaled 4-fold`), y para \(n=16k\),
-  \(A_{90}=\frac{7}{32}n^2=0.21875n^2<\frac14 n^2\) (mezcla \(3:1\) de
-  ventanas espirales \(\{0,1,2,3\}\) y \(\{0,1,4,5\}\)), siempre con
+Points 1–2 above are **refuted** by the verified results
+(see `A90_ANALYSIS_1082.md` and `scripts/verify_a90.py`):
+- **n=5:** there exists \(P\subset\mathbb{Z}[\sqrt5]^2\), with no 3 collinear and no 4
+  concyclic, with **\(A_{90}(P)=0\)**, \(D_T=19\) (\(T=1\)), \(d=9\)
+  (also verified exactly by our own independent check:
+  the 10 edge vectors are matched in 5 exact perpendicular pairs).
+- **n=8:** high-precision numerical solution (105+ digits, 2 exact universal
+  syzygies, Jacobian of rank 12) with \(A_{90}=0\),
+  \(D_T=56\) (\(T=0\)), \(d=28\). (Rigour: high precision + syzygies; a rigorous
+  interval/Newton certificate or an exact minimal polynomial is missing.)
+- **Infinite families for every \(n=4m\ge8\):** \(A_{90}=\frac14 n^2-n+4
+  <\frac14 n^2\) (adjusted phase `scaled 4-fold`), and for \(n=16k\),
+  \(A_{90}=\frac{7}{32}n^2=0.21875n^2<\frac14 n^2\) (\(3:1\) mixture of
+  spiral windows \(\{0,1,2,3\}\) and \(\{0,1,4,5\}\)), always with
   \(T=0\), \(D_T=n(n-1)\), \(d=\binom n2\).
-- **Consecuencia lógica:** no existe ninguna cota incondicional
-  \(A_{90}(P)\ge c n^2\) bajo “sin 3 colineales, sin 4 concíclicos”. El
-  argumento “\(A_{90}\ge c n²\Rightarrow\) LDC” era sólo una condición
-  suficiente, y esa condición suficiente es falsa. Las construcciones que
-  rompen \(A_{90}\) tienen \(D_T\sim n^2\) (casi ningún triángulo isósceles),
-  por lo que **no amenazan el LDC**; de hecho ilustran que \(A_{90}\) pequeño
-  puede lograrse sólo destruyendo \(T\), no reduciendo \(F\). La prueba de
-  LDC (y de \(D_T\ge c n^2-O(n)\)) sigue abierta.
+- **Logical consequence:** there is no unconditional bound
+  \(A_{90}(P)\ge c n^2\) under “no 3 collinear, no 4 concyclic”. The
+  argument “\(A_{90}\ge c n²\Rightarrow\) LDC” was only a sufficient
+  condition, and that sufficient condition is false. The constructions that
+  break \(A_{90}\) have \(D_T\sim n^2\) (almost no isosceles triangle),
+  so they **do not threaten the LDC**; in fact they illustrate that small \(A_{90}\)
+  can be achieved only by destroying \(T\), not by reducing \(F\). The proof of
+  LDC (and of \(D_T\ge c n^2-O(n)\)) is still open.
 
 ---
 
-## 11. Actualización (2026-12-21): Prioridad 1 resuelta
+## 11. Update (2026-12-21): Priority 1 resolved
 
-Ver `PRIORITY1_LDC_1082.md` y `scripts/priority1_ldc_check.py`.
+See `PRIORITY1_LDC_1082.md` and `scripts/priority1_ldc_check.py`.
 
-- **LDC condicional bajo “sin 3 colineales y sin 4 concíclicos” PROVEN:**
-  usando la identidad exacta \(F=4n(3d-n)-8n+4m_\Delta+6h\) y el teorema
-  computarizado de A. McKenna (preprint 2026,
-  DOI `10.5281/zenodo.23680960`: \(d>(\frac13+\frac1{40})n\) para
-  \(n\ge10^4\) en posición general), se obtiene
+- **Conditional LDC under “no 3 collinear and no 4 concyclic” PROVEN:**
+  using the exact identity \(F=4n(3d-n)-8n+4m_\Delta+6h\) and the
+  computer-assisted theorem of A. McKenna (preprint 2026,
+  DOI `10.5281/zenodo.23680960`: \(d>(\frac13+\frac1{40})n\) for
+  \(n\ge10^4\) in general position), one obtains
   \[
-    F(P)\ge \frac{3}{10}n^2-3000n\qquad\text{para todo }n\ge2,
+    F(P)\ge \frac{3}{10}n^2-3000n\qquad\text{for all }n\ge2,
   \]
-  es decir \(\alpha=3/10,\ C=3000\). El certificado Farkas de 60 casos de
-  McKenna fue reverificado exactamente en local (`VERIFIED`, hueco mínimo
-  \(3.2604\cdot10^{-6}\)); el SHA-256 coincide con el publicado.
-- **Sigue abierto el caso general de #1082** (que permite 4 concíclicos):
-  hace falta la Prioridad 2 (reducción al caso sin 4 concíclicos o control
-  de cuádruplas concíclicas) y, para \(n=18\), el análisis del casco de
-  `H_BOUND_1082.md`. La frase “la prueba de LDC sigue abierta” de §10 debe
-  leerse ahora como “la prueba de LDC **sin** la hipótesis de no-4-concíclicos
-  sigue abierta”.
+  that is \(\alpha=3/10,\ C=3000\). McKenna's Farkas certificate with 60 cases
+  was reverified exactly locally (`VERIFIED`, minimum gap
+  \(3.2604\cdot10^{-6}\)); the SHA-256 matches the published one.
+- **The general case of #1082 is still open** (it allows 4 concyclic):
+  it needs Priority 2 (reduction to the case with no 4 concyclic or control
+  of concyclic quadruples) and, for \(n=18\), the hull analysis of
+  `H_BOUND_1082.md`. The sentence “the proof of LDC is still open” of §10 must
+  now be read as “the proof of LDC **without** the no-4-concyclic hypothesis
+  is still open”.
 
 ---
 
-## 12. Actualización (2026-12-21): Prioridad 2 resuelta (LDC incondicional)
+## 12. Update (2026-12-21): Priority 2 resolved (unconditional LDC)
 
-Ver `PRIORITY2_LDC_1082.md` y `scripts/priority2_audit.py`.
+See `PRIORITY2_LDC_1082.md` and `scripts/priority2_audit.py`.
 
-- **El LDC incondicional (sin hipótesis sobre puntos concíclicos) queda
-  probado** usando el teorema de distancias ancladas
+- **The unconditional LDC (with no hypothesis on concyclic points) is
+  proved** using the pinned distances theorem
   `ErdosPinnedDistances.erdos_1987_general_position` (Solved Conjectures /
-  Cinna Davis, verificado en Lean 4.35.0, 22 módulos, axiomas estándar):
-  existen \(\eta>0,N\) tales que, si \(P\) tiene \(n\ge N\) puntos y **no hay
-  tres colineales** (se permiten puntos concíclicos), entonces
+  Cinna Davis, verified in Lean 4.35.0, 22 modules, standard axioms):
+  there exist \(\eta>0,N\) such that, if \(P\) has \(n\ge N\) points and **no
+  three are collinear** (concyclic points are allowed), then
   \[
     \exists x\in P:\ d_P(x)>\Bigl(\frac13+\eta\Bigr)n
     \quad\Longrightarrow\quad
     d(P)>\Bigl(\frac13+\eta\Bigr)n.
   \]
-  Con la identidad \(F=4n(3d-n)-8n+4m_\Delta+6h\) se obtiene
+  With the identity \(F=4n(3d-n)-8n+4m_\Delta+6h\) one obtains
   \[
     F(P)\ge 12\eta\,n^2-C\,n\qquad(C=\max\{8,12\eta N\}),
   \]
-  es decir \(\alpha=12\eta>0\), sin condición “sin 4 concíclicos”.
-- Por tanto **no hace falta la reducción de la Prioridad 2 al caso sin 4
-  concíclicos**: el teorema externo da directamente la mejora lineal
-  incondicional (constante \(\eta>0\) no explícita).
-- **#1082 sigue abierto**: la cota obtenida es \((\frac13+\eta)n\), no
-  \(\lfloor n/2\rfloor\); el caso \(n=18\) sigue pendiente del casco.
-- Evidencia local: 22/22 módulos Lean con SHA-256 igual al recibo
-  `general_position_receipt.json`, sin `sorry`/`axiom`/`native_decide`;
-  `python -I scripts\priority2_audit.py` pasa; ver `PRIORITY2_LDC_1082.md`
-  para la salida Lean local y el resumen de la prueba.
+  that is \(\alpha=12\eta>0\), without the condition “no 4 concyclic”.
+- Therefore **the reduction of Priority 2 to the case with no 4
+  concyclic is not needed**: the external theorem gives directly the unconditional
+  linear improvement (non-explicit constant \(\eta>0\)).
+- **#1082 is still open**: the bound obtained is \((\frac13+\eta)n\), not
+  \(\lfloor n/2\rfloor\); the case \(n=18\) is still pending on the hull.
+- Local evidence: 22/22 Lean modules with SHA-256 equal to the receipt
+  `general_position_receipt.json`, without `sorry`/`axiom`/`native_decide`;
+  `python -I scripts\priority2_audit.py` passes; see `PRIORITY2_LDC_1082.md`
+  for the local Lean output and the summary of the proof.
