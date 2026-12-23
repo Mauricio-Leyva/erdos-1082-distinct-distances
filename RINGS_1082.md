@@ -103,7 +103,7 @@ We put 9 instead of 8 because, after removing points, the set that remains is sl
 
 Compared with Conjecture 5 of [`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md), here more is assumed about the circles ($9n^{3/4}$ points instead of $n/3$) and in exchange a margin $\delta$ is asked for. That margin does appear in the searches of that note. It is not proved.
 
-The best bound we know for sets with no three collinear is of the order of $0.35n$ ([Puniru](https://github.com/Puniru01/erdos-1082-note), unreviewed), and about $0.39n$ if the points are spread uniformly over a disc or a square ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md) §5.3), so what is missing is still a lot.
+The best bound we know for sets with no three collinear is $\tfrac4{11}(n-1)$ ([`WEIGHTED_1082.md`](WEIGHTED_1082.md)), and about $0.39n$ if the points are spread uniformly over a disc or a square ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md) §5.3), so what is missing is still a lot.
 
 ## 7. Checks
 

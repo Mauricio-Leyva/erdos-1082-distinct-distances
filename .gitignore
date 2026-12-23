@@ -3,6 +3,7 @@ __pycache__/
 *.exe
 .DS_Store
 rust/target/
+rust/*/target/
 lean/.lake/
 results/elan_home/
 results/solved_conjectures/

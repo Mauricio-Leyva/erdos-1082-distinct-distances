@@ -4,9 +4,9 @@ A verified partial result on [Erdos Problem #1082](https://www.erdosproblems.com
 
 > **Problem #1082.** Let $P \subset \mathbb{R}^2$ be a set of $n$ points with **no three collinear**.
 > - **Q1 (open):** Does $P$ determine at least $\lfloor n/2\rfloor$ distinct distances?
-> - **Q2 (disproved):** Must there be a single point determining at least $\lfloor n/2\rfloor$ distinct distances? (No: Harborth's 8-point set, Xichuan's 42-point set.)
+> - **Q2 (disproved):** Must there be a single point determining at least $\lfloor n/2\rfloor$ distinct distances? (No: Harborth's 8-point set, Xichuan's 42-point set, and a family for infinitely many $n$ in [`SINGLE_POINT_1082.md`](SINGLE_POINT_1082.md).)
 
-The full conjecture Q1 remains **open**. This repository collects the verified partial results obtained up to 2026-12-22: an exact defect identity and its stability consequences, a computer-assisted proof of Q1 for $16\le n\le25$, the refutation of the $A_{90}$ route, and — most importantly — the resolution of both Priority 1 and Priority 2 of the linear-improvement program:
+The full conjecture Q1 remains **open**. This repository collects the verified partial results obtained up to 2026-12-23: an exact defect identity and its stability consequences, a computer-assisted proof of Q1 for $16\le n\le25$, the refutation of the $A_{90}$ route, and — most importantly — the resolution of both Priority 1 and Priority 2 of the linear-improvement program:
 
 1. **Conditional linear improvement / LDC under no four concyclic** (explicit constants, via McKenna's exact certificate).
 2. **Unconditional LDC and linear improvement** $d(P) > (1/3+\eta)n$ for all large sets with no three collinear, with **no restriction on concyclic points** (via a Lean-4-verified pinned-distance theorem).
@@ -36,6 +36,8 @@ The full conjecture Q1 remains **open**. This repository collects the verified p
 | Q1 for every $n$ if the points, except possibly the centre, lie on at most $\tfrac18n^{1/4}$ **concentric circles** (non-vacuous for two or more circles from $n=65\,536$). In a counterexample, all circles with at least $8n^{3/4}$ points are concentric and hold fewer than $3n^{15/16}$ points together. Collinear triples allowed | **PROVEN**, relying on the previous row and on Ackerman's crossing lemma. Standard method (Sharir–Sheffer–Solymosi, Pach–de Zeeuw). Not externally reviewed ([`RINGS_1082.md`](RINGS_1082.md)) |
 | Order-exchange bound without convexity: $D(p)+D(q)+I(p,q)+s(p,q)\ge n-1$ for all $p,q\in P$, and more than $0.35n$ distances if some closed path through the points has few contacts with the bisectors | **PROVEN** (short proof). Extends an idea Puniru uses for convex polygons (#982); does not reach $n/2$ ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md)) |
 | No three collinear and points spread uniformly over a disc: at least $(0.388-o(1))\,n$ distances (more generally, a bound that improves $n/3$ according to how differently the points see the set) | **PROVEN** (short proof, integral evaluated numerically). This method alone does not reach $n/2$. Not reviewed ([`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md), section 5.3) |
+| **Every set with no three collinear has more than $\tfrac4{11}(n-1)$ distances, for every $n\ge2$**. So at least $0.35n$ for $n\ge4$ and at least $0.36n$ for $n\ge65$. The best explicit bounds we knew were $0.345n$ for $n\ge4$ and $0.35n$ for $n\ge510\,000$ | **PROVEN**, computer-assisted: written proof and 36 certificates checked with interval arithmetic. This method cannot give more than $0.384n$. Not formalized, not externally reviewed ([`WEIGHTED_1082.md`](WEIGHTED_1082.md)) |
+| **Q2 fails for infinitely many $n$**: for every $n=2^t\ge8$ there is a set with no three collinear in which every point sees exactly $\tfrac n2-1$ distances. We did not find this family published | **PROVEN**, written proof without computer; no human review ([`SINGLE_POINT_1082.md`](SINGLE_POINT_1082.md)) |
 | First open case: $n=26$, target $d=12$ | **OPEN** |
 | Full conjecture Q1 ($\lfloor n/2\rfloor$ distances) | **OPEN** |
 
@@ -55,6 +57,8 @@ Other recent work goes further than this repository on several points. None of i
 | Q1 for all sufficiently large $n$, **without a numerical threshold** | Working paper in the same repository, adapting [Y. Wang, `hexagon:2612.02041`](https://hexagonmath.org/2612.02041v1). Its authors ask for independent review |
 | Sets close to one circle | Yi Yu, [Zenodo 24730456](https://zenodo.org/records/24730456) |
 | At least $\lfloor n/3\rfloor+1$ distances | Ágoston–Bhowmick, [arXiv:2611.25148](https://arxiv.org/abs/2611.25148) |
+
+[`WEIGHTED_1082.md`](WEIGHTED_1082.md) improves these explicit bounds to more than $\tfrac4{11}(n-1)$ for every $n$.
 
 So the explicit bound $0.345n$ supersedes the non-explicit $(1/3+\eta)n$ quoted above, and the picture for Q1 is: proved with computer assistance for $n\le25$ (up to $n=23$ also by Puniru), claimed for $n\ge N_0$ with $N_0$ unknown, and **open for every $26\le n<N_0$**. A proof for large $n$ without an explicit $N_0$ cannot be completed by checking finitely many cases.
 
@@ -76,6 +80,8 @@ So the explicit bound $0.345n$ supersedes the non-explicit $(1/3+\eta)n$ quoted 
 - [`RICH_CIRCLE_1082.md`](RICH_CIRCLE_1082.md) — **Sets with many points on one circle**: Q1 for every $n$ from $\tfrac52n^{7/8}$ concyclic points, with explicit thresholds for a fixed fraction of the points (`scripts/verify_rich_circle.py`).
 - [`RINGS_1082.md`](RINGS_1082.md) — **Sets on few circles**: Q1 for at most $\tfrac18n^{1/4}$ concentric circles, and what this says about a counterexample (`scripts/verify_rings.py`).
 - [`NEIGHBOURS_1082.md`](NEIGHBOURS_1082.md) — **Neighbouring problems** (#93, #982, directions, large distances), the order-exchange lemma for arbitrary sets, and what is missing (`scripts/verify_exchange.py`, `rust/src/bin/large_distances.rs`, `rust/src/bin/mirror_pairs.rs`, `rust/src/bin/spread_sets.rs`).
+- [`WEIGHTED_1082.md`](WEIGHTED_1082.md) — **More than $\tfrac4{11}(n-1)$ distances for every $n$**: a weighted count of isosceles triangles on the sphere, with certificates checked by interval arithmetic (`rust/weighted/`, `scripts/verify_weighted.py`, `results/weighted_certificates.txt`).
+- [`SINGLE_POINT_1082.md`](SINGLE_POINT_1082.md) — **Distances seen from a single point**: infinitely many counterexamples to Q2, and a conjecture on the average that almost gives Q1 (`scripts/verify_single_point.py`, `rust/src/bin/pinned_sum.rs`).
 - [`QWEN_NOTES_1082.md`](QWEN_NOTES_1082.md) — Research log (search campaigns, exact constructions, records, failed attempts).
 - [`verify_1082.py`](verify_1082.py) — Standalone exact integer verification of the $n=16,17$ classification closure (Amit–Claude sets $E_1,E_2$, palettes, collinear triples, maximum no-3-collinear subset, regular polygons).
 - [`scripts/`](scripts/) — All Python verification and exploration scripts (standard library only), including:

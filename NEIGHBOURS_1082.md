@@ -136,7 +136,7 @@ where $\sigma^2$ is the variance, as $p$ varies, of the fraction of points that 
 |---|---|---|---|---|---|---|
 | $\beta$ | 0.388 | 0.39 | 0.41 | 0.42 | 0.36 | 0.333 |
 
-The best general bound we know is about $0.35n$, so for well spread points this is an improvement. We have not checked whether it is published.
+The best general bound we know is $\tfrac4{11}(n-1)$ ([`WEIGHTED_1082.md`](WEIGHTED_1082.md)), so for well spread points this is an improvement. We have not checked whether it is published.
 
 **How far it goes.** It does not reach $\frac n2$. For the disc, a linear program that also uses that the $a_p(d)$ are integers and that the two points lie on the bisector gives 0.39 (numerical), so that is the ceiling of using only these conditions. On a circle nothing is gained, because all the points see the same.
 
