@@ -38,6 +38,8 @@ if __name__ == "__main__":
     run("verify_rich_circle.py")
     run("verify_exchange.py")
     run("verify_rings.py")
+    run("verify_weighted.py")
+    run("verify_single_point.py")
     # Independent Python optimality cross-check on standard/selected palettes
     run("verify_lattice_opt.py", ("tri",))
     run("verify_lattice_opt.py", ("square",))
