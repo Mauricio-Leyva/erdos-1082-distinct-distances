@@ -1,268 +1,266 @@
-# Erdős #1082 — análisis de cota inferior y ataque a n=18 por tamaño del casco
+# Erdős #1082 — lower bound analysis and attack on n=18 by hull size
 
-Fecha: 2026-12-21. Todo dentro de
-`C:\Users\Mauricio\Downloads\mathmining-lab\problems\erdos-1082\`.
-No se creó repo ni se hizo `git push`; no se intentó evadir el anti-bot de
-`hal.science` (no se descargó el preprint HAL).
+Date: 2026-12-21. The HAL preprint was not downloaded, because `hal.science`
+blocks automated access.
 
-Este documento contiene:
+This document contains:
 
-1. **Objetivo 2 (n=18, d=8, tamaño h del casco):** *(Audit-corregido 2026-12-21)*
-   resultado riguroso **h ≤ 15** (módulo la clasificación de Altman–Fishburn
-   para h=17,16) y **h=15 con casco cíclico imposible** (incondicional: si H
-   es cíclico y h=15, el lema del diámetro y el conteo de círculos dan
-   2·7=14<15). En la versión inicial de I.4 faltaba explicitar la hipótesis de
-   que H es cíclico ("circunferencia circunscrita de H"); para un 15-ágono
-   convexo **no cíclico** con d(H)=8, el conteo de círculos sobre una única
-   circunferencia no aplica. Combinado con `H_BOUND_1082.md`: **h ≤ 15**; si
-   h=15 entonces **d(H)=8 y H no es cíclico**; si h=14 entonces **d(H)=8**.
-2. **Objetivo 1 (mejora lineal):** derivación completa de la identidad exacta
-   de “defecto”, de la equivalencia entre una mejora lineal y una cota
-   cuadrática de defecto, y del análisis de estabilidad con constantes
-   explícitas. Se identifica con precisión el único lema que falta
-   (**Lema de Defecto Cuadrático**), se prueban ejemplos que rompen las
-   versiones demasiado ingenuas de ese lema (H8, polígono impar + centro,
-   triángulo equilátero + centro), y se concluye honestamente que **no se
-   obtuvo una prueba completa independiente de la mejora lineal**.
+1. **Objective 2 (n=18, d=8, hull size h):** *(Audit-corrected 2026-12-21)*
+   rigorous result **h ≤ 15** (modulo the Altman–Fishburn classification
+   for h=17,16) and **h=15 with cyclic hull impossible** (unconditional: if H
+   is cyclic and h=15, the diameter lemma and the circle count give
+   2·7=14<15). The initial version of I.4 did not make explicit the hypothesis
+   that H is cyclic ("circumscribed circle of H"); for a **non-cyclic** convex
+   15-gon with d(H)=8, the circle count on a single
+   circle does not apply. Combined with `H_BOUND_1082.md`: **h ≤ 15**; if
+   h=15 then **d(H)=8 and H is not cyclic**; if h=14 then **d(H)=8**.
+2. **Objective 1 (linear improvement):** complete derivation of the exact
+   “defect” identity, of the equivalence between a linear improvement and a
+   quadratic defect bound, and of the stability analysis with explicit
+   constants. The only missing lemma is identified precisely
+   (**Quadratic Defect Lemma**), examples are proved that break the
+   overly naive versions of that lemma (H8, odd polygon + centre,
+   equilateral triangle + centre), and the honest conclusion is that **no
+   complete independent proof of the linear improvement was obtained**.
 
-Scripts exactos añadidos:
-- `scripts/verify_hull_n18.py` (Q(ζ16), Q(ζ17), Q(ζ68), enteros exactos).
-- `scripts/stability_audit.py` (identidad, ejemplos, consecuencias lineales).
+Exact scripts added:
+- `scripts/verify_hull_n18.py` (Q(ζ16), Q(ζ17), Q(ζ68), exact integers).
+- `scripts/stability_audit.py` (identity, examples, linear consequences).
 
 ---
 
-# PARTE I — Objetivo 2: n=18, d=8, y el casco convexo
+# PART I — Objective 2: n=18, d=8, and the convex hull
 
-## I.1 Planteamiento
+## I.1 Setup
 
-Sea A ⊂ R², |A|=18, sin tres puntos colineales, con D(A)≤8. Queremos
-contradicción. Sea H el conjunto de vértices del casco convexo de A y
-h=|H|. Sea D(H) el número de distancias entre puntos de H. Como H⊂A,
+Let A ⊂ R², |A|=18, with no three points collinear, with D(A)≤8. We want a
+contradiction. Let H be the set of vertices of the convex hull of A and
+h=|H|. Let D(H) be the number of distances between points of H. Since H⊂A,
 D(H)≤D(A)≤8.
 
-Hechos externos usados (se indican como tales; no se reprochan aquí):
-- **Altman (1963)**: todo h-ágono convexo estricto cumple D(H)≥⌊h/2⌋; si h
-  es impar y D(H)=(h-1)/2, entonces H es similar al h-ágono regular R_h.
-- **Fishburn (1995), Theorem 2**: para h par ≥8, un h-ágono convexo con
-  exactamente h/2 distancias es similar a R_h o a R_{h+1} menos un vértice
+External facts used (they are marked as such; they are not reproved here):
+- **Altman (1963)**: every strictly convex h-gon satisfies D(H)≥⌊h/2⌋; if h
+  is odd and D(H)=(h-1)/2, then H is similar to the regular h-gon R_h.
+- **Fishburn (1995), Theorem 2**: for h even ≥8, a convex h-gon with
+  exactly h/2 distances is similar to R_h or to R_{h+1} minus one vertex
   (R_{h+1}−1).
-- Altman: D(H)≥⌊h/2⌋ y si H es convexo, el diámetro de A tiene ambos
-  extremos en H (ya usado en el reporte/1082).
+- Altman: D(H)≥⌊h/2⌋ and if H is convex, the diameter of A has both
+  endpoints in H (already used in the report/1082).
 
-De Altman: ⌊h/2⌋≤D(H)≤8 ⇒ **h≤17**.
+From Altman: ⌊h/2⌋≤D(H)≤8 ⇒ **h≤17**.
 
-## I.2 h=17 (cerrado)
+## I.2 h=17 (closed)
 
-h=17 impar. D(H)≤8 y Altman ⇒ D(H)≥⌊17/2⌋=8, luego D(H)=8. Por Altman
-(unicidad impar), H∼R_17.
+h=17 is odd. D(H)≤8 and Altman ⇒ D(H)≥⌊17/2⌋=8, so D(H)=8. By Altman
+(odd uniqueness), H∼R_17.
 
-Sea x∈A\H. Como H son todos los vértices del casco, x está estrictamente
-dentro de conv(H) (si estuviera en una arista, habría tres colineales).
+Let x∈A\H. Since H is the set of all hull vertices, x is strictly
+inside conv(H) (if it were on an edge, there would be three collinear points).
 
-Afirmación: **no existe x∈R²\H con todas sus distancias a los 17 vértices
-de R_17 en el paleta S_17 de las 8 cuerdas de R_17.**
+Claim: **there is no x∈R²\H with all its distances to the 17 vertices
+of R_17 in the palette S_17 of the 8 chords of R_17.**
 
-Prueba:
-- S_17 = {2 sin(πj/17): j=1,...,8}; equivalentemente en cuadrados
-  Q_17 = {2−2cos(2πj/17): j=1,...,8} (8 valores).
-- Si x=O (centro de la circunferencia circunscrita), todas las distancias a
-  los vértices valen el radio R. Si R fuera una cuerda, 2sin(πj/17)=1, es
-  decir sin(πj/17)=1/2, lo que exigiría j/17=1/6 (o 5/6), imposible para
-  j entero 1..8. Luego x=O no sirve.
-- Si x≠O, para cada valor r∈S_17, el círculo centrado en x de radio r corta
-  la circunferencia circunscrita de R_17 en a lo sumo 2 puntos. Por tanto 8
-  valores cubren a lo sumo 16 vértices, y no pueden cubrir los 17 vértices
-  de H. Contradicción.
+Proof:
+- S_17 = {2 sin(πj/17): j=1,...,8}; equivalently, in squares,
+  Q_17 = {2−2cos(2πj/17): j=1,...,8} (8 values).
+- If x=O (centre of the circumscribed circle), all distances to
+  the vertices equal the radius R. If R were a chord, 2sin(πj/17)=1, that
+  is, sin(πj/17)=1/2, which would require j/17=1/6 (or 5/6), impossible for
+  an integer j in 1..8. So x=O does not work.
+- If x≠O, for each value r∈S_17, the circle centred at x with radius r meets
+  the circumscribed circle of R_17 in at most 2 points. Therefore 8
+  values cover at most 16 vertices, and they cannot cover the 17 vertices
+  of H. Contradiction.
 
-Verificación exacta de “1∉Q_17”: `verify_hull_n18.py` reduce
-2−ζ^j−ζ^{−j} y 1 en Q(ζ17) y comprueba que ningún j=1..8 da 1; también
-comprueba que las 8 cuerdas son distintas y sus multiplicidades (17 pares
-cada clase en R_17). ∎
+Exact verification of “1∉Q_17”: `verify_hull_n18.py` reduces
+2−ζ^j−ζ^{−j} and 1 in Q(ζ17) and checks that no j=1..8 gives 1; it also
+checks that the 8 chords are distinct and their multiplicities (17 pairs
+in each class in R_17). ∎
 
-## I.3 h=16 (cerrado)
+## I.3 h=16 (closed)
 
-h=16 par. D(H)≤8 y Altman ⇒ D(H)≥8, luego D(H)=8. Fishburn Theorem 2
-(h=16≥8) ⇒ H∼R_16 o H∼R_17−1. Las dos opciones se excluyen.
+h=16 is even. D(H)≤8 and Altman ⇒ D(H)≥8, so D(H)=8. Fishburn Theorem 2
+(h=16≥8) ⇒ H∼R_16 or H∼R_17−1. Both options are excluded.
 
-### Caso h=16, H=R_16
+### Case h=16, H=R_16
 
-S_16 tiene 8 valores; el diámetro de R_16 es 2 (cuadrado 4), que pertenece
-al paleta (cuerda j=8: 2sin(8π/16)=2). El radio 1 no pertenece al paleta:
-2sin(πj/16)=1 ⇒ sin(πj/16)=1/2 ⇒ j/16=1/6 (o 5/6), j=8/3, imposible.
+S_16 has 8 values; the diameter of R_16 is 2 (square 4), which belongs
+to the palette (chord j=8: 2sin(8π/16)=2). The radius 1 does not belong to the palette:
+2sin(πj/16)=1 ⇒ sin(πj/16)=1/2 ⇒ j/16=1/6 (or 5/6), j=8/3, impossible.
 
-Sea x∈A\H; x está estrictamente dentro del disco unidad (conv(H)⊂disco
-unidad abierto para puntos interiores). Si x=O, todas las distancias a los
-vértices son 1∉S_16, imposible. Si x≠O, los 8 valores del paleta cubren a
-lo sumo 2 vértices cada uno; como hay 16 vértices, **cada uno de los 8
-valores debe realizarse exactamente dos veces**, en particular el valor
-diámetro 2 debe ser |x−v| para algún vértice v. Pero |x−v|≤|x|+1<2 porque
-|x|<1. Contradicción. ∎
+Let x∈A\H; x is strictly inside the unit disc (conv(H)⊂open unit
+disc for interior points). If x=O, all distances to the
+vertices are 1∉S_16, impossible. If x≠O, the 8 values of the palette cover at
+most 2 vertices each; since there are 16 vertices, **each of the 8
+values must be realised exactly twice**, and in particular the diameter
+value 2 must be |x−v| for some vertex v. But |x−v|≤|x|+1<2 because
+|x|<1. Contradiction. ∎
 
-### Caso h=16, H=R_17−1
+### Case h=16, H=R_17−1
 
-Normalizamos R_17 con vértices ζ^k (k=0,...,16), ζ=e^{2πi/17}, y
-H={ζ^k: k=1,...,16} (falta el vértice ζ^0=(1,0)). El paleta de H es
-exactamente Q_17 (8 valores; `verify_hull_n18.py` comprueba que las 8
-clases aparecen, cada una con multiplicidad 15: 8·15=120=C(16,2)).
+We normalise R_17 with vertices ζ^k (k=0,...,16), ζ=e^{2πi/17}, and
+H={ζ^k: k=1,...,16} (the vertex ζ^0=(1,0) is missing). The palette of H is
+exactly Q_17 (8 values; `verify_hull_n18.py` checks that the 8
+classes appear, each with multiplicity 15: 8·15=120=C(16,2)).
 
-Sea x∈A\H. Otra vez x está estrictamente dentro de conv(H), luego |x|<1.
+Let x∈A\H. Again x is strictly inside conv(H), so |x|<1.
 
-- Si x=O: distancias todas 1∉Q_17 (ya verificado exactamente), imposible.
-- Supongamos x≠O. Como x no es el centro de la circunferencia circunscrita,
-  cada círculo centrado en x corta la circunferencia en ≤2 puntos. Con 8
-  valores y 16 vértices, cada valor se realiza exactamente 2 veces. Por
-  tanto, para cada v∈H, el otro punto de H a distancia |x−v| de x es su
-  reflexión respecto de la recta Ox. Así **H es invariante por la reflexión
-  σ en la recta Ox**.
+- If x=O: all distances are 1∉Q_17 (already verified exactly), impossible.
+- Suppose x≠O. Since x is not the centre of the circumscribed circle,
+  each circle centred at x meets that circle in ≤2 points. With 8
+  values and 16 vertices, each value is realised exactly 2 times.
+  Therefore, for each v∈H, the other point of H at distance |x−v| from x is its
+  reflection in the line Ox. So **H is invariant under the reflection
+  σ in the line Ox**.
 
-  Lema de eje: la única reflexión del círculo que preserva H es la reflexión
-  en el eje real (la recta que pasa por el vértice ausente ζ^0 y O).
-  Prueba: si σ(θ)=2φ−θ (en ángulos) y tomamos los vértices ζ^1,ζ^2∈H,
-  sus imágenes son vértices ζ^a,ζ^b con a,b∈{1,...,16} (índices mod17).
-  Restando, 2π/17≡2π(a−b)/17 (mod 2π), y de 2φ−2π/17≡2πa/17 se obtiene
-  2φ≡2πs/17 con s=a+1∈Z/17. Así σ(ζ^k)=ζ^{s−k} para todo k (es una
-  simetría del 17-gono regular). Como σ(H)=H y H omite sólo ζ^0, debe
-  σ(ζ^0)=ζ^0, es decir s=0. Luego φ≡0 mod π y Ox es el eje real. ∎
+  Axis lemma: the only reflection of the circle that preserves H is the reflection
+  in the real axis (the line through the missing vertex ζ^0 and O).
+  Proof: if σ(θ)=2φ−θ (in angles) and we take the vertices ζ^1,ζ^2∈H,
+  their images are vertices ζ^a,ζ^b with a,b∈{1,...,16} (indices mod17).
+  Subtracting, 2π/17≡2π(a−b)/17 (mod 2π), and from 2φ−2π/17≡2πa/17 we get
+  2φ≡2πs/17 with s=a+1∈Z/17. So σ(ζ^k)=ζ^{s−k} for all k (it is a
+  symmetry of the regular 17-gon). Since σ(H)=H and H omits only ζ^0, we must
+  have σ(ζ^0)=ζ^0, that is, s=0. So φ≡0 mod π and Ox is the real axis. ∎
 
-  Por tanto x=(t,0) con t∈R. La intersección de conv(H) con el eje real es
-  el segmento
+  Therefore x=(t,0) with t∈R. The intersection of conv(H) with the real axis is
+  the segment
   \[
   [-\cos(\pi/17),\ \cos(2\pi/17)]
   \]
-  (arista entre ζ^8 y ζ^9 en el lado negativo, y arista entre ζ^1 y ζ^{16}
-  en el positivo). En particular |t|≤cos(π/17).
+  (edge between ζ^8 and ζ^9 on the negative side, and edge between ζ^1 and ζ^{16}
+  on the positive side). In particular |t|≤cos(π/17).
 
-  El valor máximo del paleta es la cuerda de paso 8:
-  L_max = 2 sin(8π/17) = 2 cos(π/34). Pongamos c=cos(π/34)∈(0,1).
-  Como cos(π/17)=cos(2·π/34)=2c²−1,
+  The maximum value of the palette is the chord of step 8:
+  L_max = 2 sin(8π/17) = 2 cos(π/34). Put c=cos(π/34)∈(0,1).
+  Since cos(π/17)=cos(2·π/34)=2c²−1,
   \[
   1+\cos(\pi/17) = 2c^2 < 2c = L_{\max}.
   \]
-  Pero para cualquier vértice v de H,
+  But for any vertex v of H,
   |x−v|≤|t|+1≤1+cos(π/17)<L_max,
-  así que el valor máximo L_max del paleta no se puede realizar desde x.
-  Esto contradice que cada uno de los 8 valores se realiza exactamente dos
-  veces. ∎
+  so the maximum value L_max of the palette cannot be realised from x.
+  This contradicts that each of the 8 values is realised exactly
+  twice. ∎
 
-(`verify_hull_n18.py` verifica exactamente en Q(ζ68) la identidad
-(2cos(π/34))²=2+2cos(π/17) y en Q(ζ17) los datos del paleta.)
+(`verify_hull_n18.py` verifies exactly in Q(ζ68) the identity
+(2cos(π/34))²=2+2cos(π/17) and in Q(ζ17) the palette data.)
 
-## I.4 h=15 **cíclico** (cerrado; el caso no cíclico con d(H)=8 sigue abierto)
+## I.4 h=15 **cyclic** (closed; the non-cyclic case with d(H)=8 remains open)
 
-> **Corrección de auditoría (2026-12-21):** La primera redacción asumía sin
-> demostrar que todo 15-ágono convexo H tiene circunferencia circunscrita
-> (es decir, que es cíclico). Para H **no cíclico**, un círculo centrado en
-> un punto interior x puede cortar a H en más de 2 vértices, por lo que el
-> argumento de conteo 2·7=14<15 **solo excluye cascos cíclicos**. El caso
-> h=15 con d(H)=7 ya queda excluido por `H_BOUND_1082.md` (Parte 3); el único
-> subcaso h=15 que permanece abierto es **d(H)=8 y H no cíclico**.
+> **Audit correction (2026-12-21):** The first draft assumed without
+> proof that every convex 15-gon H has a circumscribed circle
+> (that is, that it is cyclic). For H **non-cyclic**, a circle centred at
+> an interior point x can meet H in more than 2 vertices, so the
+> counting argument 2·7=14<15 **only excludes cyclic hulls**. The case
+> h=15 with d(H)=7 is already excluded by `H_BOUND_1082.md` (Part 3); the only
+> subcase of h=15 that remains open is **d(H)=8 and H non-cyclic**.
 
-**Proposición (corregida).** Si |A|=18, sin tres colineales, D(A)≤8, h=15 y
-**H es cíclico** (todos sus vértices yacen en una misma circunferencia C),
-entonces hay contradicción.
+**Proposition (corrected).** If |A|=18, with no three collinear, D(A)≤8, h=15 and
+**H is cyclic** (all its vertices lie on one circle C),
+then there is a contradiction.
 
-Prueba. Se necesitan 3 puntos de A\H, todos estrictamente interiores a
-conv(H). Sea Δ el diámetro de A. Sus extremos son vértices de H (diámetro
-de un conjunto finito se alcanza en el casco), así que Δ∈D(H)⊂D(A).
-Lema elemental: si x está estrictamente dentro de conv(H) y v∈H, entonces
-|x−v|<Δ. En efecto, x es combinación convexa de al menos dos vértices de H
-con pesos positivos; la función estrictamente convexa y↦|y−v|² satisface
-|x−v|² < max_{w∈H}|w−v|² ≤ Δ² (el máximo de |w−v| sobre conv(H) se
-alcanza en un vértice w, y |w−v|≤diámetro(H)=Δ). Por tanto **ningún punto
-interior x puede realizar el valor Δ con ningún vértice de H**.
+Proof. We need 3 points of A\H, all strictly interior to
+conv(H). Let Δ be the diameter of A. Its endpoints are vertices of H (the diameter
+of a finite set is attained on the hull), so Δ∈D(H)⊂D(A).
+Elementary lemma: if x is strictly inside conv(H) and v∈H, then
+|x−v|<Δ. Indeed, x is a convex combination of at least two vertices of H
+with positive weights; the strictly convex function y↦|y−v|² satisfies
+|x−v|² < max_{w∈H}|w−v|² ≤ Δ² (the maximum of |w−v| over conv(H) is
+attained at a vertex w, and |w−v|≤diameter(H)=Δ). Therefore **no interior
+point x can realise the value Δ with any vertex of H**.
 
-Ahora sea x∈A\H. Todas las distancias de x a los 15 vértices de H
-pertenecen a D(A), que tiene a lo sumo 8 valores, y ninguno es Δ. Quedan
-a lo sumo 7 valores posibles.
+Now let x∈A\H. All distances from x to the 15 vertices of H
+belong to D(A), which has at most 8 values, and none of them is Δ. This leaves
+at most 7 possible values.
 
-- Si x no es el centro O de la circunferencia C de H, cada círculo centrado
-  en x corta a C en ≤2 puntos, así que 7 valores cubren a lo sumo 14
-  vértices de H, menos que 15. Imposible.
-- Luego todo punto de A\H tendría que ser O. Pero A\H tiene 3 puntos
-  distintos y sólo hay un O. Contradicción. ∎
+- If x is not the centre O of the circle C of H, each circle centred
+  at x meets C in ≤2 points, so 7 values cover at most 14
+  vertices of H, fewer than 15. Impossible.
+- So every point of A\H would have to be O. But A\H has 3 distinct
+  points and there is only one O. Contradiction. ∎
 
-(Verificado aritméticamente: 2·(8−1)=14<15 en `verify_hull_n18.py`. En
-general, el mismo argumento prueba que **ningún h-ágono convexo cíclico**
-con h≥2d−1 puede ser el casco de un conjunto de n≥h+2 puntos sin 3
-colineales con d distancias.)
+(Verified arithmetically: 2·(8−1)=14<15 in `verify_hull_n18.py`. In
+general, the same argument proves that **no cyclic convex h-gon**
+with h≥2d−1 can be the hull of a set of n≥h+2 points with no 3
+collinear and d distances.)
 
-## I.5 Conclusión del ataque a n=18 y qué queda
+## I.5 Conclusion of the attack on n=18 and what remains
 
-Combinando I.2–I.4 *(audit-corregido 2026-12-21)*:
+Combining I.2–I.4 *(audit-corrected 2026-12-21)*:
 
 \[
-\boxed{\text{Si }|A|=18,\ \text{sin 3 colineales y }D(A)\le 8,\ \text{entonces }h\le 15,\text{ y si }h=15\text{ entonces }H\text{ no es cíclico},}
+\boxed{\text{If }|A|=18,\ \text{no 3 collinear and }D(A)\le 8,\ \text{then }h\le 15,\text{ and if }h=15\text{ then }H\text{ is not cyclic},}
 \]
-**módulo** la clasificación de Altman (h=17) y Fishburn Theorem 2 (h=16).
-Para h=15 cíclico la obstrucción es incondicional (sólo el lema del diámetro
-y conteo de círculos en C).
+**modulo** the classification of Altman (h=17) and Fishburn Theorem 2 (h=16).
+For cyclic h=15 the obstruction is unconditional (only the diameter lemma
+and circle counting on C).
 
-**Nota (2026-12-22):** `N18_GENERAL_1082.md` cierra n=18 y n=19 por otro camino.
+**Note (2026-12-22):** `N18_GENERAL_1082.md` closes n=18 and n=19 by another route.
 
-Este argumento no cierra n=18: quedan h=3,...,14 y h=15 no cíclico (con d(H)=8). Comentarios honestos:
+This argument does not close n=18: h=3,...,14 and non-cyclic h=15 (with d(H)=8) remain. Honest comments:
 
-- **Trabajo paralelo en el mismo directorio:** `H_BOUND_1082.md` +
-  `scripts/verify_h_bound.py` (aportados por la sesión paralela) prueban,
-  módulo Altman y Fishburn, que en general no se puede tener h=2d+1,
-  h=2d, (h,d(H))=(2d−1,d−1) ni (h,d(H))=(2d−2,d−1). Para n=18,d=8:
-  excluyen h=17, h=16, (h=15,d(H)=7) y (h=14,d(H)=7). Nuestra prueba
-  independiente de h=17 y h=16 en I.2–I.3 es autocontenida (con las mismas
-  entradas externas); nuestra obstrucción de I.4 excluye además **h=15
-  cíclico incluso cuando d(H)=8**. Combinando ambos: **h≤15; si h=15
-  entonces d(H)=8 y H no es cíclico; si h=14 entonces d(H)=8**.
-- Para h=14 **cíclico**, el argumento de I.4 da: cada punto interior x no
-  circuncentro debe realizar exactamente 7 valores en los 14 vértices, cada
-  uno dos veces; por tanto H debe ser invariante por reflexión en la recta
-  Ox. Como hay 4 puntos interiores y a lo sumo uno es O, al menos 3 son
-  distintos de O; no pueden estar todos en la misma recta Ox (3 colineales),
-  así que H tendría **al menos 2 ejes de simetría distintos** (grupo diedral
-  no trivial). Para h=14 no cíclico y para d(H)=8 en general no hay
-  clasificación de 14-gonos convexos con 8 distancias (Fishburn 1995 no la da;
-  sólo conjetura para impares ≥9).
-- Para h≤13 el conteo de círculos permite 2·7=14≥h vértices, así que no hay
-  contradicción inmediata. El “peeling” del casco (quitar H y repetir
-  Altman/Fishburn en las capas interiores) no da una cota de distancias
-  globales suficientemente fuerte: las distancias de capas distintas pueden
-  coincidir; no se obtuvo con esto una exclusión de h≤14.
-- Las desigualdades de Ágoston–Bhowmick / isósceles para n=18,d=8 no
-  excluyen ningún h≤14 (ya se vio en QWEN_NOTES: márgenes 180/173 frente a
-  306). El grafo del diámetro sólo aporta m_Δ≤h y los grados de diámetro
-  sobre H; con d=8>n/3 la desigualdad principal es trivial.
+- **Parallel work in the same directory:** `H_BOUND_1082.md` +
+  `scripts/verify_h_bound.py` (contributed by the parallel session) prove,
+  modulo Altman and Fishburn, that in general one cannot have h=2d+1,
+  h=2d, (h,d(H))=(2d−1,d−1) or (h,d(H))=(2d−2,d−1). For n=18,d=8:
+  they exclude h=17, h=16, (h=15,d(H)=7) and (h=14,d(H)=7). Our independent
+  proof of h=17 and h=16 in I.2–I.3 is self-contained (with the same
+  external inputs); our obstruction in I.4 also excludes **cyclic h=15
+  even when d(H)=8**. Combining both: **h≤15; if h=15
+  then d(H)=8 and H is not cyclic; if h=14 then d(H)=8**.
+- For **cyclic** h=14, the argument of I.4 gives: each interior point x that is not
+  the circumcentre must realise exactly 7 values on the 14 vertices, each
+  of them twice; therefore H must be invariant under reflection in the line
+  Ox. Since there are 4 interior points and at most one is O, at least 3 are
+  different from O; they cannot all be on the same line Ox (3 collinear),
+  so H would have **at least 2 distinct axes of symmetry** (nontrivial
+  dihedral group). For non-cyclic h=14 and for d(H)=8 in general there is no
+  classification of convex 14-gons with 8 distances (Fishburn 1995 does not give it;
+  only a conjecture for odd ≥9).
+- For h≤13 the circle count allows 2·7=14≥h vertices, so there is no
+  immediate contradiction. The “peeling” of the hull (removing H and repeating
+  Altman/Fishburn on the inner layers) does not give a strong enough bound on
+  global distances: the distances of different layers can
+  coincide; no exclusion of h≤14 was obtained this way.
+- The Ágoston–Bhowmick / isosceles inequalities for n=18,d=8 do not
+  exclude any h≤14 (already seen in QWEN_NOTES: margins 180/173 against
+  306). The diameter graph only contributes m_Δ≤h and the diameter degrees
+  on H; with d=8>n/3 the main inequality is trivial.
 
 ---
 
-# PARTE II — Objetivo 1: intento de mejora lineal (1/3+c)n
+# PART II — Objective 1: attempt at a linear improvement (1/3+c)n
 
-## II.1 Identidad exacta de defecto
+## II.1 Exact defect identity
 
-Sea P un conjunto de n puntos sin tres colineales, con d distancias
-distintas ℓ_1<⋯<ℓ_d=Δ. Para p∈P y 1≤j≤d sea
-r_{p,j}=|{q≠p: |p−q|=ℓ_j}|. Entonces:
-- r_{p,j} son enteros ≥0; Σ_{j=1}^d r_{p,j}=n−1 para todo p.
+Let P be a set of n points with no three collinear, with d distinct
+distances ℓ_1<⋯<ℓ_d=Δ. For p∈P and 1≤j≤d let
+r_{p,j}=|{q≠p: |p−q|=ℓ_j}|. Then:
+- r_{p,j} are integers ≥0; Σ_{j=1}^d r_{p,j}=n−1 for all p.
 - Σ_{p,j} r_{p,j}=n(n−1).
-- T:=Σ_{p,j} C(r_{p,j},2) cuenta triángulos isósceles con ápice distinguido
-  (equiláteros tres veces). Cada base {u,v} tiene sus ápices en la mediatriz
-  de uv; por no haber tres colineales hay a lo sumo 2 puntos de P en esa
-  mediatriz, así que
+- T:=Σ_{p,j} C(r_{p,j},2) counts isosceles triangles with a distinguished apex
+  (equilateral ones three times). Each base {u,v} has its apices on the perpendicular bisector
+  of uv; since no three points are collinear there are at most 2 points of P on that
+  bisector, so
   \[
   T\le 2\binom n2=n(n-1).
   \]
-  Definimos el defecto de bisectrices D_T:=n(n−1)−T≥0.
-- Sea Q:=Σ_{p,j} r_{p,j}². Entonces Q=2T+n(n−1)=3n(n−1)−2D_T.
-- Para cada entero r se tiene exactamente
+  We define the bisector defect D_T:=n(n−1)−T≥0.
+- Let Q:=Σ_{p,j} r_{p,j}². Then Q=2T+n(n−1)=3n(n−1)−2D_T.
+- For each integer r we have exactly
   \[
   r^2=7r-12+(r-3)(r-4),\quad (r-3)(r-4)\ge0,
   \]
-  y para los grados de diámetro a_p:=r_{p,d}:
+  and for the diameter degrees a_p:=r_{p,d}:
   \[
   a_p^2-7a_p=(a_p-2)(a_p-3)-2a_p-6,\quad (a_p-2)(a_p-3)\ge0.
   \]
-- Sea m_Δ el número de pares a distancia Δ, H el casco convexo, h=|H|.
-  Todos los extremos de un diámetro están en H (si |p−q|=Δ, el disco de
-  centro q y radio Δ contiene P y su tangente en p soporta P), y
-  Σ_{p∈H} a_p=2m_Δ (a_p=0 fuera de H).
+- Let m_Δ be the number of pairs at distance Δ, H the convex hull, h=|H|.
+  All endpoints of a diameter are in H (if |p−q|=Δ, the disc with
+  centre q and radius Δ contains P and its tangent at p supports P), and
+  Σ_{p∈H} a_p=2m_Δ (a_p=0 outside H).
 
-Definamos los defectos no negativos
+We define the nonnegative defects
 \[
 S_r:=\sum_{p\in P}\sum_{j=1}^{d-1}(r_{p,j}-3)(r_{p,j}-4)\ge0,
 \]
@@ -273,12 +271,12 @@ S_a:=\sum_{p\in H}(a_p-2)(a_p-3)\ge0,
 F:=2D_T+S_a+S_r\ge0.
 \]
 
-**Lema 1 (identidad exacta de defecto).**
+**Lemma 1 (exact defect identity).**
 \[
 \boxed{F=4n(3d-n)-8n+4m_\Delta+6h.}
 \]
 
-Prueba línea por línea:
+Line-by-line proof:
 \[
 \begin{aligned}
 Q&=\sum_{p\in P}\Big[a_p^2+\sum_{j<d}r_{p,j}^2\Big]\\
@@ -288,299 +286,299 @@ Q&=\sum_{p\in P}\Big[a_p^2+\sum_{j<d}r_{p,j}^2\Big]\\
 &=7n(n-1)-12n(d-1)-4m_\Delta-6h+S_a+S_r.
 \end{aligned}
 \]
-En el último paso se usa Σ_{p∈H}a_p=2m_Δ y que sólo los p∈H tienen a_p≠0,
-aplicando a_p²−7a_p=(a_p−2)(a_p−3)−2a_p−6 término a término en H.
-Por otro lado Q=3n(n−1)−2D_T. Igualando:
+The last step uses Σ_{p∈H}a_p=2m_Δ and that only the p∈H have a_p≠0,
+applying a_p²−7a_p=(a_p−2)(a_p−3)−2a_p−6 term by term on H.
+On the other hand Q=3n(n−1)−2D_T. Equating:
 \[
 3n(n-1)-2D_T=7n(n-1)-12n(d-1)-4m_\Delta-6h+S_a+S_r,
 \]
-de donde
+hence
 \[
 2D_T+S_a+S_r=-4n(n-1)+12n(d-1)+4m_\Delta+6h
 =4n(3d-n)-8n+4m_\Delta+6h.
 \]
 ∎
 
-Consecuencia inmediata (la prueba de Ágoston–Bhowmick): como F≥0,
+Immediate consequence (the Ágoston–Bhowmick proof): since F≥0,
 \[
 6h+4m_\Delta\ \ge\ 4n(n-3d+2). \tag{1}
 \]
-El teorema del diámetro plano en H da m_Δ≤h, luego 10h≥6h+4m_Δ≥4n(n−3d+2).
-Junto con Altman h≤2d+1 se recupera exactamente su teorema (d≥⌊n/3⌋+1).
-(Todo esto verificado en `stability_audit.py`.)
+The planar diameter theorem on H gives m_Δ≤h, so 10h≥6h+4m_Δ≥4n(n−3d+2).
+Together with Altman h≤2d+1 this recovers exactly their theorem (d≥⌊n/3⌋+1).
+(All of this is verified in `stability_audit.py`.)
 
-## II.2 Equivalencia exacta con un defecto cuadrático
+## II.2 Exact equivalence with a quadratic defect
 
-**Proposición 2.** Sea α>0, β≥0. Si para todo P sin tres colineales con
-n grande se cumple
+**Proposition 2.** Let α>0, β≥0. If for every P with no three collinear and
+n large we have
 \[
 F(P)\ \ge\ \alpha n^2-\beta n, \tag{D}
 \]
-entonces
+then
 \[
 D(P)=d\ \ge\ \Big(\frac13+\frac{\alpha}{12}\Big)n-O(1).
 \]
-Recíprocamente, si D(P)≥(1/3+c)n para todo n grande, entonces
+Conversely, if D(P)≥(1/3+c)n for all large n, then
 F(P)≥12c n²−8n=Ω(n²).
 
-Prueba. De la identidad, m_Δ≤h y Altman h≤2d+1:
+Proof. From the identity, m_Δ≤h and Altman h≤2d+1:
 \[
 F=4n(3d-n)-8n+4m_\Delta+6h
 \le 4n(3d-n)-8n+10h
 \le 4n(3d-n)-8n+10(2d+1).
 \]
-Es decir
+That is,
 \[
 F\le 12n(d-n/3)+20d-8n+10. \tag{2}
 \]
-Comparando (D) con (2):
+Comparing (D) with (2):
 \[
 \alpha n^2-\beta n \le 12n(d-n/3)+20d-8n+10,
 \]
-y como d≤n,
+and since d≤n,
 \[
-12n(d-n/3)\ge \alpha n^2-(\beta+20+8)n-10,
+12n(d-n/3)\ge \alpha n^2-(\beta+20-8)n-10,
 \]
-luego
+so
 \[
 d-\frac n3\ge \frac{\alpha}{12}n-O(1),
 \]
-i.e. d≥(1/3+α/12)n−O(1). Recíprocamente, si d≥(1/3+c)n, la identidad da
-F=4n(3d−n)−8n+4m_Δ+6h≥12c n²−8n (pues m_Δ,h>0). ∎
+i.e. d≥(1/3+α/12)n−O(1). Conversely, if d≥(1/3+c)n, the identity gives
+F=4n(3d−n)−8n+4m_Δ+6h≥12c n²−8n (since m_Δ,h>0). ∎
 
-**Conclusión lógica:** probar una mejora lineal (con constante) es
-**exactamente equivalente** a probar el
+**Logical conclusion:** proving a linear improvement (with a constant) is
+**exactly equivalent** to proving the
 
-> **Lema de Defecto Cuadrático (LDC):** existe α>0 tal que, para todo
-> conjunto P de n puntos sin tres colineales,
+> **Quadratic Defect Lemma (LDC):** there exists α>0 such that, for every
+> set P of n points with no three collinear,
 > F(P)=2D_T+S_a+S_r ≥ α n² − O(n).
 
-Ninguna manipulación algebraica de las identidades de conteo puede dar
-α>0: F es el slack exacto; hace falta geometría nueva. Lo que sigue explica
-qué se puede y qué no se puede obtener de la estabilidad y dónde está el
-hueco exacto.
+No algebraic manipulation of the counting identities can give
+α>0: F is the exact slack; new geometry is needed. What follows explains
+what can and cannot be obtained from stability and where the
+exact gap is.
 
-## II.3 Estabilidad cuantitativa de la prueba (constantes explícitas)
+## II.3 Quantitative stability of the proof (explicit constants)
 
-Sea d=(1/3+ε)n (ε>0 fijo pequeño). Por (2):
+Let d=(1/3+ε)n (ε>0 fixed and small). By (2):
 \[
 F\le 12\varepsilon n^2+\Big(20\varepsilon-\frac43\Big)n+10. \tag{3}
 \]
-A partir de F=2D_T+S_a+S_r, con cada término ≥0:
+From F=2D_T+S_a+S_r, with each term ≥0:
 
-- **Defecto de bisectrices.** D_T≤F/2≤6εn²+O(n). Cada base con <2 ápices
-  aporta 1 o 2 a D_T; por tanto la fracción de pares {u,v} cuya mediatriz
-  NO contiene exactamente 2 puntos de P es
+- **Bisector defect.** D_T≤F/2≤6εn²+O(n). Each base with <2 apices
+  contributes 1 or 2 to D_T; therefore the fraction of pairs {u,v} whose bisector
+  does NOT contain exactly 2 points of P is
   \[
   \le \frac{D_T}{\binom n2}\le 12\varepsilon+O(1/n).
   \]
-  Equivalentemente, al menos una fracción 1−12ε−O(1/n) de las C(n,2)
-  mediatrices contiene exactamente dos puntos de P.
-- **Defecto de grados.** S_r≤F≤12εn²+O(n). Cada entrada (p,j), j<d, con
-  r_{p,j}∉{3,4} aporta al menos 2 a S_r ((r−3)(r−4) vale 12,6,2,0,0,2,6,...).
-  El número total de entradas es n(d−1)≈n²/3, así que la fracción de pares
-  (p,j) con r_{p,j}=3 o 4 es al menos
+  Equivalently, at least a fraction 1−12ε−O(1/n) of the C(n,2)
+  bisectors contains exactly two points of P.
+- **Degree defect.** S_r≤F≤12εn²+O(n). Each entry (p,j), j<d, with
+  r_{p,j}∉{3,4} contributes at least 2 to S_r ((r−3)(r−4) equals 12,6,2,0,0,2,6,...).
+  The total number of entries is n(d−1)≈n²/3, so the fraction of pairs
+  (p,j) with r_{p,j}=3 or 4 is at least
   \[
   1-18\varepsilon-O(1/n).
   \]
-  En particular, para 1−O(ε) de las entradas, cada punto ve 3 o 4 puntos a
-  cada distancia global no-diametral.
-- **Casco e interior.** Altman h≤2d+1=(2/3+2ε)n+1, luego
+  In particular, for 1−O(ε) of the entries, each point sees 3 or 4 points at
+  each global non-diametral distance.
+- **Hull and interior.** Altman h≤2d+1=(2/3+2ε)n+1, so
   \[
   |P\setminus H|=n-h\ge \Big(\frac13-2\varepsilon\Big)n-1. \tag{4}
   \]
-  Además S_a≤F: salvo O(εn²) (en todo caso) puntos del casco, los grados
-  de diámetro en H son 2 o 3.
-- **Diámetro.** Los puntos interiores no son extremos de diámetro
-  (a_p=0). El grafo del diámetro tiene m_Δ≤h aristas (teorema del diámetro
-  plano). La cota de Vesztergombi (1987) para la segunda distancia mayor es
-  m_2≤3n/2, i.e. grado promedio ≤3 en el grafo de la segunda distancia.
+  Moreover S_a≤F=O(εn²)+O(n). This bounds Σ_{p∈H}(a_p−2)(a_p−3), but it does not
+  force most diameter degrees on H to be 2 or 3, because H has only O(n) points.
+- **Diameter.** The interior points are not endpoints of a diameter
+  (a_p=0). The diameter graph has m_Δ≤h edges (planar diameter
+  theorem). The bound of Vesztergombi (1987) for the second largest distance is
+  m_2≤3n/2, i.e. average degree ≤3 in the second-distance graph.
 
-Estas son exactamente las afirmaciones de estabilidad del enunciado, ahora
-con constantes explícitas (12,18,...). Por sí solas no contradicen nada para
-ε fijo pequeño: (3) permite O(εn²) defecto.
+These are exactly the stability claims of the statement, now
+with explicit constants (12,18,...). On their own they do not contradict anything for
+fixed small ε: (3) allows O(εn²) defect.
 
-## II.4 Por qué las rutas ingenuas fallan (contraejemplos exactos)
+## II.4 Why the naive routes fail (exact counterexamples)
 
-### (a) T cerca de su máximo no da defecto cuadrático
+### (a) T close to its maximum does not give quadratic defect
 
-El polígono regular de m lados (m impar≥5) junto con su centro da un
-conjunto P de n=m+1 puntos sin tres colineales (el eje por un vértice no
-contiene otro vértice opuesto porque m es impar; el radio no es cuerda
-porque m no es divisible por 6). Tiene:
-- d=(m+1)/2=n/2 distancias;
-- T=m(m−1)=n(n−1)−2(n−1), luego **D_T=2(n−1)=O(n)**;
-- S_r=2m²+2m−6=Ω(n²) (el centro aporta una clase de tamaño m y los
-  vértices no ven todas las clases);
+The regular polygon with m sides (m odd≥5) together with its centre gives a
+set P of n=m+1 points with no three collinear (the axis through a vertex does not
+contain another opposite vertex because m is odd; the radius is not a chord
+because m is not divisible by 6). It has:
+- d=(m+1)/2=n/2 distances;
+- T=m(m−1)=n(n−1)−2(n−1), so **D_T=2(n−1)=O(n)**;
+- S_r=2m²+2m−6=Ω(n²) (the centre contributes one class of size m and the
+  vertices do not see all the classes);
 - S_a=0, F=2m²+6m−6=Ω(n²).
 
-Verificado exactamente en `stability_audit.py` para todo m impar 5≤m<100.
-Conclusión: **es falso** que T≤n(n−1)−c n² para todo conjunto sin tres
-colineales; de hecho D_T=o(n²) es posible para infinitos n. Por tanto el
-problema de Kelly (“¿cuándo toda mediatriz contiene 2 puntos?”) y una
-posible brecha cuadrática en T **no bastan**; hay que usar también S_r (o
+Verified exactly in `stability_audit.py` for all odd m with 5≤m<100.
+Conclusion: **it is false** that T≤n(n−1)−c n² for every set with no three
+collinear; in fact D_T=o(n²) is possible for infinitely many n. Therefore
+Kelly's problem (“when does every bisector contain 2 points?”) and a
+possible quadratic gap in T **are not enough**; one must also use S_r (or
 S_a).
 
-### (b) H8: T máximo exacto con S_r grande
+### (b) H8: exact maximum T with large S_r
 
-La configuración de Harborth H8 (8 puntos: cuadrado + 4 ápices
-equiláteros) no tiene tres colineales y satisface **T=n(n−1)=56** (toda
-mediatriz de un par contiene exactamente dos puntos de P), D_T=0. Pero sus
-filas de grados (d=4, columna diámetro=4ª) son
+The Harborth configuration H8 (8 points: square + 4 equilateral
+apices) has no three collinear and satisfies **T=n(n−1)=56** (every
+bisector of a pair contains exactly two points of P), D_T=0. But its
+degree rows (d=4, diameter column=4th) are
 \[
 (4,1,2,0)^4,\qquad (2,0,4,1)^4,
 \]
-de donde S_r=88, S_a=8, **F=96=1.5 n²** (verificado exactamente en
-`stability_audit.py`, y la identidad 96=4·8·(12−8)−64+8+24 se cumple).
-H8 es la excepción de 8 puntos de Erdős–Purdy/Kelly; no tiene sentido
-cerca de n/3 (d=4>n/3) y su defecto F es cuadrático por S_r.
+hence S_r=88, S_a=8, **F=96=1.5 n²** (verified exactly in
+`stability_audit.py`, and the identity 96=4·8·(12−8)−64+8+24 holds).
+H8 is the 8-point exception of Erdős–Purdy/Kelly; it is not meaningful
+near n/3 (d=4>n/3) and its defect F is quadratic because of S_r.
 
-### (c) El lema de Vesztergombi de grado interior 2: cuidado con el 2-core
+### (c) Vesztergombi's interior degree 2 lemma: care with the 2-core
 
-El lema estructural conocido del grafo de la segunda distancia (Vesztergombi
-1987; no reproducimos aquí su prueba, es literatura externa) dice que tras
-borrar iterativamente vértices de grado ≤1, en el 2-core todo punto
-interior tiene grado exactamente 2, y los grados exteriores están acotados.
-No se puede usar sin la hipótesis de 2-core: el conjunto de 4 puntos
-“triángulo equilátero + centro” (sin tres colineales) tiene un punto
-interior de grado 3 en el grafo de la segunda distancia (el centro está a
-distancia r de los tres vértices, y los vértices están a √3r>r entre sí;
-el centro es el único punto interior). En ese ejemplo los vértices
-exteriores tienen grado 1, así que el 2-core se vacía; la conclusión de
-grado 2 no aplica al grafo original.
+The known structural lemma for the second-distance graph (Vesztergombi
+1987; we do not reproduce its proof here, it is external literature) says that after
+iteratively deleting vertices of degree ≤1, in the 2-core every interior
+point has degree exactly 2, and the exterior degrees are bounded.
+It cannot be used without the 2-core hypothesis: the 4-point set
+“equilateral triangle + centre” (no three collinear) has an interior
+point of degree 3 in the second-distance graph (the centre is at
+distance r from the three vertices, and the vertices are at √3r>r from each other;
+the centre is the only interior point). In that example the exterior
+vertices have degree 1, so the 2-core becomes empty; the degree 2
+conclusion does not apply to the original graph.
 
-Aun concediendo el lema del 2-core, su efecto sobre S_r se concentra en una
-sola columna (j=d−1): si todos los n vértices del 2-core son interiores con
-grado 2, el coste en S_r es 2n=O(n), no Ω(n²). La cota numérica de
-Vesztergombi m_2≤3n/2 es además compatible con r_{p,d−1}=3 para todo p
-(suma 3n), que aporta 0 a S_r. Por tanto la segunda distancia por sí sola
-no da el LDC.
+Even granting the 2-core lemma, its effect on S_r is concentrated in a
+single column (j=d−1): if all n vertices of the 2-core are interior with
+degree 2, the cost in S_r is 2n=O(n), not Ω(n²). Vesztergombi's numerical
+bound m_2≤3n/2 is moreover compatible with r_{p,d−1}=3 for all p
+(sum 3n), which contributes 0 to S_r. Therefore the second distance on its own
+does not give the LDC.
 
-### (d) Mediatrices/reflexiones/rombos
+### (d) Bisectors/reflections/rhombi
 
-Traducción geométrica de D_T pequeño: para la mayoría de los pares {u,v},
-la mediatriz L_{uv} contiene dos puntos p,q∈P; la reflexión en la recta pq
-intercambia u y v y fija p,q (una cometa/rombo de diagonales perpendiculares
-con una que biseca a la otra). Recíprocamente, cada recta L determinada por
-dos puntos de P (no hay tres colineales, así que hay C(n,2) rectas) puede
-ser mediatriz de k_L pares simétricos respecto de L, con k_L≤(n−2)/2.
-Contar sólo estas incidencias da exactamente T y D_T; no da una cota
-cuadrática (véase (a)). Además las aristas del casco convexo no pueden ser
-mediatrices de ningún par de P (una recta soporte no puede reflejar un punto
-de P fuera de P), lo que fuerza “colisiones” k_L≥2 o defecto; H8 realiza
-esas colisiones mediante sus ejes de simetría. Pasar de aquí a una
-prohibición cuantitativa de configuraciones casi simétricas es precisamente
-el problema abierto de Kelly cuantitativo, agravado por la necesidad de
-controlar S_r; no se obtuvo una prueba.
+Geometric translation of small D_T: for most pairs {u,v},
+the bisector L_{uv} contains two points p,q∈P; the reflection in the line pq
+swaps u and v and fixes p,q (a kite/rhombus with perpendicular diagonals
+where one bisects the other). Conversely, each line L determined by
+two points of P (no three are collinear, so there are C(n,2) lines) can
+be the bisector of k_L pairs symmetric about L, with k_L≤(n−2)/2.
+Counting only these incidences gives exactly T and D_T; it does not give a quadratic
+bound (see (a)). Moreover the edges of the convex hull cannot be
+bisectors of any pair of P (a supporting line cannot reflect a point
+of P outside P), which forces “collisions” k_L≥2 or defect; H8 realises
+those collisions through its axes of symmetry. Going from here to a
+quantitative prohibition of almost symmetric configurations is precisely
+the open quantitative Kelly problem, made worse by the need to
+control S_r; no proof was obtained.
 
-## II.5 Enunciado exacto del hueco y estado honesto
+## II.5 Exact statement of the gap and honest status
 
-Lo que queda probado en esta sesión (sin citar HAL):
-- La identidad exacta F=4n(3d−n)−8n+4m_Δ+6h.
-- La equivalencia: LDC (F≥αn²−O(n)) ⇔ mejora lineal
+What is proved in this session (without citing HAL):
+- The exact identity F=4n(3d−n)−8n+4m_Δ+6h.
+- The equivalence: LDC (F≥αn²−O(n)) ⇔ linear improvement
   d≥(1/3+α/12)n−O(1).
-- Las cotas de estabilidad explícitas de II.3.
-- Los contraejemplos (a),(b),(c) que muestran que:
-  1. D_T solo no puede dar αn² (polígono impar+centro).
-  2. T máximo exacto existe (H8) y no implica F pequeño.
-  3. El argumento de grado 2 del 2-core de la segunda distancia sólo
-     controla una columna (O(n)), no Ω(n²), y falla sin 2-core.
-- Por tanto el punto exacto donde se detiene el intento es:
+- The explicit stability bounds of II.3.
+- The counterexamples (a),(b),(c), which show that:
+  1. D_T alone cannot give αn² (odd polygon+centre).
+  2. Exact maximum T exists (H8) and does not imply small F.
+  3. The degree 2 argument for the 2-core of the second distance only
+     controls one column (O(n)), not Ω(n²), and fails without the 2-core.
+- Therefore the exact point where the attempt stops is:
 
-> **Falta probar el Lema de Defecto Cuadrático**: no se encontró ningún
-> argumento geométrico/combinatorio que descarte F=o(n²). Las herramientas
-> de conteo (isósceles, mediatrices, grados de diámetro) y la estructura del
-> casco convexo dejan libres configuraciones abstractas con
-> r_{p,j}∈{3,4} y casi toda mediatriz con 2 puntos; descartarlas
-> cuantitativamente requiere la parte geométrica fina del preprint de
-> Bhowmick (subconjunto grande casi en una circunferencia + mayorante
-> angular cuártica), que no se pudo consultar por la restricción de no
-> evadir el anti-bot de HAL y que no se ha reproducido aquí.
+> **The Quadratic Defect Lemma remains to be proved**: no
+> geometric/combinatorial argument was found that rules out F=o(n²). The counting
+> tools (isosceles triangles, bisectors, diameter degrees) and the structure of the
+> convex hull leave free abstract configurations with
+> r_{p,j}∈{3,4} and almost every bisector with 2 points; ruling them out
+> quantitatively requires the fine geometric part of Bhowmick's
+> preprint (large subset almost on a circle + quartic angular
+> majorant), which could not be consulted because of the restriction not to
+> evade the HAL anti-bot and which has not been reproduced here.
 
-No se afirma, por tanto, ninguna constante nueva c>0 para la cota lineal.
-La cota de Ágoston–Bhowmick d≥⌊n/3⌋+1 y las citas de literatura de
-QWEN_NOTES siguen siendo las cotas vigentes.
+Therefore no new constant c>0 is claimed for the linear bound.
+The Ágoston–Bhowmick bound d≥⌊n/3⌋+1 and the literature citations of
+QWEN_NOTES remain the current bounds.
 
-## II.6 Nuevos lemas estructurales incondicionales sobre F (2026-12-21)
+## II.6 New unconditional structural lemmas on F (2026-12-21)
 
-Aunque aún no cierran LDC (F ≥ αn² − O(n)) en general, los siguientes cinco
-lemas exactos (verificados en `scripts/stability_audit.py`) acotan con mucha
-más fuerza cualquier hipotético conjunto P con d = (1/3 + ε)n y F ≤ 12εn² + O(n):
+Although they do not yet close LDC (F ≥ αn² − O(n)) in general, the following five
+exact lemmas (verified in `scripts/stability_audit.py`) constrain much
+more strongly any hypothetical set P with d = (1/3 + ε)n and F ≤ 12εn² + O(n):
 
-1. **Rigidez exacta a grado 3 (mejora II.3).** Como (r−3)² = (r−3)(r−4) + (r−3),
-   sumando sobre todo p ∈ P y j < d:
+1. **Exact rigidity at degree 3 (improves II.3).** Since (r−3)² = (r−3)(r−4) + (r−3),
+   summing over all p ∈ P and j < d:
    \[
    \sum_{p\in P}\sum_{j=1}^{d-1}(r_{p,j}-3)^2
    = S_r + n(n-3d+2) - 2m_\Delta \le 9\varepsilon n^2 + 2n.
    \]
-   Por tanto, al menos una fracción **1 − 27ε − O(1/n)** de las entradas
-   (p,j) con j < d cumple **r_{p,j} = 3 exactamente** (no sólo r ∈ {3,4}).
+   Therefore at least a fraction **1 − 27ε − O(1/n)** of the entries
+   (p,j) with j < d satisfies **r_{p,j} = 3 exactly** (not only r ∈ {3,4}).
 
-2. **Lema de Defecto de Círculo (Circle Defect Lemma).** Sea C = C(O,R)
-   cualquier circunferencia con |P ∩ C| = cn (sin 3 colineales):
-   - **Si O ∈ P:** r_{O,R} ≥ cn aporta directamente a S_r (si R < Δ) o a S_a
-     (si R = Δ; en ambos casos (r−2)(r−3) ≥ (r−3)(r−4) para r ≥ 3), luego
+2. **Circle Defect Lemma.** Let C = C(O,R)
+   be any circle with |P ∩ C| = cn (no 3 collinear):
+   - **If O ∈ P:** r_{O,R} ≥ cn contributes directly to S_r (if R < Δ) or to S_a
+     (if R = Δ; in both cases (r−2)(r−3) ≥ (r−3)(r−4) for r ≥ 3), so
      \[
      F \ge (cn - 3)(cn - 4) = c^2 n^2 - O(n).
      \]
-     En particular, si d = (1/3 + ε)n, entonces **max_{p,j} r_{p,j} ≤ √(12ε)·n + 4**.
-   - **Si O ∉ P y c > 1/2:** como no hay 3 colineales, las rectas por O que
-     contienen ≥ 2 puntos de P tienen pares disjuntos, así que hay a lo sumo
-     ⌊n/2⌋ de tales rectas. Cada una biseca a lo sumo ⌊cn/2⌋ pares de Q = P ∩ C.
-     Por tanto al menos C(cn,2) − cn²/4 = c(2c−1)n²/4 − O(n) pares de Q tienen
-     ≤ 1 ápice en P, dando
+     In particular, if d = (1/3 + ε)n, then **max_{p,j} r_{p,j} ≤ √(12ε)·n + 4**.
+   - **If O ∉ P and c > 1/2:** since no 3 points are collinear, the lines through O that
+     contain ≥ 2 points of P have disjoint pairs, so there are at most
+     ⌊n/2⌋ such lines. Each one bisects at most ⌊cn/2⌋ pairs of Q = P ∩ C.
+     Therefore at least C(cn,2) − cn²/4 = c(2c−1)n²/4 − O(n) pairs of Q have
+     ≤ 1 apex in P, giving
      \[
      F \ge 2D_T \ge c\Big(c - \frac12\Big)n^2 - O(n).
      \]
-     (Además, si c > 2/3, directamente d ≥ cn/2 − 1/2 porque todo p ∈ P\{O}
-     corta a C en ≤ 2 puntos por distancia.)
-   - **Corolario cuantitativo:** para superar a Bhowmick (1/3 + 1/4400) bastaría
-     probar que algún círculo centrado en P contiene ≥ 0.06n puntos (α = 0.0036
-     ⇒ α/12 = 0.0003 > 1/4400), o que algún círculo general contiene ≥ 0.506n
-     puntos.
+     (Moreover, if c > 2/3, directly d ≥ cn/2 − 1/2 because every p ∈ P\{O}
+     meets C in ≤ 2 points per distance.)
+   - **Quantitative corollary:** to beat Bhowmick (1/3 + 1/4400) it would be enough
+     to prove that some circle centred in P contains ≥ 0.06n points (α = 0.0036
+     ⇒ α/12 = 0.0003 > 1/4400), or that some general circle contains ≥ 0.506n
+     points.
 
-3. **Identidad de ejes / trapecios isósceles.** Para cada par {p,q} ⊂ P
-   (sin 3 colineales, las C(n,2) rectas L = pq son distintas), sea k_L el
-   número de pares {u,v} ⊂ P\{p,q} cuya mediatriz es L. Sea N_0 = #{L : k_L = 0}
-   y D_bad el número de pares {u,v} con < 2 ápices (D_T/2 ≤ D_bad ≤ D_T).
-   Como ∑_L k_L = C(n,2) − D_bad:
+3. **Identity for axes / isosceles trapezoids.** For each pair {p,q} ⊂ P
+   (with no 3 collinear, the C(n,2) lines L = pq are distinct), let k_L be the
+   number of pairs {u,v} ⊂ P\{p,q} whose bisector is L. Let N_0 = #{L : k_L = 0}
+   and D_bad the number of pairs {u,v} with < 2 apices (D_T/2 ≤ D_bad ≤ D_T).
+   Since ∑_L k_L = C(n,2) − D_bad:
    \[
    \sum_{L:\,k_L\ge 2}(k_L - 1) = N_0 - D_{\mathrm{bad}}.
    \]
-   Cada línea con k_L ≥ 2 genera C(k_L,2) trapecios isósceles (cuádruplas
-   concíclicas). Si además **no hay 4 concíclicos**, entonces k_L ∈ {0,1} para
-   toda recta L y N_0 = D_bad.
+   Each line with k_L ≥ 2 generates C(k_L,2) isosceles trapezoids (concyclic
+   quadruples). If moreover **no 4 points are concyclic**, then k_L ∈ {0,1} for
+   every line L and N_0 = D_bad.
 
-4. **Lema de arco para radios grandes (R > Δ/√3).** Si p ∈ P tiene r_{p,j} ≥ 3
-   a distancia R = ℓ_j > Δ/√3, entonces p ∉ conv(N_j(p)) (si estuviera en
-   conv, por Carathéodory estaría en un triángulo △uvw de N_j(p) con algún
-   ángulo central ≥ 2π/3, dando |u−v| ≥ √3·R > Δ, contradicción). Por tanto
-   todos los vecinos de N_j(p) yacen en un único arco abierto de C(p,R) de
-   ángulo ≤ 2 arcsin(Δ/(2R)) < 2π/3.
+4. **Arc lemma for large radii (R > Δ/√3).** If p ∈ P has r_{p,j} ≥ 3
+   at distance R = ℓ_j > Δ/√3, then p ∉ conv(N_j(p)) (if it were in
+   conv, by Carathéodory it would be in a triangle △uvw of N_j(p) with some
+   central angle ≥ 2π/3, giving |u−v| ≥ √3·R > Δ, a contradiction). Therefore
+   all the neighbours in N_j(p) lie in a single open arc of C(p,R) of
+   angle ≤ 2 arcsin(Δ/(2R)) < 2π/3.
 
-5. **Lema de separación de discos (Empty-Slab Bisector Lemma).** Si A,B ⊂ P
-   caben en discos cerrados B(a,r_A) y B(b,r_B) con |a−b| > 3(r_A+r_B)
-   (basta |a−b| > 2(r_A+r_B) cuando r_A = r_B), entonces para todo (u,v) ∈ A×B
-   y todo w ∈ A∪B se cumple |w−u| ≠ |w−v|, luego L_{uv} ∩ (A∪B) = ∅. Si
-   A∪B = P, cada par (u,v) ∈ A×B aporta 2 a D_T, dando
+5. **Disc separation lemma (Empty-Slab Bisector Lemma).** If A,B ⊂ P
+   fit in closed discs B(a,r_A) and B(b,r_B) with |a−b| > 3(r_A+r_B)
+   (|a−b| > 2(r_A+r_B) is enough when r_A = r_B), then for all (u,v) ∈ A×B
+   and all w ∈ A∪B we have |w−u| ≠ |w−v|, so L_{uv} ∩ (A∪B) = ∅. If
+   A∪B = P, each pair (u,v) ∈ A×B contributes 2 to D_T, giving
    \[
    F \ge 2D_T \ge 4|A||B|.
    \]
 
 ---
 
-# PARTE III — Resumen de scripts y verificaciones exactas
+# PART III — Summary of scripts and exact verifications
 
-- `scripts/verify_hull_n18.py`: verifica en Q(ζ16), Q(ζ17), Q(ζ68)
-  (1) paletas exactas de R16, R17, R17−1, 8 valores distintos;
-  (2) 1 no es cuerda en R16 ni R17; 4 (diámetro al cuadrado) sí está en R16;
-  (3) multiplicidades: R17 8×17 pares; R17−1 8×15 pares; R16 16×7+8 pares;
-  (4) identidad exacta (2cos(π/34))²=2+2cos(π/17);
-  (5) 2·(8−1)=14<15 para h=15.
-- `scripts/stability_audit.py`: verifica la tabla de grados de H8 y
-  F=96; las fórmulas exactas del polígono impar+centro para m<100; la
-  desigualdad F≤12n(d−n/3)+20d−8n+10 y la consecuencia lineal.
-- `scripts/run_all_checks.py` ejecuta también ambos scripts.
-- Archivos de la sesión paralela en el mismo directorio (no creados aquí):
-  `H_BOUND_1082.md`, `scripts/verify_h_bound.py`; sus resultados generales
-  de casco se citan en I.5.
+- `scripts/verify_hull_n18.py`: verifies in Q(ζ16), Q(ζ17), Q(ζ68)
+  (1) exact palettes of R16, R17, R17−1, 8 distinct values;
+  (2) 1 is not a chord in R16 or R17; 4 (diameter squared) is in R16;
+  (3) multiplicities: R17 8×17 pairs; R17−1 8×15 pairs; R16 16×7+8 pairs;
+  (4) exact identity (2cos(π/34))²=2+2cos(π/17);
+  (5) 2·(8−1)=14<15 for h=15.
+- `scripts/stability_audit.py`: verifies the degree table of H8 and
+  F=96; the exact formulas for the odd polygon+centre for m<100; the
+  inequality F≤12n(d−n/3)+20d−8n+10 and the linear consequence.
+- `scripts/run_all_checks.py` also runs both scripts.
+- Files of the parallel session in the same directory (not created here):
+  `H_BOUND_1082.md`, `scripts/verify_h_bound.py`; their general hull
+  results are cited in I.5.

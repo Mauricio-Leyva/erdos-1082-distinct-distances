@@ -143,7 +143,7 @@ The remaining cases $d \in \{5, 6\}$ are ruled out exhaustively by `scripts/veri
 ## Reproducibility
 
 ```powershell
-python C:\Users\Mauricio\Downloads\mathmining-lab\problems\erdos-1082\scripts\verify_h_bound.py
+python scripts/verify_h_bound.py
 ```
 
 Verified output (2026-12-21):

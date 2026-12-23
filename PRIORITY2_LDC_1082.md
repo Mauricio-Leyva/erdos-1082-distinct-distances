@@ -1,214 +1,219 @@
-# Prioridad 2 resuelta: LDC incondicional y mejora lineal sin “sin 4 concíclicos”
+# Priority 2 solved: unconditional LDC and linear improvement without “no 4 concyclic”
 
-Fecha: 2026-12-21. Documento aditivo.
+Date: 2026-12-21. Additive document.
 
-Script de auditoría: `scripts/priority2_audit.py`.
-Material descargado: `results/pinned_distance_audit/` y los 22 módulos Lean
-en `lean/` (copia del cierre de 22 módulos de `solved-conjectures`).
+Audit script: `scripts/priority2_audit.py`.
+Downloaded material: `results/pinned_distance_audit/` and the 22 Lean modules
+in `lean/` (copy of the 22-module closure from `solved-conjectures`).
 
 ---
 
-## 0. Resultado
+## 0. Result
 
-La Prioridad 2 queda resuelta **en una forma más fuerte que la reducción al
-caso sin 4 concíclicos**: no hace falta reducir; existe una prueba
-Lean-verificada de una mejora lineal incondicional para conjuntos **sin tres
-colineales** (con tantos puntos concíclicos como se quiera).
+Priority 2 is solved **in a stronger form than the reduction to the
+case with no 4 concyclic**: no reduction is needed; there is a
+Lean-verified proof of an unconditional linear improvement for sets with **no three
+collinear** (with as many concyclic points as one likes).
 
-> **Teorema (Davis / Solved Conjectures, `erdos_1987_general_position`).**
-> Existen constantes absolutas \(\eta>0\) y \(N\) tales que, para todo
-> \(P\subset\mathbb R^2\) finito con \(n=|P|\ge N\) y **sin tres puntos
-> colineales** (sin restricción sobre puntos concíclicos),
+> **Theorem (Davis / Solved Conjectures, `erdos_1987_general_position`).**
+> There exist absolute constants \(\eta>0\) and \(N\) such that, for every
+> finite \(P\subset\mathbb R^2\) with \(n=|P|\ge N\) and **no three collinear
+> points** (with no restriction on concyclic points),
 > \[
 >   \sum_{x\in P} d_P(x) > \Bigl(\frac13+\eta\Bigr)n^2,
 >   \qquad
 >   \exists\,x\in P:\ d_P(x)>\Bigl(\frac13+\eta\Bigr)n,
 > \]
-> donde \(d_P(x)=|\{|x-y|:y\in P\setminus\{x\}\}|\).
+> where \(d_P(x)=|\{|x-y|:y\in P\setminus\{x\}\}|\).
 
-Como \(d(P)\ge d_P(x)\) para todo \(x\in P\), se obtiene inmediatamente
+Since \(d(P)\ge d_P(x)\) for all \(x\in P\), we obtain immediately
 \[
   \boxed{\ d(P)>\Bigl(\frac13+\eta\Bigr)n\quad(n\ge N)\ }
 \]
-**sin la hipótesis “sin 4 concíclicos”**. Además, insertando esto en la
-identidad exacta de defecto se obtiene el **LDC incondicional**:
+**without the hypothesis “no 4 concyclic”**. Moreover, inserting this in the
+exact defect identity gives the **unconditional LDC**:
 \[
   \boxed{\ F(P)=2D_T+S_a+S_r\ \ge\ 12\eta\,n^2-C\,n
-  \qquad\text{para todo }n\ge2,\ }
+  \qquad\text{for all }n\ge2,\ }
   \tag{LDC}
 \]
-con \(C=\max\{8,\,12\eta N\}\) (constantes positivas, posiblemente no
-explícitas). En particular, ya no hay hipótesis condicional en el LDC.
+with \(C=\max\{8,\,12\eta N\}\) (positive constants, possibly not
+explicit). In particular, there is no longer any conditional hypothesis in the LDC.
 
-**Estado:** el teorema de distancias ancladas está verificado en Lean 4
-(`ErdosPinnedDistances.erdos_1987_general_position`, 22 módulos, axiomas
-estándar `propext`, `Classical.choice`, `Quot.sound`). La implicación a (LDC)
-es algebraica exacta y está comprobada en `scripts/priority2_audit.py`. El
-artículo no ha pasado revisión externa (el propio repositorio lo declara);
-las constantes \(\eta,N\) son no explícitas. La prueba es de un equipo
-externo (Cinna Davis / Solved Conjectures); aquí se audita y se traduce a
-nuestras definiciones.
+**Status:** the pinned distances theorem is verified in Lean 4
+(`ErdosPinnedDistances.erdos_1987_general_position`, 22 modules, standard
+axioms `propext`, `Classical.choice`, `Quot.sound`). The implication to (LDC)
+is exact algebra and is checked in `scripts/priority2_audit.py`. The
+paper has not passed external review (the repository itself states this);
+the constants \(\eta,N\) are not explicit. The proof is by an external
+team (Cinna Davis / Solved Conjectures); here it is audited and translated into
+our definitions.
 
 ---
 
-## 1. Consecuencia exacta para nuestras definiciones
+## 1. Exact consequence for our definitions
 
-Recordamos la identidad exacta de `LOWER_BOUND_1082.md` §II.1, válida para
-todo \(P\) sin tres colineales (no requiere nada sobre círculos):
+Recall the exact identity of `LOWER_BOUND_1082.md` §II.1, valid for
+every \(P\) with no three collinear (it requires nothing about circles):
 \[
   F(P)=2D_T+S_a+S_r
       =4n(3d-n)-8n+4m_\Delta+6h. \tag{1}
 \]
 
-Por el teorema, para \(n\ge N\),
+By the theorem, for \(n\ge N\),
 \[
   d(P)\ge d_P(x)>\Bigl(\frac13+\eta\Bigr)n
   \quad\Longrightarrow\quad
   3d(P)-n>3\eta n .
 \]
-Insertando en (1), y usando \(m_\Delta,h\ge0\),
+Inserting in (1), and using \(m_\Delta,h\ge0\),
 \[
   F(P)>4n\cdot 3\eta n-8n
       =12\eta\,n^2-8n. \tag{2}
 \]
-Para \(2\le n<N\) se tiene \(F(P)\ge0\): en efecto, bajo “sin 3
-colineales” cada par tiene a lo sumo 2 ápices, luego \(T\le2\binom n2=n(n-1)\)
-y \(D_T=n(n-1)-T\ge0\); y \((r-3)(r-4)\ge0\) para todo entero \(r\ge0\), así
-que \(S_r,S_a\ge0\). Por tanto, tomando \(C=\max\{8,12\eta N\}\),
+For \(2\le n<N\) we have \(F(P)\ge0\): indeed, under “no 3
+collinear” each pair has at most 2 apexes, so \(T\le2\binom n2=n(n-1)\)
+and \(D_T=n(n-1)-T\ge0\); and \((r-3)(r-4)\ge0\) for every integer \(r\ge0\), so
+\(S_r,S_a\ge0\). Hence, taking \(C=\max\{8,12\eta N\}\),
 \[
   F(P)\ge 12\eta\,n^2-Cn
 \]
-para todo \(n\ge2\). Esto es (LDC) con
+for all \(n\ge2\). This is (LDC) with
 \[
   \alpha=12\eta>0,\qquad C=\max\{8,12\eta N\}.
 \]
-Por la equivalencia de `LOWER_BOUND_1082.md` §II.2, también
+By the equivalence of `LOWER_BOUND_1082.md` §II.2, also
 \[
   d(P)\ge\Bigl(\frac13+\eta\Bigr)n-O(1).
 \]
 
 ---
 
-## 2. Auditoría de la prueba del teorema
+## 2. Audit of the proof of the theorem
 
-La prueba escrita está en `results/pinned_distance_audit/PROOF.md`
-(12 KB, autocontenida) y su revisión independiente en `REVIEW.md`. Resumen
-de los pasos verificados:
+The written proof is in `results/pinned_distance_audit/PROOF.md`
+(12 KB, self-contained) and its independent review in `REVIEW.md`. Summary
+of the verified steps:
 
-1. **Doble conteo de clases de radio.** Para cada pin \(x\in P\) y cada radio
-   ocupado \(r>0\), sea \(t=t(x,r)=|\{y\in P\setminus\{x\}:|x-y|=r\}|\).
-   Entonces
+1. **Double counting of radius classes.** For each pin \(x\in P\) and each occupied
+   radius \(r>0\), let \(t=t(x,r)=|\{y\in P\setminus\{x\}:|x-y|=r\}|\).
+   Then
    \[
      \sum t=n(n-1),\qquad \sum t(t-1)\le 2n(n-1),
    \]
-   porque los pines equidistantes de un par ordenado \((y_1,y_2)\) yacen en
-   la mediatriz y no hay 3 colineales (a lo sumo 2). Por tanto
+   because the pins equidistant from an ordered pair \((y_1,y_2)\) lie on
+   the perpendicular bisector and no 3 are collinear (at most 2). Hence
    \[
      0\le \sum(t-3)^2
        =\sum t(t-1)-5\sum t+9\sum_{x\in P}d_P(x)
        \le 9\sum_{x\in P}d_P(x)-3n(n-1). \tag{3}
    \]
-   Si se intenta un contraejemplo con \(\sum_x d_P(x)\le(1/3+o(1))n^2\),
-   (3) da \(\sum(t-3)^2=o(n^2)\). Como \(t\le4(t-3)^2\) para todo entero
-   positivo \(t\ne3\), el número \(E\) de pares ordenados (pin, base) fuera de
-   clases de tamaño 3 es \(o(n^2)\).
+   If one attempts a counterexample with \(\sum_x d_P(x)\le(1/3+o(1))n^2\),
+   (3) gives \(\sum(t-3)^2=o(n^2)\). Since \(t\le4(t-3)^2\) for every positive
+   integer \(t\ne3\), the number \(E\) of ordered pairs (pin, base) outside
+   classes of size 3 is \(o(n^2)\).
 
-2. **Cuádruplas buenas y marginales.** Cuádrupla buena ordenada:
-   \((x;y_1,y_2,y_3)\) con \(x\) el pin y \(\{y_1,y_2,y_3\}\) exactamente la
-   clase de radio de \(x\). Hay \(Q=2(n(n-1)-E)=2n^2-o(n^2)\). Para
-   cualquiera de las 6 proyecciones a dos coordenadas, cada par tiene a lo
-   sumo 2 completaciones. Por tanto, si \(q_n\) es la ley uniforme en las
-   cuádruplas buenas y \(s_n\) la medida empírica uniforme en \(P\), cada
-   marginal bidimensional de \(q_n\) está a distancia de variación total
-   \(o(1)\) de \(s_n\otimes s_n\).
+2. **Good quadruples and marginals.** Ordered good quadruple:
+   \((x;y_1,y_2,y_3)\) with \(x\) the pin and \(\{y_1,y_2,y_3\}\) exactly the
+   radius class of \(x\). There are \(Q=2(n(n-1)-E)=2n^2-o(n^2)\). For
+   any of the 6 projections to two coordinates, each pair has at
+   most 2 completions. Hence, if \(q_n\) is the uniform law on the
+   good quadruples and \(s_n\) the uniform empirical measure on \(P\), each
+   two-dimensional marginal of \(q_n\) is at total variation distance
+   \(o(1)\) from \(s_n\otimes s_n\).
 
-3. **Disco mínimo y límite compacto.** Sea \(B\) un disco cerrado de radio
-   mínimo que contiene al menos \(2n/3\) puntos; por semejanza, \(B\) es el
-   disco unidad. Sea \(A=P\setminus 3B\). La desigualdad triangular impide
-   que, con una base en \(A\), el pin y otra base estén ambos en \(B\).
-   Contando cuádruplas buenas se obtiene \(n|A|\le3(n+E)\), luego
-   \(|A|=o(n)\). Se retienen los puntos en \(3B\) y las cuádruplas buenas con
-   todas sus coordenadas en \(3B\); se pierden \(o(n^2)\) cuádruplas. Además,
-   por minimalidad de \(B\), todo disco abierto de radio \(1/2\) tiene masa
-   \(s_n\le3/4\). Pasando a una subsucesión débil, se obtienen medidas
-   límite \(\mu\) (soporte compacto \(K\subset3B\)) y \(q\) en \((3B)^4\), con
-   todas las marginales bidimensionales de \(q\) iguales a \(\mu\otimes\mu\),
-   y con la relación cerrada \(|X-Y_1|=|X-Y_2|=|X-Y_3|\). Además \(K\) no es
-   un punto.
+3. **Minimal disc and compact limit.** Let \(B\) be a closed disc of minimum
+   radius containing at least \(2n/3\) points; by similarity, \(B\) is the
+   unit disc. Let \(A=P\setminus 3B\). The triangle inequality prevents
+   the pin and another base from both being in \(B\) when one base is in \(A\).
+   Counting good quadruples gives \(n|A|\le3(n+E)\), so
+   \(|A|=o(n)\). We keep the points in \(3B\) and the good quadruples with
+   all their coordinates in \(3B\); \(o(n^2)\) quadruples are lost. Moreover,
+   by minimality of \(B\), every open disc of radius \(1/2\) has mass
+   \(s_n\le3/4\). Passing to a weak subsequence, we obtain limit
+   measures \(\mu\) (compact support \(K\subset3B\)) and \(q\) on \((3B)^4\), with
+   all the two-dimensional marginals of \(q\) equal to \(\mu\otimes\mu\),
+   and with the closed relation \(|X-Y_1|=|X-Y_2|=|X-Y_3|\). Moreover \(K\) is not
+   a point.
 
-4. **Bases distintas y obstrucciones de soporte.** Como las marginales son
-   \(\mu\otimes\mu\), las colisiones entre bases solo ocurren en el evento
-   diagonal \(X=Y_1\), que fuerza las cuatro coordenadas iguales. Así, si
-   \(X\ne Y_1\), las tres bases son distintas casi seguramente.
-   - Si \(K\) fuera finito, para todo par distinto \(x,y\in K\) el pin \(x\)
-     tendría al menos 3 puntos de \(K\) a distancia \(|x-y|\); en particular
-     todo extremo de un diámetro tendría grado \(\ge3\) en el grafo de
-     diámetros, imposible en el plano (lema elemental de diámetro).
-   - Si \(K\) estuviera contenido en un círculo (junto con su centro), un
-     círculo centrado en \(x\) corta al círculo soporte en a lo sumo 2
-     puntos, salvo el caso del centro, que también fuerza soporte finito.
-   Ambas alternativas contradicen \(K\) infinito/no trivial.
+4. **Distinct bases and support obstructions.** Since the marginals are
+   \(\mu\otimes\mu\), collisions between bases only occur on the diagonal
+   event \(X=Y_1\), which forces all four coordinates to be equal. Thus, if
+   \(X\ne Y_1\), the three bases are distinct almost surely.
+   - If \(K\) were finite, for every distinct pair \(x,y\in K\) the pin \(x\)
+     would have at least 3 points of \(K\) at distance \(|x-y|\); in particular
+     every endpoint of a diameter would have degree \(\ge3\) in the diameter
+     graph, impossible in the plane (elementary diameter lemma).
+   - If \(K\) were contained in a circle (together with its centre), a
+     circle centred at \(x\) meets the supporting circle in at most 2
+     points, except in the case of the centre, which also forces finite support.
+   - If \(K\) were contained in a line, a circle centred at a pin \(x\in K\) would
+     meet that line in at most 2 points, so there could not be three distinct
+     bases, although \(X\ne Y_1\) has positive probability.
 
-5. **Elevación al paraboloides y normalidad.** Sea
+   Hence \(K\) is infinite and is contained neither in a line nor in a circle
+   together with its centre.
+
+5. **Lift to the paraboloid and normality.** Let
    \(F(y)=(y_1,y_2,\|y\|^2)\), \(m=\mathbb E_\mu F(Y)\),
-   \(\Sigma=\operatorname{Cov}_\mu F(Y)\). Si \(\Sigma\) fuera singular, \(K\)
-   estaría en una recta o un círculo, ya excluidos; luego \(\Sigma\succ0\).
-   Con \(G=T^{-1}(F-m)\), \(T=\Sigma^{1/2}\), y
-   \(a_x=(-2x_1,-2x_2,1)\), se tiene
-   \(a_x\cdot F(y)=\|y-x\|^2-\|x\|^2\); la igualdad de distancias hace que
-   \(G(Y_1),G(Y_2),G(Y_3)\) tengan la misma proyección sobre
-   \(e_X=Ta_X/\|Ta_X\|\). Para \(U=(G(Y_1)+G(Y_2)+G(Y_3))/3\):
+   \(\Sigma=\operatorname{Cov}_\mu F(Y)\). If \(\Sigma\) were singular, \(K\)
+   would lie on a line or a circle, already excluded; so \(\Sigma\succ0\).
+   With \(G=T^{-1}(F-m)\), \(T=\Sigma^{1/2}\), and
+   \(a_x=(-2x_1,-2x_2,1)\), we have
+   \(a_x\cdot F(y)=\|y-x\|^2-\|x\|^2\); the equality of distances makes
+   \(G(Y_1),G(Y_2),G(Y_3)\) have the same projection onto
+   \(e_X=Ta_X/\|Ta_X\|\). For \(U=(G(Y_1)+G(Y_2)+G(Y_3))/3\):
    \[
      \mathbb E\|U\|^2=1,\qquad
      \mathbb E(U\cdot e_X)^2=1.
    \]
-   La segunda igualdad usa que \(U\cdot e_X=G(Y_1)\cdot e_X\), que \(X\) es
-   independiente de \(Y_1\) y que \(\operatorname{Cov}G(Y_1)=I\). Como
-   \((U\cdot e_X)^2\le\|U\|^2\), se tiene igualdad casi segura:
-   \(U\parallel e_X\). Pasando al límite diagonal
-   \(X,Y_1,Y_2,Y_3\to x\in K\) (posible porque \(\mu\) da masa positiva a
-   todo entorno de \(x\)), resulta
+   The second equality uses that \(U\cdot e_X=G(Y_1)\cdot e_X\), that \(X\) is
+   independent of \(Y_1\) and that \(\operatorname{Cov}G(Y_1)=I\). Since
+   \((U\cdot e_X)^2\le\|U\|^2\), equality holds almost surely:
+   \(U\parallel e_X\). Passing to the diagonal limit
+   \(X,Y_1,Y_2,Y_3\to x\in K\) (possible because \(\mu\) gives positive mass to
+   every neighbourhood of \(x\)), we get
    \[
      \Sigma^{-1}(F(x)-m)\parallel a_x
      \quad\Longleftrightarrow\quad
      \nabla q(x)=0,\qquad
      q(x)=(F(x)-m)^{\mathsf T}\Sigma^{-1}(F(x)-m).
    \]
-   Es decir, todo \(x\in K\) es punto crítico de \(q\).
+   That is, every \(x\in K\) is a critical point of \(q\).
 
-6. **Clasificación de los puntos críticos de \(q\).** El término principal
-   de \(q\) es \(a\|x\|^4\) con \(a>0\) y el cúbico es \((b\cdot x)\|x\|^2\).
-   Tras trasladar para eliminar el cúbico y normalizar, las ecuaciones
-   críticas son
+6. **Classification of the critical points of \(q\).** The leading term
+   of \(q\) is \(a\|x\|^4\) with \(a>0\) and the cubic one is \((b\cdot x)\|x\|^2\).
+   After translating to eliminate the cubic term and normalising, the critical
+   equations are
    \[
      (s-b)x+my=u,\qquad mx+(s-c)y=v,\qquad s=x^2+y^2.
    \]
-   Con \(D(s)=(s-b)(s-c)-m^2\), todo punto crítico satisface
+   With \(D(s)=(s-b)(s-c)-m^2\), every critical point satisfies
    \[
      sD(s)^2-(u(s-c)-mv)^2-(v(s-b)-mu)^2=0.
    \]
-   El miembro izquierdo es un polinomio mónico de grado 5 en \(s\); por
-   tanto hay finitos valores de \(s\), y para cada uno la intersección de
-   dos rectas con el círculo \(x^2+y^2=s\) da a lo sumo 2 puntos, salvo el
-   caso de rango 0 (\(m=0,b=c,u=v=0\)), en el que el lugar crítico es un
-   círculo (más su centro). Así, el conjunto de puntos críticos es finito o
-   está contenido en un círculo junto con su centro: contradicción con el
-   paso 4. Por tanto no existe la sucesión contraejemplo y el teorema vale.
+   The left-hand side is a monic polynomial of degree 5 in \(s\); hence
+   there are finitely many values of \(s\), and for each one the intersection of
+   two lines with the circle \(x^2+y^2=s\) gives at most 2 points, except in the
+   rank 0 case (\(m=0,b=c,u=v=0\)), in which the critical locus is a
+   circle (plus its centre). Thus the set of critical points is finite or
+   is contained in a circle together with its centre: a contradiction with
+   step 4. Hence the counterexample sequence does not exist and the theorem holds.
 
-Los pasos algebraicos 1 y 6 están comprobados exactamente en
+The algebraic steps 1 and 6 are checked exactly in
 `scripts/priority2_audit.py`.
 
 ---
 
-## 3. Verificación ejecutada
+## 3. Verification run
 
-### 3.1 Auditoría de fuentes y álgebra
+### 3.1 Audit of sources and algebra
 
-Comando:
+Command:
 ```
 python -I scripts\priority2_audit.py
 ```
-Salida:
+Output:
 ```
 sources OK: 22/22 SHA-256 match receipt; no sorry/axiom/native_decide; endpoints present
 counting algebra OK: (t-3)^2 = t(t-1)-5t+9; t <= 4(t-3)^2 for 1<=t<20000, t!=3
@@ -216,17 +221,17 @@ quartic elimination OK: monic degree-5 polynomial; identity verified on rational
 LDC implication OK: F >= 12*eta*n^2 - C*n, C=max(8,12*eta*N), all n>=2
 PRIORITY 2 AUDIT PASSED (source, algebra, implication)
 ```
-El recibo `results/pinned_distance_audit/general_position_receipt.json`
-(commit `7ab4f7d87840`) declara `status: PASS`, 22 módulos, 270
-declaraciones (216 teoremas) y axiomas permitidos `propext`,
-`Classical.choice`, `Quot.sound`. Los 22 ficheros Lean descargados tienen
-SHA-256 idéntico al recibo.
+The receipt `results/pinned_distance_audit/general_position_receipt.json`
+(commit `7ab4f7d87840`) declares `status: PASS`, 22 modules, 270
+declarations (216 theorems) and allowed axioms `propext`,
+`Classical.choice`, `Quot.sound`. The 22 downloaded Lean files have
+SHA-256 identical to the receipt.
 
-También se ejecutó el comprobador finito incluido en el repositorio:
+The finite checker included in the repository was also run:
 ```
 python -I results\pinned_distance_audit\verify_finite.py
 ```
-Salida:
+Output:
 ```
 4 x 4 grid, all subsets of size at least three with no collinear triple
   sets: 4675
@@ -238,35 +243,35 @@ Two additional examples, including concentric classes of sizes 8 and 3
   diameter triples: 1
 ```
 
-### 3.2 Verificación Lean local
+### 3.2 Local Lean verification
 
-Ver sección 4 (reconstrucción local con Lean 4.35.0 completada con éxito).
+See section 4 (local rebuild with Lean 4.35.0 completed successfully).
 
 ---
 
-## 4. Resultado de la comprobación Lean local
+## 4. Result of the local Lean check
 
-Se usó el toolchain oficial `leanprover/lean4:v4.35.0` y se reconstruyó el cierre de 22 módulos del teorema
-(con Mathlib v4.35.0, revisión `56a005855e`).
+The official toolchain `leanprover/lean4:v4.35.0` was used and the 22-module closure of the theorem was rebuilt
+(with Mathlib v4.35.0, revision `56a005855e`).
 
-Comando:
+Command:
 ```
 lake build Conjectures.ErdosPinnedDistance
 ```
-Resultado (`results/lean_build_priority2.log`):
+Result (`results/lean_build_priority2.log`):
 ```
 ✔ [3617/3617] Built Conjectures.ErdosPinnedDistance (15s)
 Build completed successfully (3617 jobs).
 lake build exit 0
 ```
-Solo aparecen avisos de imports de Mathlib; no hay errores.
+Only Mathlib import warnings appear; there are no errors.
 
-Comprobación de axiomas y declaración exacta (desde `lean/`,
+Check of axioms and exact statement (from `lean/`,
 `CheckErdosPinned.lean`):
 ```
 lake env lean -DwarningAsError=true CheckErdosPinned.lean
 ```
-Salida (`results/lean_check_priority2.log`):
+Output (`results/lean_check_priority2.log`):
 ```
 'ErdosPinnedDistances.erdos_1987_general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
 ErdosPinnedDistances.erdos_1987_general_position : ∃ η N,
@@ -277,47 +282,47 @@ ErdosPinnedDistances.erdos_1987_general_position : ∃ η N,
           (1 / 3 + η) * ↑P.card ^ 2 < ∑ x ∈ P, ↑(ErdosPinnedDistances.pinnedCount P x) ∧
             ∃ x ∈ P, (1 / 3 + η) * ↑P.card < ↑(ErdosPinnedDistances.pinnedCount P x)
 ```
-El enunciado cuantificado no contiene `NoFourCocircular`; solo
-`NoThreeCollinear P`. Los únicos axiomas son los tres estándar de Lean;
-no hay `sorry`, `admit`, `native_decide` ni axiomas propios en los 22
-módulos.
+The quantified statement does not contain `NoFourCocircular`; only
+`NoThreeCollinear P`. The only axioms are the three standard Lean ones;
+there is no `sorry`, `admit`, `native_decide` or custom axiom in the 22
+modules.
 
 ---
 
-## 5. Qué cambia para Erdős #1082 y qué no
+## 5. What changes for Erdős #1082 and what does not
 
-**Lo que queda cerrado:**
-- La Prioridad 2 ya no es un hueco: el **LDC incondicional** (LDC) vale para
-  todo conjunto sin tres colineales, sin hipótesis alguna sobre puntos
-  concíclicos.
-- La mejora lineal **incondicional** \(d(P)>(1/3+\eta)n\) para \(n\ge N\)
-  queda probada (con \(\eta>0\) absoluto no explícito).
-- La reducción al caso sin 4 concíclicos deja de ser necesaria; el teorema
-  de distancias ancladas prueba directamente el caso general.
+**What is now closed:**
+- Priority 2 is no longer a gap: the **unconditional LDC** (LDC) holds for
+  every set with no three collinear, with no hypothesis at all on concyclic
+  points.
+- The **unconditional** linear improvement \(d(P)>(1/3+\eta)n\) for \(n\ge N\)
+  is proved (with \(\eta>0\) absolute, not explicit).
+- The reduction to the case with no 4 concyclic is no longer necessary; the
+  pinned distances theorem proves the general case directly.
 
-**Lo que NO queda resuelto:**
-- Erdős #1082 pide \(d(P)\ge\lfloor n/2\rfloor\), muy por encima de
-  \((1/3+\eta)n\). El teorema no da una constante numérica y no alcanza
+**What is NOT solved:**
+- Erdős #1082 asks for \(d(P)\ge\lfloor n/2\rfloor\), far above
+  \((1/3+\eta)n\). The theorem does not give a numerical constant and does not reach
   \(n/2\).
-- El caso finito \(n=18,d=8\) sigue dependiendo de `H_BOUND_1082.md` y del
-  análisis del casco convexo.
-- No se obtiene una constante explícita \(\eta\) de la prueba (la prueba da
-  existencia por contradicción/compactidad).
+- The finite case \(n=18,d=8\) does not follow from this theorem either. It was
+  open when this was written and was closed later in `N18_GENERAL_1082.md`.
+- No explicit constant \(\eta\) is obtained from the proof (the proof gives
+  existence by contradiction/compactness).
 
 ---
 
-## 6. Archivos
+## 6. Files
 
-- `scripts/priority2_audit.py`: auditoría de hashes, álgebra y deducción.
+- `scripts/priority2_audit.py`: audit of hashes, algebra and deduction.
 - `results/pinned_distance_audit/`: `PROOF.md`, `REVIEW.md`, `README.md`,
-  `FORMALIZATION.md`, `AUDIT.md`, recibo y `TargetAudit.lean` descargados.
-- `lean/`: 22 módulos de `1337isnot1337/solved-conjectures` (commit
-  `7ab4f7d87840`, licencia MIT en `lean/LICENSE-solved-conjectures`), con
-  `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` (Lean 4.35.0) y
-  `CheckErdosPinned.lean`. Los SHA-256 coinciden con el recibo.
-- `results/lean_build_priority2.log`: salida de `lake build
+  `FORMALIZATION.md`, `AUDIT.md`, receipt and `TargetAudit.lean`, downloaded.
+- `lean/`: 22 modules from `1337isnot1337/solved-conjectures` (commit
+  `7ab4f7d87840`, MIT licence in `lean/LICENSE-solved-conjectures`), with
+  `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` (Lean 4.35.0) and
+  `CheckErdosPinned.lean`. The SHA-256 hashes match the receipt.
+- `results/lean_build_priority2.log`: output of `lake build
   Conjectures.ErdosPinnedDistance` (exit 0, 3617 jobs).
-- `results/lean_check_priority2.log`: salida de
-  `lake env lean ... CheckErdosPinned.lean` con `#print axioms` y `#check`.
-- `results/pinned_distance_audit/verify_finite.py` y su salida (4x4 grid,
-  4675 conjuntos, 4944 cuádruplas ordenadas).
+- `results/lean_check_priority2.log`: output of
+  `lake env lean ... CheckErdosPinned.lean` with `#print axioms` and `#check`.
+- `results/pinned_distance_audit/verify_finite.py` and its output (4x4 grid,
+  4675 sets, 4944 ordered quadruples).
