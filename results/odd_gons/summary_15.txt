@@ -1,0 +1,13 @@
+15 points, at most 7 lengths: 369553 patterns of 6 points left (6549 s)
+   7 points: 2254771 patterns
+   8 points: 1924 patterns
+   9 points: 202 patterns
+   10 points: 54 patterns
+   11 points: 19 patterns
+   12 points: 7 patterns
+   13 points: 3 patterns
+   14 points: 1 patterns
+   15 points: 1 patterns
+   growth: 26088 s
+15 points: 1 patterns left, 1 of them the pattern of the regular 15-gon
+ONLY THE REGULAR POLYGON
