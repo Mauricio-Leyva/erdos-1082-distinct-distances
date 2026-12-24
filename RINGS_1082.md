@@ -134,6 +134,8 @@ $$X=\tfrac12\bigl(|G|+|G\cap\{0,\pi\}|\bigr)\ \ge\ \tfrac12|G|.$$
 
 Only the distances between the two circles were used. Nothing about collinearity or the ratio $R/r$ was used.
 
+**Lean.** `lean/chains/TwoRings.lean` proves, with the standard axioms only, that the points determine at least $|A-B|/2$ distances and hence at least $\lfloor n/2\rfloor$ whenever $|A-B|\ge a+b-1$ (case without the centre). Kneser's theorem, which gives that inequality for aperiodic $A-B$, is not in Mathlib: there it is a hypothesis.
+
 **The periodic case.** Suppose $H=\mu_k$ with $k\ge2$, there is no centre, and $d(P)<\lfloor n/2\rfloor$. Let $E$ be the number of distances of $P$ that are not cross distances, and $\delta=(|A+H|-a)+(|B+H|-b)$, the number of points missing to make $P$ invariant under $\mu_k$. Then
 $$|A+H|+|B+H|-k\ \le\ |G|\ \le\ 2X\ \le\ 2\bigl(\lfloor n/2\rfloor-1-E\bigr)\ \le\ n-2-2E,$$
 so $\delta\le k-2-2E$. In words, $P$ is obtained from a set with rotational symmetry of order $k$ (and the same cross distances) by removing at most $k-2$ points, and at most $\frac{k-2}2$ of its distances are not cross distances. Moreover $3\le k\le n-2$:
@@ -175,3 +177,21 @@ In a counterexample, $n\ge k(M-1)+2$ (at most $k-2$ points are missing), so $M\l
 - `scripts/two_rings_search.py 8` tries **all** two-ring sets with angles in $\mathbb Z_N$ for $N\le8$ and $n\ge6$, with every radius ratio that makes a cross distance equal to a chord, or two chords equal. Collinear points are allowed. None has fewer than $\lfloor n/2\rfloor$ distances. The only ones with exactly $\lfloor n/2\rfloor$ are periodic (for example two equilateral triangles with $R/r=1+\sqrt3$).
 
 **What is new.** We have not found Theorem 4 in the literature, but the argument is elementary, so it may well be known. Unlike Theorem 1, it needs no lower bound on $n$.
+
+---
+
+## 9. More than two circles
+
+Let the points lie on $m\ge2$ circles centred at $0$, with radii $r_1<\dots<r_m$, angle sets $A_i$ and $a_i=|A_i|$. The distances between circles $i$ and $j$ are the values of $F_{ij}(\gamma)=r_i^2+r_j^2-2r_ir_j\cos\gamma$ on $A_i-A_j$.
+
+> **Proposition 8** (rational angles)**.** Suppose each $A_i$ is contained in a turned copy $\omega_i\mu_N$ of the $N$-th roots of unity (the same $N$ for all circles, any $N$). If $\frac{m-1}{2m}\,n\ \ge\ \frac m2+14\binom m2+22\,m\binom m2+44\binom{\binom m2}2$, then $d\ge\lfloor n/2\rfloor$. This holds for $n\ge236$ when $m=2$, $n\ge1121$ when $m=3$, $n\ge3398$ when $m=4$, and in general for $n$ of order $11m^4$, against $4096\,m^4$ for Theorem 1. Collinear points are allowed.
+
+*Proof.* The chords of circle $i$ lie in $E(r_i,r_i;1)$ and the distances between circles $i$ and $j$ in $E(r_i,r_j;\omega_i\bar\omega_j)$, with $\xi\in\mu_N$. These $m+\binom m2$ sets have pairwise different pairs of radii, so by Lemma 1 of `SYMMETRY_THEOREM_1082.md` two chord sets share at most 14 values, a chord set and a cross set at most 22, and two cross sets at most 44. From one point of each circle there are at least $\lceil\frac{a_i-1}2\rceil$ chords, $\frac{n-m}2$ in total, and if circle $L$ is the largest, one point of each other circle sees it at at least $a_L/2\ge\frac n{2m}$ distances. So $d\ge\frac{n-m}2+\frac{(m-1)n}{2m}-(\text{overlaps})$. $\square$
+
+**Arbitrary angles: the obstacle.** For two circles, Theorem 4 used only the cross distances. For three circles, Kneser's theorem gives $|F_{ij}(A_i-A_j)|\ge\frac{a_i+a_j-1}2$ for every pair whose difference set is aperiodic, so the three cross sets add up to at least $n-\frac32$. Fewer than $\lfloor n/2\rfloor$ distances would need about $n/2$ coincidences between cross sets of *different* pairs. A coincidence between pairs $(1,2)$ and $(1,3)$ is a solution of
+$$\cos\gamma'=\lambda\cos\gamma+\mu,\qquad \gamma\in A_1-A_2,\ \gamma'\in A_1-A_3,\qquad \lambda=\frac{r_2}{r_3},\ \mu=\frac{r_3^2-r_2^2}{2r_1r_3}.$$
+When the angles are rational, Beukers–Smyth bounds the solutions by a constant (that is Proposition 8). For arbitrary angles this is a sum–product question: an affine image of the cosines of one difference set meeting the cosines of another. Expansion theorems of Elekes–Rónyai type bound such coincidences by $o(n)$, but only for large $n$ and without useful constants. We have not proved anything here.
+
+> **Conjecture (three circles).** If the difference sets of all three pairs are aperiodic, the cross distances alone number at least $\lfloor n/2\rfloor$.
+
+`scripts/three_rings_random.py` tests 15 240 sets with angles in $\mathbb Z_N$, $N\le16$, and radii chosen so that a cross distance of one pair equals one of another pair. In every set with three aperiodic pairs the cross distances number at least $\lfloor n/2\rfloor$, with equality only for $n=4$. This is weak evidence: random sets have few coincidences.
