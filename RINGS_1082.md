@@ -8,6 +8,8 @@ Date: 2026-12-22. $P$ is a set of $n$ points in the plane. Three collinear point
 
 > **Theorem 3.** In a counterexample to Q1, any two circles with at least $4n^{3/4}$ points each are **concentric**. (This says something from $n\approx4\cdot10^3$ on.)
 
+> **Theorem 4** (§8, added 2026-12-24)**.** Let $P$ be a set of $n$ points on two concentric circles, with angle sets $A$ (inner circle) and $B$ (outer circle). If the difference set $A-B$ is not invariant under any nontrivial rotation, then $P$ determines at least $\lfloor n/2\rfloor$ distances, for **every** $n$ and even with collinear points. The same holds with the centre added, if $n$ is odd.
+
 > **Corollary.** In a counterexample to Q1:
 > 1. all circles with at least $8n^{3/4}$ points have the same centre, and removing fewer than $3n^{15/16}$ points leaves none of them;
 > 2. if $n\ge3\cdot10^{12}$, more than $\frac1{16}n^{1/4}$ circles, with any centres, are needed to cover the points.
@@ -114,3 +116,62 @@ The best bound we know for sets with no three collinear is $\tfrac4{11}(n-1)$ ([
 - Lemma 3 and the count of bad incidences on pairs of non-concentric circles of $\mathbb Z^2$, with integers. It only sees the intersections that fall on lattice points, not all those of the curves.
 
 The reviewer also counted the intersections on the whole torus for 144 682 pairs of good curves of §5, with small integer vectors $p,p'$, and there were never more than 4. They were counted by sign changes, so tangencies are not seen.
+
+---
+
+## 8. Two concentric circles, for every $n$ (Theorem 4)
+
+Let the circles have radii $r<R$ and centre $0$, let $A,B\subset\mathbb T=\mathbb R/2\pi\mathbb Z$ be the angles of the points on them, $a=|A|$, $b=|B|$, $a,b\ge1$ (with one circle the bound is classical: from one point, each distance occurs at most twice), and $G=A-B$.
+
+**Cross distances depend only on the angle.** For $x=re^{i\theta}$ and $y=Re^{i\varphi}$,
+$$|x-y|^2=r^2+R^2-2rR\cos(\theta-\varphi).$$
+So the distances between the two circles are the values of $\cos$ on $G$, and $\cos\gamma=\cos\gamma'$ only if $\gamma'=\pm\gamma$. Their number is
+$$X=\tfrac12\bigl(|G|+|G\cap\{0,\pi\}|\bigr)\ \ge\ \tfrac12|G|.$$
+
+**Kneser's theorem** (for finite subsets of any abelian group): if $H$ is the stabilizer of $G$, the group of rotations $h$ with $G+h=G$, then $|A-B|\ge|A+H|+|B+H|-|H|$. In $\mathbb T$, $H$ is the group $\mu_k$ of rotations by multiples of $2\pi/k$.
+
+**Proof of Theorem 4.** If $H$ is trivial, $|G|\ge a+b-1$. Without the centre, $n=a+b$ and $X\ge\frac{n-1}2$, so $X\ge\lceil\frac{n-1}2\rceil=\lfloor n/2\rfloor$. With the centre, $n=a+b+1$ and $X\ge\frac{n-2}2$, which is $\lfloor n/2\rfloor$ after rounding up when $n$ is odd. $\square$
+
+Only the distances between the two circles were used. Nothing about collinearity or the ratio $R/r$ was used.
+
+**The periodic case.** Suppose $H=\mu_k$ with $k\ge2$, there is no centre, and $d(P)<\lfloor n/2\rfloor$. Let $E$ be the number of distances of $P$ that are not cross distances, and $\delta=(|A+H|-a)+(|B+H|-b)$, the number of points missing to make $P$ invariant under $\mu_k$. Then
+$$|A+H|+|B+H|-k\ \le\ |G|\ \le\ 2X\ \le\ 2\bigl(\lfloor n/2\rfloor-1-E\bigr)\ \le\ n-2-2E,$$
+so $\delta\le k-2-2E$. In words, $P$ is obtained from a set with rotational symmetry of order $k$ (and the same cross distances) by removing at most $k-2$ points, and at most $\frac{k-2}2$ of its distances are not cross distances. Moreover $3\le k\le n-2$:
+- $k=2$ would give $\delta=E=0$, so $B$ would contain two opposite points, and their distance $2R$ is larger than every cross distance ($\le R+r$) and every chord of the inner circle ($\le2r$): then $E\ge1$, a contradiction;
+- $k\le|G|\le n-2$ because $G$ is a union of cosets of $\mu_k$.
+
+Two more facts. First, write $\alpha=|A+H|/k$ and $\beta=|B+H|/k$ for the numbers of cosets of $\mu_k$ met by $A$ and $B$, and $G_1$ for the image of $G$ under $\theta\mapsto k\theta$, so that $|G|=k|G_1|$. Kneser's theorem in the quotient gives $|G_1|\ge\alpha+\beta-1$, and the chain above gives $k|G_1|\le k(\alpha+\beta)-2$, so $|G_1|=\alpha+\beta-1$ **exactly**: the images of $A$ and $B$ form a critical pair with trivial stabilizer. Second, for sets with no three collinear points Q1 is known for $n\le25$, so for them only $n\ge26$ matters.
+
+**Lemma (large ratio).** If $R>3r$, every set on the two circles, periodic or not, determines at least $\lfloor n/2\rfloor$ distances. *Proof.* The chords of the inner circle are at most $2r<R-r$, and every cross distance is at least $R-r$. The $a$ points of the inner circle determine at least $\lceil\frac{a-1}2\rceil$ chords (from one of them, each length occurs at most twice). One inner point sees the $b$ outer points at $b$ angles, so with at least $\lceil b/2\rceil$ cross distances. In total $d\ge\frac{a-1}2+\frac b2=\frac{n-1}2$. $\square$ (Checked on 20 000 random sets by `scripts/two_rings_ratio.py`.)
+
+So a counterexample on two circles must be **almost symmetric**, with $R\le3r$, and with $n\ge26$ if no three of its points are collinear. This is the case where the known extremal sets live: Harborth's 8 points (two squares, $k=4$) and the sets of `SINGLE_POINT_1082.md` that refute Q2. Closing it would need the cyclotomic arguments of `SYMMETRY_THEOREM_1082.md`, adapted to sets with a few points missing. **It is not done.** The structure of critical pairs (Kemperman's theorem) splits it further: one of the rings meets a single coset ($\alpha=1$ or $\beta=1$); or the images of $A$ and $B$ are arithmetic progressions with a common difference, so that $P$ is, up to missing points, a stack of regular $k$-gons turned by equal steps; or the sum set is a finite subgroup minus one element. The first subcase is now closed:
+
+> **Proposition 5.** Let $A$ be a set of vertices of a regular $k$-gon of radius $r$ and $B$ a set of vertices of a regular $k$-gon of radius $R\ne r$ with the same centre, $k\ge3$, such that $A-B$ is a whole coset of $\mu_k$. Then $A\cup B$ determines at least $\lfloor n/2\rfloor$ distances. (No hypothesis on collinearity.)
+
+*Proof.* We may take $r=1$, $R=\rho\in(1,3]$ (Lemma above), and the outer polygon turned by $c$. The cross distances are the $X\ge\lceil k/2\rceil$ values of $1+\rho^2-2\rho\cos(c+2\pi m/k)$. Let $J_A$, $J_B$ be the sets of gaps $j\in\{1,\dots,\lfloor k/2\rfloor\}$ present in $A$ and in $B$; $|J_A|\ge\lceil\frac{a-1}2\rceil$ and $|J_B|\ge\lceil\frac{b-1}2\rceil$. Let $T(c,\rho)$ be the number of coincidences: gaps whose inner chord $4\sin^2(\pi j/k)$ is a cross distance, gaps whose outer chord $4\rho^2\sin^2(\pi j/k)$ is a cross distance, and pairs $(i,j)$ with $\sin^2(\pi i/k)=\rho^2\sin^2(\pi j/k)$. Then
+$$d\ \ge\ X+|J_A|+|J_B|-T\ \ge\ \lceil k/2\rceil+\lfloor n/2\rfloor-1-T,$$
+so $T\le\lceil k/2\rceil-1$ is enough.
+- **$k\ge117$.** The three families of values are the sets $E(1,1;1)$, $E(\rho,\rho;1)$ and $E(1,\rho;e^{-ic})$ of Lemma 1 of `SYMMETRY_THEOREM_1082.md`, with three different pairs of radii, so $T\le22+22+14=58\le\lceil k/2\rceil-1$. This uses Beukers–Smyth, with the caveat of that note (the statement was taken from the abstract).
+- **$3\le k\le116$.** `rust/src/bin/two_gons.rs` finds every point $(c,\rho)$ where two of the curves $\{T\text{ has a coincidence}\}$ meet (scanning $\rho$ on a grid and bisecting), adds the lines $\rho=\sin(\pi i/k)/\sin(\pi j/k)$, the lines $c=0$, $c=\pi$ and a point on every curve, and evaluates $T$ there; between these points $T$ is smaller. For 108 values of $k$ the maximum of $T$ is at most $\lceil k/2\rceil-1$. For $k=4,5,6,8,10,12$ it is not, and at every point where it is too large the program tries every pair of gap sets (with the largest sets having them): $d\ge\lfloor n/2\rfloor$ always, with equality for $k=4,6,12$ (for $k=4$ these include Harborth's set). The largest $T$ found is 17 ($k=60$, $c=0$, $\rho$ the golden ratio). Runs with grids of 4000 and 16 000 steps give the same maxima (`results/two_gons_log.txt`). Double precision, tolerance $10^{-9}$; a tangency of two curves between grid points could be missed, which is why two grids are used. $\square$
+
+> **Proposition 6.** Let $A$ and $B$ meet $\alpha$ and $\beta$ cosets of $\mu_k$, let $M=\alpha+\beta$, and suppose that $A-B$ is invariant under $\mu_k$. If $k\ge110M+46$, then $A\cup B$ determines at least $\lfloor n/2\rfloor$ distances.
+
+*Proof.* Take the largest group $\mu_{k'}\supseteq\mu_k$ that leaves $A-B$ invariant; it is enough to prove the claim for it, since $k'\ge k$ and the numbers of cosets can only drop, so we may assume that $\mu_k$ is the whole stabilizer. Then $A-B$ is a union of $L\ge M-1$ cosets (Kneser), so $X\ge kL/2$, and the cross distances lie in $L$ sets $E(1,\rho;\omega)$ of Lemma 1 of `SYMMETRY_THEOREM_1082.md`. Fix $x\in A$ and $y\in B$. The distances from $x$ to the rest of $A$ are at least $\lceil\frac{a-1}2\rceil$ and lie in $\alpha$ sets $E(1,1;\omega)$, one per coset; those from $y$ to the rest of $B$ are at least $\lceil\frac{b-1}2\rceil$ and lie in $\beta$ sets $E(\rho,\rho;\omega)$. The three kinds have different pairs of radii, so by Lemma 1 any two of these sets share at most 44 values. Hence
+$$d\ \ge\ \frac{kL}2+\Bigl\lfloor\frac n2\Bigr\rfloor-1-44\,(\alpha L+\beta L+\alpha\beta),$$
+and $L\bigl(\frac k2-44M\bigr)\ge44\alpha\beta+1$ follows from $L\ge M-1$, $\alpha\beta\le M^2/4$ and $k\ge110M+46$. $\square$
+
+In a counterexample, $n\ge k(M-1)+2$ (at most $k-2$ points are missing), so $M\le\frac{n-2}k+1$, and Proposition 6 applies as soon as $k\ge78+\sqrt{6084+110n}$, that is, $k$ of order at least $10.5\sqrt n$. Like Theorem 1 of `SYMMETRY_THEOREM_1082.md`, it uses Beukers–Smyth, but it does not need the set to be symmetric: a few points may be missing. It says something only for large $n$ (from about $n=300$, when that bound falls below $n-2$).
+
+> **Proposition 7** (rational angles)**.** If the points of each circle are vertices of a regular $N$-gon centred at $0$ (the same $N$ for both circles, the two polygons turned by any angle), and one circle carries at least 117 points, then $d\ge\lfloor n/2\rfloor$. (No hypothesis on collinearity; $N$ is arbitrary.)
+
+*Proof.* Now the inner chords, the outer chords and the cross distances lie in one set each, $E(1,1;1)$, $E(\rho,\rho;1)$ and $E(1,\rho;\omega)$, with $\xi\in\mu_N$. By Lemma 1 of `SYMMETRY_THEOREM_1082.md` they share at most $14+22+22=58$ values. From one inner point and one outer point there are at least $\lceil\frac{a-1}2\rceil$ and $\lceil\frac{b-1}2\rceil$ chords, and one point of the smaller circle sees the larger one at $\lceil\max(a,b)/2\rceil\ge59$ cross distances. So $d\ge\lfloor n/2\rfloor-1+59-58$. $\square$
+
+**Exhaustive search with rational angles.** `rust/src/bin/two_rings_zn.rs` takes every pair $A,B\subseteq\mathbb Z_N$ for $N\le14$ (with $0\in A$). When $X<\lfloor n/2\rfloor$ it tries every radius ratio at which some chord equals a cross distance or an inner chord equals an outer one (with the angles fixed, every ratio with a coincidence is a root of one of these equations), and one ratio without coincidences. Collinear points are allowed. **No set has fewer than $\lfloor n/2\rfloor$ distances.** Among the sets with $X<\lfloor n/2\rfloor$, the only extremal ones with $n\ge10$ are two regular pentagons with $R/r=\varphi^2$ and two regular hexagons with $R/r=\sqrt3$ (a piece of the triangular lattice). `results/two_rings_zn_log.txt`; $N=15$ did not finish in 50 minutes.
+
+**Summary for two circles.** A counterexample on two concentric circles (without the centre) must have all of the following: $A-B$ invariant under $\mu_k$ with $3\le k<78+\sqrt{6084+110n}$; all but at most $k-2$ points of a set with that rotational symmetry; at most $\frac{k-2}2$ distances that are not cross distances; $R\le3r$; at least one ring meeting two or more cosets of $\mu_k$. By Theorem 1, two circles are already settled for $n\ge65\,536$, so the open part is **finite in $n$**: $26\le n<65\,536$ for sets with no three collinear points. What is left is **low symmetry**: $k$ small compared with $\sqrt n$, where the constants of the overlap lemma are too large for this counting. That needs a different idea. One candidate: in the main case of Kemperman's theorem the angles form a two-dimensional progression $\{(i\theta+2\pi m)/k\}$, and each coincidence is a solution of a four-term equation in the multiplicative group generated by $e^{i\theta/k}$ and the roots of unity. If $\theta$ is a rational multiple of $\pi$, Proposition 7 applies. Otherwise the theorem of Evertse, Schlickewei and Schmidt bounds the number of non-degenerate solutions by an absolute constant, but that constant is astronomically large, far above 65 536. Neither is the case with the centre and $n$ even, where the bound above is one short; closing that one would use the structure of the pairs with $|A-B|=|A|+|B|-1$ (Kemperman).
+
+**Checks.**
+- `scripts/two_rings_random.py` tests 113 069 two-ring sets with angles in $\mathbb Z_N$, $N\le30$, and radius ratios chosen to create coincidences. None with a trivial stabilizer has fewer than $\lfloor n/2\rfloor$ distances, and Kneser's inequality holds in all of them.
+- `scripts/two_rings_search.py 8` tries **all** two-ring sets with angles in $\mathbb Z_N$ for $N\le8$ and $n\ge6$, with every radius ratio that makes a cross distance equal to a chord, or two chords equal. Collinear points are allowed. None has fewer than $\lfloor n/2\rfloor$ distances. The only ones with exactly $\lfloor n/2\rfloor$ are periodic (for example two equilateral triangles with $R/r=1+\sqrt3$).
+
+**What is new.** We have not found Theorem 4 in the literature, but the argument is elementary, so it may well be known. Unlike Theorem 1, it needs no lower bound on $n$.
