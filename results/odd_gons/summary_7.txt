@@ -1,0 +1,5 @@
+7 points, at most 3 lengths: 5 patterns of 6 points left (0 s)
+   7 points: 1 patterns
+   growth: 0 s
+7 points: 1 patterns left, 1 of them the pattern of the regular 7-gon
+ONLY THE REGULAR POLYGON

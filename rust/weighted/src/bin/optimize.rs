@@ -4,13 +4,14 @@
 //!        optimize fix <file> <points> <samples per phi cell> <samples theta> <seconds> <threads> <goal>
 //!        optimize tune <file> <out> <kappa> <n> <l> <m> <samples per phi cell> <samples theta> <seconds> <threads> [points]
 //! With the environment variable PINNED set, the multipliers e, e' are kept equal to 0 (bound for one point).
+//! With NUZERO set as well, nu is kept equal to 0 (bound for the average number of distances seen from a point).
 //! `tune` starts from the certificates of a file, changes kappa and the grid, and aims at all sets with at least n points (n = 3: all sets);
 //! `fix` improves the certificates of a file, adding the violating points found by `verify`.
 use std::f64::consts::PI;
 use std::time::Instant;
 use weighted::*;
 
-struct Prob { c: Cert, off: [usize; 11], smp: Vec<S>, np: usize, nt: usize, ph: Vec<(usize, f64, f64, f64)>, cq: Vec<f64>, oz: Vec<(usize, f64, f64)>, rho: f64, pinned: bool }
+struct Prob { c: Cert, off: [usize; 11], smp: Vec<S>, np: usize, nt: usize, ph: Vec<(usize, f64, f64, f64)>, cq: Vec<f64>, oz: Vec<(usize, f64, f64)>, rho: f64, pinned: bool, nuzero: bool }
 struct S { i: u16, j: u16, t: u32, u: u16, fu: f32 }
 
 const PEN: f64 = 5.0;
@@ -37,7 +38,7 @@ impl Prob {
         let ph: Vec<_> = hs.iter().map(|&p| hgt(p)).collect(); let np = hs.len();
         let off = c.off();
         let oz = (0..=4 * m).map(|i| { let p = PI * i as f64 / (4 * m) as f64; let k = (i / 4).min(m - 1); (k, i as f64 / 4.0 - k as f64, -p.cos()) }).collect();
-        Prob { c, off, smp, np, nt, ph, cq, oz, rho, pinned: std::env::var("PINNED").is_ok() }
+        Prob { c, off, smp, np, nt, ph, cq, oz, rho, pinned: std::env::var("PINNED").is_ok(), nuzero: std::env::var("NUZERO").is_ok() }
     }
     /// returns the margin (smoothed with temperature t, or exact on the samples if t = 0) and the gradient
     fn eval(&self, v: &[f64], t: f64, g: &mut [f64]) -> f64 {
@@ -133,7 +134,8 @@ impl Prob {
             let gt = |o: usize| v[o + a * nz + k] * (1.0 - fz) + v[o + a * nz + k + 1] * fz;
             ad(o[0] + a * nz + k, -p * qq[n].0); ad(o[1] + a * nz + k, -2.0 * al * p * gt(o[1])); ad(o[2] + a * nz + k, -2.0 * al * p * gt(o[2])); ad(o[6] + k, p);
             g[o[7] + a] += p * z; g[o[8] + a] += p * z * z - pt; } }
-        if self.pinned { g[o[7]..o[9]].iter_mut().for_each(|x| *x = 0.0); } // the multipliers e, e' stay as they are (zero)
+        if self.pinned { g[o[7]..o[9]].iter_mut().for_each(|x| *x = 0.0); }
+        if self.nuzero { g[o[6]..o[7]].iter_mut().for_each(|x| *x = 0.0); } // nu stays 0 (bound for the average) // the multipliers e, e' stay as they are (zero)
         val
     }
 }
@@ -176,7 +178,7 @@ fn solve(p: &mut Prob, secs: f64, start: Option<Vec<f64>>, temps: &[f64]) -> (f6
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let f = |i: usize| a[i].parse::<f64>().unwrap();
     for rho in [0.05, 0.5] { // gradient test on a small instance
-        let mut p = Prob::new(0.36, 0.7, [0.1, 0.12], 6, 4, 2, 7, &[1.0, 1.1, 0.2, 2.0, 0.5, 1.0], rho); p.pinned = false; let n = Cert::len(6, 4); let mut s = 1234567u64;
+        let mut p = Prob::new(0.36, 0.7, [0.1, 0.12], 6, 4, 2, 7, &[1.0, 1.1, 0.2, 2.0, 0.5, 1.0], rho); p.pinned = false; p.nuzero = false; let n = Cert::len(6, 4); let mut s = 1234567u64;
         let x: Vec<f64> = (0..n).map(|i| { s ^= s << 13; s ^= s >> 7; s ^= s << 17; (if i < p.off[1] { 2.5 } else { 0.0 }) + (s % 1000) as f64 / 2000.0 - 0.25 }).collect();
         let mut g = vec![0.0; n]; let mut e = vec![0.0; n]; p.eval(&x, 0.5, &mut g); let mut worst = 0f64;
         for i in 0..n { let (mut y, mut z) = (x.clone(), x.clone()); y[i] += 1e-5; z[i] -= 1e-5; let d = (p.eval(&y, 0.5, &mut e) - p.eval(&z, 0.5, &mut e)) / 2e-5; worst = worst.max((d - g[i]).abs()); }
@@ -196,7 +198,7 @@ fn main() {
         (run(jobs, f(5) as usize, f(6) as usize, f(7), f(9) as usize, true, 0.0), a[8].clone())
     } else if a[1] == "tune" {
         let t = std::fs::read_to_string(&a[2]).unwrap(); let w: Vec<&str> = t.lines().collect(); let pts = a.get(12).map(|p| std::fs::read_to_string(p).unwrap()); let pts: Vec<&str> = pts.as_deref().map_or(vec![], |p| p.lines().collect());
-        let jobs = w.chunks(2).enumerate().map(|(i, w)| { let mut c = Cert::read(w[0], w[1]).regrid(f(6) as usize, f(7) as usize); c.kappa = f(4); if std::env::var("PINNED").is_ok() { let o = c.off(); c.v[o[7]..o[9]].iter_mut().for_each(|x| *x = 0.0); }
+        let jobs = w.chunks(2).enumerate().map(|(i, w)| { let mut c = Cert::read(w[0], w[1]).regrid(f(6) as usize, f(7) as usize); c.kappa = f(4); if std::env::var("PINNED").is_ok() { let o = c.off(); c.v[o[7]..o[9]].iter_mut().for_each(|x| *x = 0.0); } if std::env::var("NUZERO").is_ok() { let o = c.off(); c.v[o[6]..o[7]].iter_mut().for_each(|x| *x = 0.0); }
             (c, pts.get(i).map_or(vec![0.5, 0.4, 0.3], |e| e.split_whitespace().map(|x| x.parse().unwrap()).collect())) }).collect();
         (run(jobs, f(8) as usize, f(9) as usize, f(10), f(11) as usize, false, 1.0 / (f(5) - 1.0)), a[3].clone())
     } else {

@@ -1,0 +1,9 @@
+5 points, at most 6 distances: 461 candidates, 185 patterns kept
+6 points: 1126 candidates 170ms
+0 of 1126 172ms
+180ms
+(3, "rigid") 5
+(4, "gone not real") 1
+(4, "gone rank") 1069
+(4, "open flexible") 4
+(4, "rigid") 47
