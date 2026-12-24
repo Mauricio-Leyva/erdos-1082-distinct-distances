@@ -1,0 +1,8 @@
+11 points with at most 5 lengths containing 6 points with at most 4: 56 patterns of 6 points
+   7 points: 3073 patterns
+   8 points: 26 patterns
+   9 points: 2 patterns
+   10 points: 0 patterns
+   grow_X.log: 2 s
+11 points: 0 patterns left, 0 of them the pattern of the regular 11-gon
+NOTHING LEFT

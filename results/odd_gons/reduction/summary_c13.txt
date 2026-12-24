@@ -1,0 +1,12 @@
+13 points with at most 6 lengths containing 7 points with at most 6: 13866 patterns of 6 points
+   7 points: 1869 patterns
+   grow_Y.log: 204 s
+   8 points: 164 patterns
+   9 points: 17 patterns
+   10 points: 3 patterns
+   11 points: 1 patterns
+   12 points: 1 patterns
+   13 points: 1 patterns
+   grow_X.log: 5 s
+13 points: 1 patterns left, 1 of them the pattern of the regular 13-gon
+ONLY THE REGULAR POLYGON
