@@ -1,0 +1,6 @@
+8 points with at most 4 lengths containing 6 points with at most 4: 56 patterns of 6 points
+   7 points: 7 patterns
+   8 points: 4 patterns
+   grow_X.log: 0 s
+8 points: 4 patterns left, 1 of them the pattern of the regular 8-gon
+SOMETHING ELSE LEFT

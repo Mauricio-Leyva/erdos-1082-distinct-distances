@@ -1,0 +1,8 @@
+10 points with at most 6 lengths containing 6 points with at most 6: 13866 patterns of 6 points
+   7 points: 1869 patterns
+   8 points: 190 patterns
+   9 points: 36 patterns
+   10 points: 15 patterns
+   grow_X.log: 186 s
+10 points: 15 patterns left, 1 of them the pattern of the regular 10-gon
+SOMETHING ELSE LEFT

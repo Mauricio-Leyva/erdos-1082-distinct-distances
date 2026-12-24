@@ -1,0 +1,9 @@
+13 points with at most 6 lengths containing 7 points with at most 5: 1016 patterns of 6 points
+   7 points: 117 patterns
+   grow_Y.log: 5 s
+   8 points: 107 patterns
+   9 points: 10 patterns
+   10 points: 0 patterns
+   grow_X.log: 2 s
+13 points: 0 patterns left, 0 of them the pattern of the regular 13-gon
+NOTHING LEFT

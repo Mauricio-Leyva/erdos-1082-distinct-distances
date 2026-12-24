@@ -1,0 +1,10 @@
+15 points with at most 7 lengths containing 8 points with at most 6: 13866 patterns of 6 points
+   7 points: 1869 patterns
+   8 points: 149 patterns
+   grow_Y.log: 183 s
+   9 points: 61 patterns
+   10 points: 18 patterns
+   11 points: 0 patterns
+   grow_X.log: 4 s
+15 points: 0 patterns left, 0 of them the pattern of the regular 15-gon
+NOTHING LEFT
