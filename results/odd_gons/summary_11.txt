@@ -1,0 +1,9 @@
+11 points, at most 5 lengths: 1016 patterns of 6 points left (5 s)
+   7 points: 117 patterns
+   8 points: 12 patterns
+   9 points: 2 patterns
+   10 points: 1 patterns
+   11 points: 1 patterns
+   growth: 5 s
+11 points: 1 patterns left, 1 of them the pattern of the regular 11-gon
+ONLY THE REGULAR POLYGON

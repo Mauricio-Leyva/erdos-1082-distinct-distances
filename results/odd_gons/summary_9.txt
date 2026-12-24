@@ -1,0 +1,7 @@
+9 points, at most 4 lengths: 56 patterns of 6 points left (0 s)
+   7 points: 7 patterns
+   8 points: 1 patterns
+   9 points: 1 patterns
+   growth: 0 s
+9 points: 1 patterns left, 1 of them the pattern of the regular 9-gon
+ONLY THE REGULAR POLYGON

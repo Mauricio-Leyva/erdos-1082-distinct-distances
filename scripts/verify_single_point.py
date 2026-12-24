@@ -56,4 +56,42 @@ for s in range(2, 7):
             h = k + m // 2
             assert abs(val(math.cos, k) - 2 * (h & -h)) < 1e-6
 print("valuations of 2sin(k pi/m) and 2cos(k pi/m) as in the proof, m = 4, ..., 64")
+
+worst = -10 ** 9
+for m in range(4, 64, 4):  # partial sums of e_d - v_d from the largest distance down (Conjecture 4)
+    for j in range(1, m // 2, 2):
+        if 4 * j == m and m % 3 == 0:
+            continue
+        c = math.cos(math.pi * j / m)
+        r = c + math.sqrt(1 + c * c)
+        P = [(math.cos(2 * i * math.pi / m), math.sin(2 * i * math.pi / m)) for i in range(m)]
+        P += [(r * math.cos((2 * i + 1) * math.pi / m), r * math.sin((2 * i + 1) * math.pi / m)) for i in range(m)]
+        total, last, group = 0, None, []
+        pairs = sorted(((math.dist(P[a], P[b]), a, b) for a in range(2 * m) for b in range(a)), reverse=True)
+        for d, a, b in pairs + [(-1.0, 0, 0)]:
+            if last is not None and last - d > 1e-9:
+                total += len(group) - len({x for e in group for x in e})
+                worst = max(worst, total - m)
+                group = []
+            group.append((a, b))
+            last = d
+assert worst == 0
+print("Conjecture 4 on the sets of section 1, n <= 120: largest partial sum = n/2")
+
+s3 = D(3).sqrt()
+# n = 8: the radius ratio is 2 cos 15 degrees, as in Harborth's set
+assert abs(cos_sin(1, 4)[0] + (1 + cos_sin(1, 4)[0] ** 2).sqrt() - 2 * cos_sin(1, 12)[0]) < EPS
+# The 9-point set of Erdos and Fishburn: triangles of circumradius 1, sqrt3 - 1 and 2 - sqrt3, the last two turned by 180 degrees
+Q = []
+for rad, k0 in ((D(1), 3), (s3 - 1, 9), (2 - s3, 9)):  # angles k0 * 30 degrees + 120 degrees * t
+    for t in range(3):
+        cs = cos_sin(k0 + 4 * t, 6)
+        Q.append((rad * cs[0], rad * cs[1]))
+counts = []
+for i, p in enumerate(Q):
+    d = sorted((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 for l, q in enumerate(Q) if l != i)
+    counts.append(1 + sum(b - a > EPS for a, b in zip(d, d[1:])))
+assert counts == [3, 3, 3, 4, 4, 4, 3, 3, 3] and sum(counts) == 30 < D("31.5")
+assert all(abs(Q[i][0]) < EPS for i in (0, 3, 6))  # three points on the axis x = 0
+print("Erdos-Fishburn 9-point set: sum of D(x) = 30 < 31.5, with three points on each axis of symmetry")
 print("ALL CHECKS PASSED")

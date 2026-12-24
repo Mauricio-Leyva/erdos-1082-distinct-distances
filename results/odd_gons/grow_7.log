@@ -1,0 +1,11 @@
+5 points, at most 6 distances: 104 candidates, 13 patterns kept
+5 patterns, 6 points, sets of 7 points with 3 lengths; 5 six-point patterns
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 0, 1, 1, 2, 0, 1, 1, 1, 1, 0, 1, 1, 2] 14ms
+   0 ways, 0 up to numbering, codim [1], for [0, 0, 0, 1, 1, 2, 1, 2, 1, 0, 2, 1, 1, 0, 0] 15ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 0, 1, 1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2] 16ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 0, 1, 2, 0, 2, 1, 2, 0, 2, 2, 1, 1] 17ms
+   1 ways, 1 up to numbering, codim [3], for [0, 0, 1, 1, 0, 2, 1, 2, 0, 2, 2, 1, 2, 0, 1] 18ms
+7 points: 1 patterns 18ms
+          1 open: set, SET
+   20ms
+OPEN

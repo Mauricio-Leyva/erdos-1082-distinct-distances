@@ -139,13 +139,14 @@ fn labels(q: &Pre) -> (f64, f64) {
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let auto = a[2].strip_prefix("n=").map(|x| x.parse::<f64>().unwrap()); let mut goal: f64 = if auto.is_some() { 1.0 } else { a[2].parse().unwrap() }; let thr: usize = a[3].parse().unwrap();
     let dump = a.get(4); let mut pts = String::new();
-    let txt = std::fs::read_to_string(&a[1]).unwrap(); let ls: Vec<&str> = txt.lines().collect(); let mut all = true; let mut nmax = 0f64;
+    let txt = std::fs::read_to_string(&a[1]).unwrap(); let ls: Vec<&str> = txt.lines().collect(); let mut all = true; let mut nmax = 0f64; let (mut pinned, mut nuzero) = (true, true);
     assert!(goal.is_finite() && ls.len() >= 2 && ls.len() % 2 == 0, "empty or incomplete file"); let (mut start, mut end) = (f64::MAX, None::<(f64, f64)>);
     for w in ls.chunks(2) {
         let t0 = std::time::Instant::now(); let c = Cert::read(w[0], w[1]); assert!(c.alpha >= 0.0 && c.alpha <= 1.0 && c.kappa > 0.0 && c.kappa < 1.0);
         assert!(c.v.iter().all(|x| x.abs() < 1e3), "a coefficient is not finite or too large"); // false also for NaN
         assert!(c.tau[0] < c.tau[1] && end.map_or(true, |(t, k)| t == c.tau[0] && k == c.kappa), "intervals not consecutive or different kappa");
         start = start.min(c.tau[0]); end = Some((c.tau[1], c.kappa));
+        { let o = c.off(); pinned &= c.v[o[7]..o[9]].iter().all(|x| *x == 0.0); nuzero &= c.v[o[6]..o[7]].iter().all(|x| *x == 0.0); }
         let q = Pre { off: c.off(), g: c.gram(), c }; let c = &q.c; let (o0, rr) = labels(&q);
         let o0 = o0 - SLACK; let rr = rr + SLACK;
         if let Some(n) = auto { goal = ((rr - 2.0 * c.alpha) / (n - 1.5)).max(1e-4); } // enough for all sets with at least n points
@@ -173,6 +174,6 @@ fn main() {
         println!("kappa {} alpha {} tau [{},{}] goal {} : {}  boxes {:.1e}  w0 {:.9} o0 {:.9} R {:.4}  n > {:.1}  {:.1}s {}", c.kappa, c.alpha, c.tau[0], c.tau[1], goal, if ok { "OK" } else { "NOT PROVED" }, cnt.load(SeqCst) as f64, w0 - SLACK, o0, rr, n0, t0.elapsed().as_secs_f64(), if ok { String::new() } else { format!("open {} worst {:.4} at {:?}", g.0, g.1, g.2) });
     }
     if let Some(f) = dump { std::fs::write(f, pts).unwrap(); }
-    println!("{}", if !all { "SOME NOT PROVED".to_string() } else if start == 0.0 && end.unwrap().0 == 1.0 && goal > 0.0 { format!("ALL OK: the intervals cover [0,1]; more than {}(n-1) distances for every n {}", end.unwrap().1, if nmax < 3.0 { ">= 3".to_string() } else { format!("> {nmax:.1}") }) } else { format!("OK only for tau in [{},{}]", start, end.unwrap().0) });
+    println!("{}", if !all { "SOME NOT PROVED".to_string() } else if start == 0.0 && end.unwrap().0 == 1.0 && goal > 0.0 { format!("ALL OK: the intervals cover [0,1]; {} {}(n-1) {} for every n {}", if pinned && nuzero { "on average, a point sees more than" } else if pinned { "some point sees more than" } else { "more than" }, end.unwrap().1, if pinned { "distances to the others," } else { "distances" }, if nmax < 3.0 { ">= 3".to_string() } else { format!("> {nmax:.1}") }) } else { format!("OK only for tau in [{},{}]", start, end.unwrap().0) });
     if !all { std::process::exit(1); }
 }

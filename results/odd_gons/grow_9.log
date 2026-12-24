@@ -1,0 +1,72 @@
+5 points, at most 6 distances: 461 candidates, 185 patterns kept
+56 patterns, 6 points, sets of 9 points with 4 lengths; 56 six-point patterns
+   0 ways, 0 up to numbering, codim [7], for [0, 0, 0, 0, 1, 2, 1, 2, 0, 3, 2, 0, 1, 3, 3] 142ms
+   2 ways, 1 up to numbering, codim [2, 7], for [0, 0, 0, 1, 1, 2, 0, 1, 1, 1, 1, 0, 1, 1, 2] 145ms
+   0 ways, 0 up to numbering, codim [1, 4], for [0, 0, 0, 1, 1, 2, 1, 2, 1, 0, 2, 1, 1, 0, 0] 146ms
+   0 ways, 0 up to numbering, codim [2, 7], for [0, 0, 0, 1, 1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2] 148ms
+   0 ways, 0 up to numbering, codim [7], for [0, 0, 0, 1, 1, 2, 1, 2, 1, 3, 2, 1, 1, 3, 3] 150ms
+   0 ways, 0 up to numbering, codim [3], for [0, 0, 0, 1, 1, 2, 1, 3, 3, 0, 2, 3, 2, 0, 0] 152ms
+   0 ways, 0 up to numbering, codim [3], for [0, 0, 0, 1, 2, 0, 2, 1, 0, 1, 3, 3, 2, 1, 1] 156ms
+   0 ways, 0 up to numbering, codim [1], for [0, 0, 0, 1, 2, 3, 2, 1, 3, 0, 1, 1, 3, 3, 3] 158ms
+   6 ways, 1 up to numbering, codim [7], for [0, 0, 0, 1, 2, 3, 2, 3, 1, 0, 3, 1, 2, 0, 0] 160ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 0, 1, 0, 2, 0, 0, 3, 2, 0, 3, 0, 0] 161ms
+   0 ways, 0 up to numbering, codim [2, 7], for [0, 0, 1, 0, 1, 2, 0, 2, 1, 2, 0, 2, 2, 1, 1] 163ms
+   0 ways, 0 up to numbering, codim [4], for [0, 0, 1, 0, 2, 2, 0, 2, 3, 1, 0, 3, 2, 1, 0] 165ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 0, 2, 3, 1, 0, 3, 2, 2, 2, 0, 1, 0] 166ms
+   2 ways, 1 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 3] 168ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 0, 2, 3, 1, 3, 0, 1, 2, 1] 169ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 2, 2, 1, 1, 3] 170ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 3, 3, 2, 2, 0] 172ms
+   2 ways, 1 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 2, 2, 3, 3, 3, 3, 2, 2, 1] 174ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 1, 0, 0, 2, 2, 3, 3, 3, 3, 2, 2, 2] 175ms
+   2 ways, 2 up to numbering, codim [3, 10], for [0, 0, 1, 1, 0, 2, 1, 2, 0, 2, 2, 1, 2, 0, 1] 178ms
+   3 ways, 1 up to numbering, codim [3], for [0, 0, 1, 1, 0, 2, 1, 2, 0, 3, 2, 1, 3, 0, 3] 180ms
+   2 ways, 1 up to numbering, codim [2], for [0, 0, 1, 1, 0, 2, 2, 3, 1, 2, 3, 2, 2, 1, 0] 181ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 2, 0, 0, 3, 0, 1, 0, 3, 1, 0, 0, 3] 183ms
+   0 ways, 0 up to numbering, codim [2], for [0, 0, 1, 2, 2, 3, 2, 3, 2, 1, 2, 2, 2, 3, 3] 184ms
+   1 ways, 1 up to numbering, codim [2], for [0, 1, 0, 0, 1, 2, 1, 0, 0, 3, 1, 1, 2, 2, 1] 185ms
+   2 ways, 1 up to numbering, codim [2], for [0, 1, 0, 0, 2, 1, 1, 1, 1, 0, 0, 0, 1, 1, 3] 187ms
+   0 ways, 0 up to numbering, codim [3], for [0, 1, 0, 1, 0, 2, 2, 0, 0, 1, 2, 0, 1, 0, 3] 188ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 0, 0, 0, 1, 2, 0, 0, 2, 1, 0, 0, 3] 190ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 0, 2, 2, 2, 0, 2, 3, 1, 1, 0, 0, 0] 191ms
+   0 ways, 0 up to numbering, codim [4], for [0, 1, 1, 0, 2, 2, 3, 1, 0, 0, 3, 2, 0, 2, 2] 193ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 0, 2, 3, 2, 0, 3, 0, 3, 3, 0, 2, 2] 195ms
+   0 ways, 0 up to numbering, codim [1], for [0, 1, 1, 1, 2, 0, 2, 1, 0, 0, 0, 0, 1, 3, 3] 196ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 1, 2, 1, 2, 1, 1, 2, 0, 0, 2, 3, 3] 197ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 1, 2, 3, 2, 1, 3, 1, 0, 0, 3, 3, 3] 199ms
+   2 ways, 1 up to numbering, codim [3], for [0, 1, 1, 2, 2, 2, 1, 3, 0, 2, 3, 1, 0, 2, 3] 200ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 1, 2, 3, 1, 1, 0, 3, 2, 3, 0, 0, 1, 2] 202ms
+   0 ways, 0 up to numbering, codim [1], for [0, 1, 2, 0, 1, 3, 0, 3, 0, 0, 3, 1, 3, 1, 2] 203ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 1, 1, 2, 0, 3, 1, 3, 3, 0, 2, 3, 0] 204ms
+   0 ways, 0 up to numbering, codim [4], for [0, 1, 2, 1, 2, 0, 2, 1, 1, 3, 2, 1, 3, 1, 0] 206ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 1, 2, 0, 2, 3, 0, 2, 2, 3, 2, 0, 0] 208ms
+   0 ways, 0 up to numbering, codim [4], for [0, 1, 2, 1, 2, 0, 3, 0, 0, 2, 3, 0, 2, 0, 2] 209ms
+   0 ways, 0 up to numbering, codim [1], for [0, 1, 2, 1, 2, 1, 2, 3, 0, 3, 2, 3, 3, 0, 1] 211ms
+   0 ways, 0 up to numbering, codim [4], for [0, 1, 2, 1, 2, 2, 2, 3, 1, 2, 2, 3, 2, 1, 1] 212ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 1, 2, 3, 0, 2, 0, 2, 0, 2, 2, 0, 0] 214ms
+   2 ways, 1 up to numbering, codim [2], for [0, 1, 2, 1, 2, 3, 3, 3, 1, 2, 3, 3, 2, 1, 0] 215ms
+   4 ways, 1 up to numbering, codim [4], for [0, 1, 2, 2, 1, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0] 217ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 2, 1, 0, 0, 0, 3, 3, 3, 3, 0, 0, 3] 218ms
+   0 ways, 0 up to numbering, codim [4], for [0, 1, 2, 2, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 3] 220ms
+   0 ways, 0 up to numbering, codim [3], for [0, 1, 2, 2, 1, 0, 0, 3, 0, 3, 3, 0, 3, 0, 3] 221ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 2, 1, 0, 3, 3, 1, 1, 1, 1, 2, 2, 2] 223ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 2, 1, 1, 0, 0, 2, 2, 3, 3, 1, 1, 0] 224ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 2, 1, 1, 2, 2, 3, 3, 0, 0, 3, 3, 3] 225ms
+   0 ways, 0 up to numbering, codim [2], for [0, 1, 2, 2, 1, 3, 1, 1, 3, 3, 1, 1, 1, 1, 3] 226ms
+   3 ways, 2 up to numbering, codim [3], for [0, 1, 2, 3, 0, 3, 2, 1, 3, 1, 2, 3, 0, 0, 2] 228ms
+   1 ways, 1 up to numbering, codim [2], for [0, 1, 2, 3, 1, 3, 2, 3, 3, 3, 1, 3, 1, 1, 3] 230ms
+   2 ways, 1 up to numbering, codim [7], for [0, 1, 2, 3, 2, 2, 0, 0, 2, 1, 1, 2, 1, 0, 3] 231ms
+7 points: 7 patterns 231ms
+          2 open: set, SET
+          5 sets, not in a chain (6 points)
+   237ms
+   2 ways, 1 up to numbering, codim [3], for [0, 0, 0, 1, 2, 3, 2, 1, 3, 1, 1, 3, 2, 2, 0, 3, 1, 2, 0, 2, 3] 246ms
+   2 ways, 1 up to numbering, codim [3], for [0, 0, 1, 1, 0, 2, 1, 2, 0, 3, 3, 2, 3, 1, 2, 3, 3, 2, 2, 1, 0] 260ms
+8 points: 1 patterns 260ms
+          1 open: set, SET
+   263ms
+   1 ways, 1 up to numbering, codim [3], for [0, 0, 0, 1, 2, 3, 1, 3, 2, 2, 2, 1, 3, 1, 0, 2, 3, 1, 0, 1, 3, 3, 1, 2, 0, 3, 2, 0] 343ms
+9 points: 1 patterns 344ms
+          1 open: set, SET
+   345ms
+OPEN

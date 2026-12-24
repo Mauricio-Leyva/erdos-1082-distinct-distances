@@ -1,0 +1,11 @@
+13 points, at most 6 lengths: 13866 patterns of 6 points left (165 s)
+   7 points: 1869 patterns
+   8 points: 151 patterns
+   9 points: 17 patterns
+   10 points: 3 patterns
+   11 points: 1 patterns
+   12 points: 1 patterns
+   13 points: 1 patterns
+   growth: 185 s
+13 points: 1 patterns left, 1 of them the pattern of the regular 13-gon
+ONLY THE REGULAR POLYGON
