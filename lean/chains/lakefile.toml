@@ -1,6 +1,6 @@
 name = "erdos1082_chains"
 version = "0.1.0"
-defaultTargets = ["Erdos1082", "Order", "Chains"]
+defaultTargets = ["Erdos1082", "Order", "Chains", "TwoRings"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "Order"
 
 [[lean_lib]]
 name = "Chains"
+
+[[lean_lib]]
+name = "TwoRings"
