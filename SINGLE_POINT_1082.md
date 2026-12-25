@@ -11,7 +11,7 @@ Problem #1082 has a second, stronger question: must some point satisfy $D(x)\ge\
 | Conjecture 4: the same, distance by distance from the largest one | Not proved. Supported by a computer search |
 | Theorem 6: Q1 and Q2 for points in fields with a suitable 2-adic valuation | Written proof, extending Wu and Peng. Checked by a separate AI agent. No review by a person |
 
-For $n=8$ the family of §1 is exactly Harborth's set: two concentric squares turned by $45°$, with ratio $2\cos15°$. We did not find the family for $n\ge16$ in what we read: the two papers above (Erdős and Fishburn treat $n\le13$, Fishburn $n=8$ and $9$), the preprint of Wu and Peng (§2), and the pages on the problem. This is not an exhaustive search of the literature.
+For $n=8$ the family of §1 is exactly Harborth's set: two concentric squares turned by $45°$, with ratio $2\cos15°$. **Prior credit:** as noted in the *Erdős Problem a Day* review [`m5n27b`](https://erdosproblemaday.com/submission/m5n27b) (2026-12-25), this family is preceded by Yifan Guo, Zenodo record [`24564247`](https://zenodo.org/records/24564247) (26 November 2026). The proof in §1 below is our independent write-up (checked numerically for $n = 8, 16, 32$ in that review).
 
 ## 1. Infinitely many counterexamples
 
